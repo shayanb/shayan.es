@@ -1,336 +1,188 @@
 ---
-layout: page
+layout: inner
 title: Security Reviews
 permalink: /audits/
 excerpt: "A Selected List of Security Reviews and Public Audits"
+page_slug: audits
+css: [page.css]
 ---
+<header id="top">
+  <div class="left"><a class="tape me" href="{{ '/' | relative_url }}">Shayan Eskandari</a><span class="tape here">Audits</span></div>
+  <button class="tape menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+{% include inner/menu.html %}
+<button class="cue" type="button" aria-label="Scroll down to begin">
+  <span class="tape">Scroll</span>
+  <span class="cue-rail" aria-hidden="true"><i></i></span>
+  <span class="cue-arrow" aria-hidden="true"></span>
+</button>
+<script>
+/* Scroll cue: shows on the first screen, leaves for good once the visitor has scrolled most of a screen,
+   turns red and bobs faster if nothing has happened for 5 seconds, and a click or tap scrolls one screen. */
+(()=>{const c=document.querySelector('.cue');if(!c)return;
+const vh=innerHeight;let learned=false,t=setTimeout(()=>c.classList.add('cue-nudge'),5000);
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function on(){const y=window.scrollY;
+  if(y>vh*.6)learned=true;
+  c.classList.toggle('cue-gone',learned||y>24);
+  if(y>24&&t){clearTimeout(t);t=0}}
+addEventListener('scroll',on,{passive:true});on();
+c.addEventListener('click',()=>{scrollTo({top:Math.round(vh*.92),behavior:calm?'auto':'smooth'})});
+})();
+</script>
 
-<div class="audits-page">
-  <div class="page-header">
-    <h1>Security Code Reviews</h1>
-    {% if page.excerpt %}
-    <p class="page-subtitle">{{ page.excerpt }}</p>
-    {% endif %}
-  </div> 
+{% comment %} Without scripts: the same entries as a plain list, straight from the YAML (newest first, as the file is kept oldest first). {% endcomment %}
+<noscript><div class="nojs"><p>This page draws its booklet with JavaScript. The same list, plain:</p>
+<ul>{% assign plain = site.data.index.audits | reverse %}{% for a in plain %}
+  <li>{{ a.year }}: {% if a.project-url and a.project-url != "" %}<a href="{{ a.project-url }}">{{ a.project }}</a>{% else %}{{ a.project }}{% endif %}{% if a.title %}, {{ a.title }}{% endif %}{% if a.url and a.url != "" %} (<a href="{{ a.url }}">report</a>){% endif %}</li>{% endfor %}
+</ul></div></noscript>
 
-  <div class="archive">
-  <div class="timeline" id="timeline">
-
-    {% assign sorted_audits = site.data.index.audits | sort: 'year' | reverse %}
-    {% for audit in sorted_audits %}
-
-    
-
-    {% capture year %}{{ audit.year | date: '%Y' }}{% endcapture %}
-    {% capture prevyear %}{{ sorted_audits[forloop.index].year | date: '%Y' }}{% endcapture %}
-    
-
-    {% if forloop.first %}
-    <div class="archive-title">
-      <h4 class="archive-year">{{ audit.year | date: '%Y' }}</h4>
-    </div>
-    <ul>
-    {% endif %}
-
-
-    <li class="audit-item">
-      <div class="audit-month">{{ audit.year | date: "%b" }}</div>
-      <div class="audit-content">
-        <div class="audit-main">
-          <a href="{{ audit.project-url }}" target="_blank" class="audit-project">{{ audit.project }}</a>
-          <span class="audit-separator">•</span>
-          <span class="audit-title">{{ audit.title }}</span>
+<main id="book">
+  <!-- The cover. It stays pinned for a moment and swings open on its top hinge as you scroll. -->
+  <div id="open">
+  <section id="cover" aria-labelledby="cv-title">
+    <div class="pin">
+      <div class="cv" id="cv">
+        <div class="cv-in">
+          <p class="cv-no">No. <span class="serial">SE 0000000</span></p>
+          <div class="cv-emblem" aria-hidden="true"></div>
+          <h1 id="cv-title" class="foil">Security <span>Reviews</span></h1>
+          <p class="cv-sub foil">A selected list of security reviews and public audits</p>
         </div>
-        <div class="audit-actions">
-          {% if audit.url and audit.url != "" %}
-          <a href="{{ audit.url }}" target="_blank" class="audit-report-btn">
-            <i class="fa fa-file-text-o"></i> Report
-          </a>
-          {% else %}
-          <span class="audit-report-btn audit-report-disabled">
-            <i class="fa fa-file-text-o"></i> Report
-          </span>
-          {% endif %}
+        <div class="cv-sheen" aria-hidden="true"><i></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Page 1: who holds this booklet, the counts, and how to ask for a review. It lies still under the cover while the cover opens. -->
+  <div class="hold">
+  <section class="leaf first" id="holder" data-name="Holder" aria-labelledby="h-title">
+    <div class="ptn" aria-hidden="true"></div><div class="band t" aria-hidden="true"></div><p class="micro t" aria-hidden="true"></p>
+    <div class="holo" aria-hidden="true"></div>
+    <div class="uvl" aria-hidden="true"><i class="uv-fib"></i><i class="uv-ros"></i></div>
+    <div class="in">
+      <div class="holder">
+        <div class="h-main">
+          <p class="label">Page 01 <span class="sep">/</span> Holder</p>
+          <h2 id="h-title">I read other people's code for a living.</h2>
+          <p class="lede">Each stamp in this booklet is a security review I worked on, and most of them link to the public report. Scroll to turn the pages, newest year first.</p>
+          <!-- the endorsement: the security tools, listed from projects.yml by build-data.js; stays hidden when there are none -->
+          <div class="endo" id="endo" hidden>
+            <p class="label">Endorsement</p>
+            <p class="endo-t">Besides reviewing code, I build and contribute to security tooling: <span id="endo-list"></span>.</p>
+          </div>
+          <div class="cta">
+            <p class="cta-h">Need a security review?</p>
+            <p class="cta-b">Write to <a href="mailto:me@shayan.es">me@shayan.es</a>, or see the <a href="{{ '/connect/' | relative_url }}" target="_blank" rel="noopener">other ways to reach me</a>.</p>
+          </div>
+        </div>
+        <div class="h-side">
+          <dl class="fields">
+            <div><dt>Name</dt><dd>Shayan Eskandari</dd></div>
+            <div><dt>Reviews listed</dt><dd id="f-n"></dd></div>
+            <div><dt>Projects</dt><dd id="f-p"></dd></div>
+            <div><dt>Years</dt><dd id="f-y"></dd></div>
+            <div><dt>Reports linked</dt><dd id="f-r"></dd></div>
+            <div><dt>CVE</dt><dd id="f-c"></dd></div>
+          </dl>
+          <div class="record" id="record"></div>
         </div>
       </div>
-    </li>
- 
-
-    {% if forloop.last %}
-        </ul>
-    {% else %}
-
-    {% if year != prevyear %}
-    </ul>
-
-    <div class="archive-title">
-      <h4 class="archive-year">{{ prevyear}}</h4>
-    </div>    <ul>
-
-    <!-- <div class="archive-title">
-      <h4 class="archive-year">{{ audit.year | date: '%Y' }}</h4>
-      year: {{ audit.year | date: '%Y' }}
-      nyear: {{ audit.year | date: '%Y' }}
-    </div>
-
-    <ul> -->
-
-    {% endif %}
-    {% endif %}
-
-
-
-      {% endfor %}
-
-  </div>
-
-  <div class="archive-title">
-    <h4 class="archive-year" id="cve">CVEs</h4>
-  </div>
-  <ul>
-    {% for report in site.data.index.cve %}
-    <li class="audit-item">
-      <div class="audit-month">{{ report.year }}</div>
-      <div class="audit-content">
-        <div class="audit-main">
-          <a href="{{ report.link }}" target="_blank" class="audit-project">{{ report.CVE }}</a>
-          <span class="audit-separator">•</span>
-          <span class="audit-title">{{ report.name }}</span>
-        </div>
+      <nav class="tabs" id="tabs" aria-label="Years in this booklet"></nav>
+      <div class="lamp-row">
+        <button type="button" class="btn uvbtn" aria-pressed="false"><i class="bulb" aria-hidden="true"></i><span>UV lamp</span></button>
+        <p class="note">Some of this paper is printed in invisible ink. Switch the lamp on<span class="m"> and sweep it over the pages</span> to see it.</p>
       </div>
-    </li>
-    {% endfor %}
-  </ul>
+      <div class="lamp-row">
+        <button type="button" class="btn reprint"><i class="re" aria-hidden="true">↻</i><span>New print run</span></button>
+        <p class="note">Every visit is a new print run: other patterns, inks and stamp angles. The entries stay the same. <span id="run-info"></span></p>
+      </div>
+      <div class="obs"><p class="label">Observations</p><p class="obs-t" id="uv-hidden"></p></div>
+      <p class="mrz" aria-hidden="true" id="mrz"></p>
+    </div>
+    <p class="pg" aria-hidden="true"><span class="perf serial"></span><b>01</b></p>
+  </section>
+  <div class="spacer" aria-hidden="true"></div>
+  </div>
+  </div>
 
+  <!-- year pages are added here by stamps.js, from the YAML -->
+  <div id="years"></div>
+
+  <section class="leaf" id="cve" data-name="CVE" aria-labelledby="cve-title">
+    <div class="ptn" aria-hidden="true"></div><div class="band t" aria-hidden="true"></div><p class="micro t" aria-hidden="true"></p>
+    <div class="holo" aria-hidden="true"></div>
+    <div class="uvl" aria-hidden="true"><i class="uv-fib"></i><i class="uv-ros"></i></div>
+    <div class="in">
+      <p class="label"><span class="pno"></span> <span class="sep">/</span> Public record</p>
+      <h2 id="cve-title">CVEs</h2>
+      <p class="body" id="cve-note"></p>
+      <div id="cve-list"></div>
+    </div>
+    <p class="pg" aria-hidden="true"><span class="perf serial"></span><b class="pnum"></b></p>
+  </section>
+
+  <section class="leaf" id="register" data-name="Register" aria-labelledby="reg-title">
+    <div class="ptn" aria-hidden="true"></div><div class="band t" aria-hidden="true"></div><p class="micro t" aria-hidden="true"></p>
+    <div class="holo" aria-hidden="true"></div>
+    <div class="uvl" aria-hidden="true"><i class="uv-fib"></i></div>
+    <div class="in">
+      <p class="label"><span class="pno"></span> <span class="sep">/</span> Register</p>
+      <h2 id="reg-title">Register of entries</h2>
+      <p class="body">Everything in this booklet as a plain list, for when you just need the link.</p>
+      <div class="reg-tools">
+        <div class="chips" id="chips" role="group" aria-label="Show one year"></div>
+        <div class="sort" role="group" aria-label="Order"><button type="button" class="chip on" data-sort="date" aria-pressed="true">Newest first</button><button type="button" class="chip" data-sort="project" aria-pressed="false">By project</button></div>
+      </div>
+      <p class="reg-count" id="reg-count" aria-live="polite"></p>
+      <ol class="reg" id="reg"></ol>
+    </div>
+    <p class="pg" aria-hidden="true"><span class="perf serial"></span><b class="pnum"></b></p>
+  </section>
+
+  <footer class="leaf foot" id="end" data-name="End">
+    <div class="ptn" aria-hidden="true"></div><div class="band t" aria-hidden="true"></div>
+    <div class="holo" aria-hidden="true"></div>
+    <div class="uvl" aria-hidden="true"><i class="uv-fib"></i><i class="uv-ros"></i></div>
+    <div class="in">
+      <p class="label">Last page</p>
+      <h2>Need a security review?</h2>
+      <p class="body">Write to <a href="mailto:me@shayan.es">me@shayan.es</a>, or see the <a href="{{ '/connect/' | relative_url }}" target="_blank" rel="noopener">other ways to reach me</a>.</p>
+      <ul class="next">
+        <li><a href="{{ '/career/' | relative_url }}"><span>Experience: where these reviews were done</span><b aria-hidden="true">→</b></a></li>
+        <li><a href="{{ '/projects/' | relative_url }}"><span>Projects: the security tools I built along the way</span><b aria-hidden="true">→</b></a></li>
+        <li><a href="{{ '/scholar/' | relative_url }}"><span>Publications: the research side</span><b aria-hidden="true">→</b></a></li>
+      </ul>
+      <p class="mail">me@shayan.es</p>
+    </div>
+    <div class="band b" aria-hidden="true"></div>
+  </footer>
+</main>
+
+<!-- always in reach: where you are in the booklet, the lamp, a new print run -->
+<div id="bar">
+  <p class="where" aria-hidden="true"><span id="bar-pg">Cover</span></p>
+  <button type="button" class="btn uvbtn" aria-pressed="false"><i class="bulb" aria-hidden="true"></i><span>UV<span class="w"> lamp</span></span></button>
+  <button type="button" class="btn reprint" aria-label="New print run"><i class="re" aria-hidden="true">↻</i><span class="w">New print run</span></button>
 </div>
-</div>
+<div id="beam" aria-hidden="true"></div>
+<div id="press" aria-hidden="true"></div>
 
-<style>
-/* Audits Page Container */
-.audits-page {
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 2rem;
-}
-
-/* Audit Page Styles */
-.audit-item {
-  display: flex;
-  align-items: flex-start;
-  margin-bottom: 1rem;
-  padding: 0.75rem 0;
-  border-bottom: 1px solid #e5e7eb;
-  transition: all 0.3s ease;
-}
-
-.audit-item:last-child {
-  border-bottom: none;
-}
-
-.audit-item:hover {
-  padding-left: 0.5rem;
-  background: #f9fafb;
-  border-radius: 6px;
-}
-
-.audit-month {
-  flex: 0 0 60px;
-  font-weight: 600;
-  color: #ff6b35;
-  font-size: 0.95rem;
-}
-
-.audit-content {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.audit-main {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.audit-actions {
-  flex-shrink: 0;
-}
-
-.audit-project {
-  font-weight: 600;
-  color: #1e3a5f;
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-
-.audit-project:hover {
-  color: #ff6b35;
-}
-
-.audit-separator {
-  color: #9ca3af;
-  font-size: 0.8rem;
-}
-
-.audit-title {
-  color: #4b5563;
-}
-
-.audit-report-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 1rem;
-  background: #ff6b35;
-  color: #fff;
-  text-decoration: none;
-  border-radius: 6px;
-  font-size: 0.875rem;
-  font-weight: 500;
-  transition: all 0.2s ease;
-  box-shadow: 0 2px 4px rgba(255, 107, 53, 0.2);
-}
-
-.audit-report-btn:hover {
-  background: #e55a2b;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 8px rgba(255, 107, 53, 0.3);
-  text-decoration: none;
-  color: #fff;
-}
-
-.audit-report-btn i {
-  font-size: 0.8rem;
-}
-
-.audit-report-disabled {
-  background: #e5e7eb;
-  color: #9ca3af;
-  cursor: not-allowed;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-.audit-report-disabled:hover {
-  background: #e5e7eb;
-  color: #9ca3af;
-  transform: none;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-/* Archive year styling */
-.archive-year {
-  font-size: 1.75rem;
-  font-weight: 700;
-  color: #1e3a5f;
-  margin: 2rem 0 1rem 0;
-  padding-bottom: 0.5rem;
-  border-bottom: 3px solid #ff6b35;
-  display: inline-block;
-}
-
-.archive-title:first-child .archive-year {
-  margin-top: 0;
-}
-
-/* Dark mode support */
-[data-theme="dark"] .audit-item {
-  border-bottom-color: var(--border-color);
-}
-
-[data-theme="dark"] .audit-item:hover {
-  background: var(--surface-color);
-}
-
-[data-theme="dark"] .audit-project {
-  color: #ff6b35;
-}
-
-[data-theme="dark"] .audit-project:hover {
-  color: #ff8555;
-}
-
-[data-theme="dark"] .audit-title {
-  color: var(--text-color);
-}
-
-[data-theme="dark"] .audit-report-btn {
-  background: rgba(255, 107, 53, 0.1);
-  color: #ff6b35;
-  border: 1px solid #ff6b35;
-  box-shadow: 0 2px 4px rgba(255, 107, 53, 0.1);
-}
-
-[data-theme="dark"] .audit-report-btn:hover {
-  background: rgba(255, 107, 53, 0.2);
-  color: #ff8555;
-  border-color: #ff8555;
-  box-shadow: 0 4px 8px rgba(255, 107, 53, 0.2);
-}
-
-[data-theme="dark"] .audit-report-disabled {
-  background: rgba(107, 114, 128, 0.1);
-  color: #6b7280;
-  border: 1px solid #4b5563;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-[data-theme="dark"] .audit-report-disabled:hover {
-  background: rgba(107, 114, 128, 0.1);
-  color: #6b7280;
-  border-color: #4b5563;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-[data-theme="dark"] .archive-year {
-  color: var(--text-color);
-}
-
-[data-theme="dark"] .audit-separator {
-  color: var(--text-muted);
-}
-
-/* Mobile responsiveness */
-@media (max-width: 768px) {
-  .audits-page {
-    padding: 1rem;
-  }
-  
-  .audit-content {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.75rem;
-  }
-  
-  .audit-main {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.25rem;
-  }
-  
-  .audit-actions {
-    align-self: flex-end;
-  }
-  
-  .audit-report-btn {
-    padding: 0.4rem 0.8rem;
-    font-size: 0.8rem;
-  }
-  
-  .audit-separator {
-    display: none;
-  }
-  
-  .audit-month {
-    flex: 0 0 50px;
-    font-size: 0.85rem;
-  }
-  
-  .archive-year {
-    font-size: 1.5rem;
-  }
-}
-</style>
+{% comment %}
+  The data. The YAML is handed to the browser as it is; assets/pages/audits/build-data.js turns it into
+  window.AUDITS (sorting, counts, the record lines, the security tools), and stamps.js draws the booklet.
+  To add a review: add an entry to _data/index/audits.yml (project, title, year "2025/05", project-url, url).
+{% endcomment %}
+<script>
+window.PAGE = { assets: "{{ '/assets/pages/audits/' | relative_url }}", site: "{{ site.baseurl }}" };
+window.SITE_DATA = {
+  audits: {{ site.data.index.audits | jsonify }},
+  cve: {{ site.data.index.cve | jsonify }},
+  careers: {{ site.data.index.careers | jsonify }},
+  writings: {{ site.data.index.writings | jsonify }},
+  projects: {{ site.data.index.projects | jsonify }}
+};
+</script>
+<script src="{{ '/assets/pages/audits/build-data.js' | relative_url }}"></script>
+<script src="{{ '/assets/pages/audits/guilloche.js' | relative_url }}"></script>
+<script src="{{ '/assets/pages/audits/stamps.js' | relative_url }}"></script>
