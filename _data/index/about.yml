@@ -1,0 +1,161 @@
+# The words of the About page ("Teardown", /about/). Add a highlight by adding a list item; nothing else to touch.
+# Lines marked "# NEW" or "# CHANGED" were drafted on 24 Dec 2026 from the site's own data and wait for Shayan's approval.
+#
+# Everything unmarked is the wording of the earlier About page, unchanged. Text may hold links (<a href>),
+# <i>, <em>, <b>, <br>. Paths that start with / are site paths (/scholar/ and so on).
+
+# The photograph that is taken apart. The page uses its optimised copy and printed plates when
+# assets/pages/about/img-manifest.js lists this path, and otherwise this file itself, without plates.
+portrait: /img/shayan_about.jpeg
+
+# The line under the name on the first screen.
+lede: "I learn how things work by taking them apart, so this page does the same to me. Scroll, and it comes apart one layer at a time."
+
+# The words on the plates of the exploded portrait (from the site tagline and the first paragraph).
+plates:
+  - "security researcher (“hacker”)"
+  - "educator"
+  - "human-centered technologist"
+base_plate: "“a talent for breaking things”"
+
+# Who I Am: one step per paragraph. "figure" picks the drawing beside it
+# (laptop, radio, atm, mic, camera); leave it out and the page draws a generic module.
+# "caption" is the few words under the drawing.
+story:
+  - figure: laptop
+    caption: "security researcher (“hacker”)"
+    # CHANGED: only the sentence that starts "Currently, I’m". It was:
+    #   Currently, I’m a post-doctoral fellow at NOVA SBE Data, Operations & Technology Knowledge Center, contributing to ...
+    # The professor role now comes first (careers.yml: Assistant Professor, Adjunct, 2026 - Present).
+    text:
+      - >-
+        I’m a security researcher (“hacker”), technologist, and educator, who bridges the gap between cutting-edge
+        blockchain technology and real-world security challenges. With a PhD on the topic of
+        “<a href="/scholar/#publications"><i>Uncovering Blockchain Challenges: Technical Nuances and Their Unforeseen Consequences</i></a>”,
+        I combine rigorous research with hands-on industry experience to advance the security of decentralized systems.
+        Currently, I’m an adjunct assistant professor at
+        <a href="https://www.novasbe.unl.pt/" target="_blank">Nova School of Business &amp; Economics (Nova SBE)</a>,
+        teaching Blockchain Fundamentals within the Master’s in Management program, and a post-doctoral fellow at
+        <a href="https://www.novasbe.unl.pt/en/research/research-knowledge-centers/data-operations-technology" target="_blank">NOVA SBE Data, Operations &amp; Technology Knowledge Center</a>,
+        contributing to the <a href="https://blockchain.pt" target="_blank">BLOCKCHAIN.PT</a> Agenda, a Portuguese
+        initiative co-funded by the PRR and NextGenerationEU to advance blockchain research and adoption.
+
+  - figure: radio
+    caption: "my grandma’s radio"
+    text:
+      - >-
+        From an early age, I had a talent for breaking things, whether it was my grandma’s radio or school’s computer.
+        My first company started from jailbreaking my friends iPhones (and iPod touches-RIP), and I was drawn to the
+        thrill of finding exploits and learning the inside out of every system I encountered. This passion for
+        understanding how things work, and where they can fail, has been a constant throughout my career.
+
+  - figure: atm
+    caption: "the challenges of ATM mass production"
+    text:
+      - >-
+        My <a href="/career/">professional evolution</a> began as a “Blockchain Engineer” at Bitaccess, when we were
+        still figuring out what Bitcoin could become while learning about the challenges of ATM mass production.
+        I then transitioned to a Security Engineer role at ConsenSys Diligence, where I found my true calling in Web3
+        code auditing and security reviews. Ether Capital was my next stop, where I served as Chief Technology Officer,
+        diving deep into the publicly traded markets (TradFi) with a focus on Ethereum technology and staking.
+        At Creed, we tried out a new approach to security work in Web3, and I later co-founded Rebellion to build
+        authentication infrastructure for the AI age.
+      - >-
+        These days I split my time between research and teaching as a post-doctoral fellow and adjunct professor at
+        Nova SBE. Along the way, I’ve contributed to the community through
+        <a href="/talks/#academic-lectures">talks</a>, <a href="/podcasts/">podcasts</a>, and
+        <a href="/scholar/#publications">research publications</a> that explore the intersection of technology,
+        applied philosophy, and governance.
+
+  - figure: mic
+    caption: "workshops, panels, podcasts"
+    text:
+      - >-
+        I’m passionate about education and human connection, especially through
+        <a href="/talks/#workshops-panels">workshops, panels</a>, <a href="/podcasts/">podcasts</a>, and
+        collaborate on interdisciplinary research around decentralized systems.
+
+  - figure: camera
+    caption: "analogue photography"
+    text:
+      - >-
+        When I’m not debugging smart contracts or reverse-engineering protocols, you might find me creating
+        <a href="/art/">digital art</a> that explores the intersection of technology and human creativity, or
+        experimenting with <a href="https://www.instagram.com/shayanbahal" target="_blank">analogue photography</a>,
+        or building <a href="/projects/">tools</a> that make complex blockchain concepts more accessible. Lately,
+        I’ve been obsessing over “vibecoding”, that magical moment when an idea transforms into a fully functioning
+        application within a few hours. My latest experiments in bringing these digital dreams to life using AI can
+        be found in my <a href="/apps/">app collection</a>.
+
+# The code under the last step. Pressing it (or typing it) takes everything apart at once.
+code: "↑ ↑ ↓ ↓ ← → ← → B A"
+
+# What comes next: shown as a note on top of the parts list.
+next:                                   # NEW (your words from the review note, one line, no more detail)
+  label: "Next"                         # NEW
+  text: "My new academic challenge is to write a paper and a tool for offline stablecoin transactions."   # NEW
+
+# Journey Highlights, newest first. The page lays out any number of them.
+highlights:
+  - years: "2026-Present"               # NEW (careers.yml: 2026 - Present)
+    title: "Assistant Professor, Adjunct"                                                                  # NEW (careers.yml, highlights.yml)
+    text: "Teaching Blockchain Fundamentals in the Nova SBE Master’s in Management program"                 # NEW (highlights.yml, word for word)
+
+  - years: "2026"                       # NEW (teaching.yml: January 2026 and May - June 2026)
+    title: "Blockchain Academy"                                                                            # NEW (teaching.yml)
+    text: "Instructor in the free Blockchain Academy under the BLOCKCHAIN.PT project: first edition at Nova SBE (January 2026), second edition at Universidade da Beira Interior, Covilhã (May - June 2026)"   # NEW (built from teaching.yml)
+
+  - years: "2026"                       # NEW (projects.yml and highlights.yml: year 2026)
+    title: "MoaV (Mother of All VPNs)"                                                                     # NEW (projects.yml)
+    text: "Multi-protocol internet censorship circumvention stack: one command turns a cheap VPS into a node running 16+ circumvention protocols"   # NEW (highlights.yml, word for word but for the colon)
+
+  - years: "2025-Present"               # NEW (education.yml: 2025 - Present)
+    title: "Post-doctoral Fellow"                                                                          # NEW (education.yml)
+    text: "Blockchain research &amp; adoption under the BLOCKCHAIN.PT Agenda, at the Nova SBE Data, Operations &amp; Technology Knowledge Center"   # NEW (education.yml)
+
+  - years: "2024-2025"
+    title: "Web3 Security &amp; Vibecoding"   # CHANGED: was "Current Focus", which 2024-2025 no longer is. The text below is untouched.
+    text: "Leading Web3 security initiatives, conducting risk assessments, and vibecoding human-centric tools and applications"
+
+  - years: "2021-2023"
+    title: "Deep Dive into Ethereum Staking"
+    text: "R&amp;D on enterprise-grade Ethereum staking infrastructure, solo-staking, and regulatory challenges"
+
+  - years: "2017-2021"
+    title: "Academic &amp; Industry Balance"
+    text: "PhD research while conducting security audits for blockchain projects"
+
+  - years: "2013-2015"
+    title: "wth is Bit coin"
+    text: "While researching “Anomoly detection in Linux Kernel” I came across Bitcoin, and it seemed too good to be true. I spent six months trying to break it, but, as I often joke, it broke me. Later that year, I switched my master’s program to focus on the Bitcoin usability"
+
+# Component groups: any number of groups, any number of items in each.
+groups:
+  - title: "Areas of Expertise"
+    items:
+      - title: "Security Research"
+        text: "Security code review, Smart contract auditing, risk assessment, and architecture design"
+      - title: "Blockchain Technology"
+        text: "Ethereum, staking, Bitcoin, and decentralized system design"
+      - title: "AI-driven Development"
+        text: "Full-stack AI development, workflows, and automation"
+      - title: "Education &amp; Mentorship"
+        text: "Conference speaking, podcast host, and hackathon mentoring"
+
+  - title: "What Drives Me"
+    items:
+      - title: "Security First"
+        text: "Building a safer digital world through proactive security research"
+      - title: "Open Source"
+        text: "Contributing to and supporting open-source tools and protocols"
+      - title: "Knowledge Sharing"
+        text: "Teaching and mentoring the next generation of technologists"
+      - title: "Creative Problem Solving"
+        text: "Approaching technical challenges with innovative solutions"
+
+# The last sheet.
+contact:
+  title: "Get in Touch"
+  text: "Interested in collaboration or have questions?"
+  button: "Get in Touch"
+  link: /connect/

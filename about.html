@@ -1,0 +1,132 @@
+---
+layout: inner
+title: About
+permalink: /about/
+description: "Learn about Shayan Eskandari's professional journey as a Security Researcher, Blockchain Researcher, and Human-Centered Technologist. PhD in Information Systems Engineering from Concordia University, post-doctoral fellow and adjunct professor at Nova SBE."
+keywords: ["Shayan Eskandari", "blockchain security", "smart contract auditing", "cybersecurity research", "PhD", "Concordia University", "Nova SBE", "post-doctoral fellow", "security engineer"]
+page_slug: about
+css: [teardown.css]
+---
+<header id="top">
+  <div class="left"><a class="tape me" href="{{ '/' | relative_url }}">Shayan Eskandari</a><span class="tape here">About</span></div>
+  <button class="tape menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+{% include inner/menu.html %}
+<button class="cue" type="button" aria-label="Scroll down to begin">
+  <span class="tape">Scroll</span>
+  <span class="cue-rail" aria-hidden="true"><i></i></span>
+  <span class="cue-arrow" aria-hidden="true"></span>
+</button>
+<noscript><p>This page is drawn by scripts from its data file. Turn them on to read it.</p></noscript>
+
+<main>
+  <!-- Sheet 1: one portrait, separated into printed plates as you scroll -->
+  <section id="hero" aria-labelledby="h-name">
+    <div class="pin">
+      <div class="stage" id="stage">
+        <div class="stack" id="stack" role="img" aria-label="A portrait of Shayan Eskandari. As you scroll it separates into a stack of printed plates, each labelled with one of the words he uses for himself."></div>
+      </div>
+      <div class="hcap">
+        <div class="row">
+          <p class="kick" style="margin:0">Exploded view · Sheet 1 of 5</p>
+          <p class="rd kick" style="margin:0" aria-hidden="true">Apart <b id="rd-p">00</b>%</p>
+        </div>
+        <div>
+          <h1 id="h-name">Shayan Eskandari</h1>
+          <p class="tag" id="tag">Security Researcher, Educator &amp; Human-Centered Technologist</p>
+          <p class="lede" id="lede">I learn how things work by taking them apart, so this page does the same to me. Scroll, and it comes apart one layer at a time.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sheet 2: his story, in his words, one step at a time -->
+  <section class="sheet" id="story" aria-labelledby="h-who">
+    <p class="strip"><span><b>Sheet 2</b> · <span id="st-count">Disassembly</span></span><span>Drag a drawing to spin it</span></p>
+    <h2 id="h-who">Who I Am</h2>
+
+    <!-- one <article class="step"> per item of "story" in _data/index/about.yml, built by teardown.js -->
+    <div id="steps"></div>
+  </section>
+
+  <!-- Sheet 3: Journey Highlights, as a parts list -->
+  <section class="sheet" id="journey" aria-labelledby="h-jh">
+    <p class="strip"><span><b>Sheet 3</b> · Parts list</span><span id="jh-count"></span></p>
+    <h2 id="h-jh">Journey Highlights</h2>
+    <p class="nx" id="nx" hidden><b></b><span></span></p>
+    <table class="bom">
+      <thead><tr><th scope="col">No.</th><th scope="col">Years</th><th scope="col">Part</th><th scope="col">Note</th></tr></thead>
+      <!-- one row per item of "highlights" in _data/index/about.yml -->
+      <tbody id="bom"></tbody>
+    </table>
+  </section>
+
+  <!-- Sheet 4: component groups -->
+  <section class="sheet" id="parts" aria-label="Areas of Expertise and What Drives Me">
+    <p class="strip"><span><b>Sheet 4</b> · Component groups</span><span id="g-count"></span></p>
+    <!-- one block per item of "groups" in _data/index/about.yml -->
+    <div class="groups" id="groups"></div>
+
+    <p class="strip"><span><b>Sheet 4</b> · Bench readings</span><span id="m-count"></span></p>
+    <h2 id="h-sk">Technical Skills</h2>
+    <ul class="meters" id="meters" aria-labelledby="h-sk"></ul>
+  </section>
+
+  <!-- Sheet 5: put it back together, and get in touch -->
+  <section class="sheet close" id="reach" aria-labelledby="h-close">
+    <p class="strip"><span><b>Sheet 5</b> · Reassembly</span><span>End of manual</span></p>
+    <h2 id="h-close">Get in Touch</h2>
+    <p class="big" id="c-text">Interested in collaboration or have questions?</p>
+    <div class="btnrow">
+      <a class="btn" id="c-btn" href="{{ '/connect/' | relative_url }}"><span id="c-btn-t">Get in Touch</span> <span aria-hidden="true">→</span></a>
+      <a class="mail" href="mailto:me@shayan.es">me@shayan.es</a>
+    </div>
+    <ul class="next">
+      <li><a href="{{ '/career/' | relative_url }}"><span>Next: Experience</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="{{ '/projects/' | relative_url }}"><span>Projects</span><span aria-hidden="true">→</span></a></li>
+    </ul>
+    <p class="colophon" id="colophon"></p>
+  </section>
+</main>
+
+<div id="bench" class="wait" role="group" aria-label="Bench controls">
+  <button type="button" id="b-apart" aria-pressed="false">Take it apart</button>
+  <button type="button" id="b-new" aria-label="New bench" title="New bench: other colours, plates and drift"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.300 5.700M20 4v7h-7"/></svg><span>New bench</span></button>
+</div>
+<div id="flash" aria-hidden="true"></div>
+
+<script>
+(()=>{const b=document.querySelector('#top .menu'),m=document.getElementById('menu');
+b.addEventListener('click',()=>{const o=m.hidden;m.hidden=!o;b.setAttribute('aria-expanded',o);b.textContent=o?'Close':'Menu'});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden)b.click()});})();
+</script>
+<script>
+/* Scroll cue: shows on the first screen, leaves for good once the visitor has scrolled most of a screen,
+   turns red and bobs faster if nothing has happened for 5 seconds, and a click or tap scrolls one screen. */
+(()=>{const c=document.querySelector('.cue');if(!c)return;
+const vh=innerHeight;let learned=false,t=setTimeout(()=>c.classList.add('cue-nudge'),5000);
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function on(){const y=window.scrollY;
+  if(y>vh*.6)learned=true;
+  c.classList.toggle('cue-gone',learned||y>24);
+  if(y>24&&t){clearTimeout(t);t=0}}
+addEventListener('scroll',on,{passive:true});on();
+c.addEventListener('click',()=>{scrollTo({top:Math.round(vh*.92),behavior:calm?'auto':'smooth'})});
+})();
+</script>
+{% comment %}
+  The page's data, straight from the YAML: add an item to _data/index/about.yml (or a skill to skills.yml)
+  and it shows here. build-data.js turns it into window.ABOUT, which teardown.js draws.
+{% endcomment %}
+<script>
+window.PAGE = { assets: "{{ '/assets/pages/about/' | relative_url }}", site: "{{ site.baseurl }}" };
+window.SITE_DATA = {
+  about: {{ site.data.index.about | jsonify }},
+  skills: {{ site.data.index.skills | jsonify }},
+  owner: { name: {{ site.owner.name | jsonify }}, job: {{ site.owner.job | jsonify }} }
+};
+</script>
+<script src="{{ '/assets/pages/about/img-manifest.js' | relative_url }}"></script>
+<script src="{{ '/assets/pages/about/build-data.js' | relative_url }}"></script>
+<script src="{{ '/assets/pages/about/objects.js' | relative_url }}"></script>
+<script src="{{ '/assets/pages/about/teardown.js' | relative_url }}"></script>
