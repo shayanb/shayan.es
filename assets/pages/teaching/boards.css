@@ -1,0 +1,269 @@
+/* Teaching, "Boards": the sliding chalkboards. Moved here from the page design's inline style; the code is boards.js and doodles.js. */
+@font-face{font-family:TapeMono;src:url(../shared/dm-mono-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Fred;src:url(fonts/fredericka-the-great-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Bell;src:url(fonts/schoolbell-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Karla;src:url(fonts/karla-latin-wght-normal.woff2) format('woff2');font-weight:200 800;font-display:swap}
+:root{
+  --tape:#101010;--tape-ink:#f4f1ea;--tape-hot:#f0392b;
+  --wall:#d8d0c1;--wall2:#c6bdac;--recess:#26221f;
+  --slate:#22382f;--slate2:#1a2c25;          /* set per visit */
+  --white:#f2efe7;--dim:rgba(242,239,231,.76);--faint:rgba(242,239,231,.3);
+  --chalk:#f3d97a;                             /* the coloured chalk in hand, set per visit and by the tray */
+  --display:Fred,"Chalkboard SE","Comic Sans MS",Georgia,serif;
+  --note:Bell,"Chalkboard SE","Bradley Hand",cursive;
+  --body:Karla,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:TapeMono,ui-monospace,"SF Mono",Menlo,monospace;
+  --beam:58px;--tray:62px;--side:11px;
+  --cue-ink:#f2efe7;--cue-bottom:calc(var(--tray) + 12px);   /* the shared Scroll cue: chalk-white rail, standing on the board's foot just above the tray */
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--wall);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--wall);color:var(--white);font:400 16px/1.52 var(--body);overflow-x:clip;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--chalk);outline-offset:3px;border-radius:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ---- label tape, shared with the homepage ---- */
+.tape{display:inline-block;background:var(--tape);color:var(--tape-ink);font:500 12px/1 TapeMono,ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;padding:8px 10px 7px;border:0;border-radius:1.5px;cursor:pointer;
+  background-image:linear-gradient(rgba(255,255,255,.2),rgba(255,255,255,0) 45%,rgba(0,0,0,.3));text-shadow:0 1.5px 0 rgba(0,0,0,.55);box-shadow:0 2px 5px rgba(0,0,0,.4)}
+a.tape:hover,button.tape:hover{background-color:var(--tape-hot)}
+#top{position:fixed;z-index:50;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:14px clamp(14px,4vw,40px);pointer-events:none}
+#top>*{pointer-events:auto}
+#top .left{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:384px){#top{gap:6px;padding-left:10px;padding-right:10px}#top .left{gap:5px;flex-wrap:nowrap}#top .tape{font-size:11px;letter-spacing:.09em;padding-left:7px;padding-right:7px;white-space:nowrap}}
+#top .me{transform:rotate(-1.5deg)}#top .here{transform:rotate(1deg);cursor:default}#top .menu{transform:rotate(-1deg);min-height:28px}
+#menu{position:fixed;z-index:49;top:52px;right:clamp(14px,4vw,40px);display:flex;flex-direction:column;align-items:flex-end;gap:7px}
+#menu[hidden]{display:none}
+#menu a:nth-child(odd){transform:rotate(1.2deg)}#menu a:nth-child(even){transform:rotate(-1deg)}
+#menu a[aria-current]{background-color:var(--tape-hot)}
+
+/* ---- the shared scroll cue (kit/scrollcue.html), unchanged ---- */
+.cue{position:fixed;z-index:48;left:50%;bottom:var(--cue-bottom,calc(18px + env(safe-area-inset-bottom,0px)));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;
+  background:none;border:0;padding:8px 14px;margin:0;cursor:pointer;color:var(--cue-ink,var(--tape));-webkit-tap-highlight-color:transparent;
+  transition:opacity .45s ease,visibility 0s linear 0s;opacity:1;visibility:visible}
+.cue .tape{font-size:13px;padding:10px 14px 9px;transform:rotate(-1.2deg);animation:cue-bob 1.9s cubic-bezier(.45,0,.55,1) infinite}
+.cue .cue-rail{position:relative;display:block;width:2px;height:34px;border-radius:1px;background:currentColor;opacity:.55;overflow:visible}
+.cue .cue-rail i{position:absolute;left:-3px;top:0;width:8px;height:8px;border-radius:50%;background:var(--tape-hot,#f0392b);animation:cue-fall 1.9s cubic-bezier(.5,0,.6,1) infinite}
+.cue .cue-arrow{display:block;width:12px;height:12px;margin-top:-13px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);opacity:.8}
+.cue:hover .tape,.cue:focus-visible .tape,.cue.cue-nudge .tape{background-color:var(--tape-hot,#f0392b)}
+.cue:focus-visible{outline:2px solid var(--tape-hot,#f0392b);outline-offset:2px}
+.cue.cue-gone{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s ease,visibility 0s linear .45s}
+.cue.cue-nudge .tape{animation-duration:1.1s}
+@keyframes cue-bob{0%,100%{transform:rotate(-1.2deg) translateY(0)}50%{transform:rotate(-1.2deg) translateY(5px)}}
+@keyframes cue-fall{0%{transform:translateY(-4px);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:translateY(30px);opacity:0}}
+@media (min-width:900px){.cue .tape{font-size:14px;padding:12px 18px 11px}.cue .cue-rail{height:44px}@keyframes cue-fall{0%{transform:translateY(-4px);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:translateY(40px);opacity:0}}}
+@media (max-height:620px){.cue .cue-rail,.cue .cue-arrow{display:none}}
+@media (prefers-reduced-motion:reduce){.cue .tape,.cue .cue-rail i{animation:none}.cue .cue-rail i{top:13px}}
+.chalk-in-hand .cue{opacity:0;visibility:hidden;pointer-events:none}   /* with the chalk in hand a drag draws, so the cue steps aside */
+
+/* ---- the hall: a beam the boards slide up behind, the bay they hang in, the chalk tray ---- */
+/* The hall is as tall as the large viewport and never resizes; the bay is sized from the small viewport, so the tray is in view with a phone's toolbar
+   showing, and when the toolbar slides away only more wall appears under the tray. Nothing moves or re-measures in mid-scroll. */
+#hall{position:fixed;top:0;left:0;right:0;height:100vh;height:100lvh;display:flex;flex-direction:column;background:var(--wall2)}
+#beam{flex:none;height:var(--beam);position:relative;z-index:6;
+  background:linear-gradient(#e3dccf,var(--wall) 60%,var(--wall2));box-shadow:0 5px 12px rgba(0,0,0,.45)}
+#beam::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(#aaa49a,#77726a 55%,#4d4944)}
+#bay{flex:none;height:calc(100vh - var(--beam) - var(--tray));height:calc(100svh - var(--beam) - var(--tray));position:relative;overflow:hidden;overflow:clip;min-height:0;
+  background:linear-gradient(90deg,rgba(0,0,0,.4),transparent 9%,transparent 91%,rgba(0,0,0,.4)),linear-gradient(#1b1816,var(--recess) 30%,#332e2a)}
+.rail{position:absolute;top:0;bottom:0;width:5px;background:linear-gradient(90deg,#8d877d,#d9d5cc 45%,#77726a);z-index:1}
+.rail.l{left:calc(var(--side) - 8px)}.rail.r{right:calc(var(--side) - 8px)}
+.rail .cw{display:none}
+#boards{position:absolute;inset:0;z-index:2}
+#sheen{position:absolute;z-index:3;left:0;top:0;width:150vmax;height:150vmax;margin:-75vmax 0 0 -75vmax;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(255,255,255,.085),rgba(255,255,255,.03) 45%,transparent 72%);transform:translate3d(50vw,30vh,0)}
+#dust{position:absolute;inset:0;z-index:4;width:100%;height:100%;pointer-events:none}
+#note{position:absolute;z-index:5;left:50%;bottom:12px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 28px);background:var(--tape);color:var(--tape-ink);font:400 17px/1.25 var(--note);padding:8px 14px;border-radius:3px;box-shadow:0 6px 16px rgba(0,0,0,.5);text-align:center}
+#note[hidden]{display:none}
+#note.up{bottom:124px}
+
+#under{flex:1;min-height:0;background:linear-gradient(rgba(0,0,0,.3),rgba(0,0,0,0) 26px)}
+#tray{flex:none;height:var(--tray);position:relative;z-index:6;display:flex;align-items:center;gap:4px;padding:0 6px;
+  background:linear-gradient(#b08a5c,#8f6c44 22%,#7a5a37 70%,#5e4428);box-shadow:0 -4px 10px rgba(0,0,0,.5),inset 0 2px 0 rgba(255,255,255,.28),inset 0 -6px 8px rgba(0,0,0,.28)}
+#tray::before{content:"";position:absolute;left:0;right:0;top:-7px;height:7px;background:linear-gradient(#cfa873,#9a7448)}
+.chalks{display:flex;align-items:center}
+.stick{width:30px;height:46px;padding:0;border:0;background:none;cursor:pointer;position:relative}
+.stick i{position:absolute;left:1px;right:1px;top:50%;height:10px;margin-top:-5px;border-radius:3px;background:var(--c);transform:rotate(var(--r,-8deg));
+  box-shadow:0 2px 2px rgba(0,0,0,.4),inset 0 -3px 2px rgba(0,0,0,.18),inset 0 2px 1px rgba(255,255,255,.5);transition:transform .2s}
+.stick[aria-pressed="true"] i{transform:translateY(-9px) rotate(-24deg) scale(1.12)}
+.tbtn{min-height:46px;padding:4px 9px;border:0;border-radius:5px;background:rgba(40,26,12,.34);color:#fff4e2;font:500 10.5px/1.25 var(--mono);letter-spacing:.11em;text-transform:uppercase;cursor:pointer;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 1px 0 rgba(0,0,0,.25);display:inline-flex;align-items:center;gap:7px;text-align:left}
+.tbtn:hover{background:rgba(40,26,12,.55)}
+.tbtn[aria-pressed="true"]{background:var(--chalk);color:#1c1508}
+.tbtn[disabled]{opacity:.55;cursor:default}
+.felt{flex:none;width:26px;height:15px;border-radius:2px;background:linear-gradient(#c7a06a 0 38%,#2e2b29 38%);box-shadow:0 2px 2px rgba(0,0,0,.4)}
+#pick{display:none}
+.touch #pick{display:inline-flex}
+#count{margin-left:auto;font:500 11.5px/1 var(--mono);letter-spacing:.12em;color:#fff4e2;padding:0 6px;white-space:nowrap;display:none}
+#trayhint{font:400 17px/1.2 var(--note);color:#fff1d8;margin-left:10px;display:none}
+
+/* ---- one board ---- */
+.board{position:absolute;left:var(--side);right:var(--side);top:0;height:calc(100% - 9px);transform:translateY(-108%);touch-action:pan-y}
+.board.near{will-change:transform}   /* the board in view and its neighbours: layers ready before they move */
+.slate{position:absolute;inset:0;border:6px solid #9a948a;border-color:#bdb8ae #8f8a80 #6f6a62 #a39d93;border-radius:4px;overflow:hidden;
+  background:
+    radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(0,0,0,.28)),
+    repeating-linear-gradient(92deg,rgba(255,255,255,.012) 0 3px,transparent 3px 11px),
+    linear-gradient(175deg,var(--slate),var(--slate2));
+  box-shadow:0 12px 26px rgba(0,0,0,.6),inset 0 0 0 1px rgba(0,0,0,.5),inset 0 10px 24px rgba(0,0,0,.22)}
+.slate::before{content:"";position:absolute;inset:0;background-image:var(--grain);background-size:220px 220px;opacity:.5;pointer-events:none}
+.ghost,.smear{position:absolute;inset:0;pointer-events:none}
+.ghost i,.smear i{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,var(--a,.05)),transparent)}
+.smear{opacity:0}
+.flow{position:absolute;left:16px;right:16px;top:16px;height:var(--fh,calc(100% - 44px))}
+.cue-room .flow{height:calc(var(--fh,calc(100% - 44px)) - 74px)}   /* the first board keeps its foot clear for the Scroll cue */
+.mine{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.bno{position:absolute;right:12px;bottom:7px;font:400 16px/1 var(--note);color:var(--faint);pointer-events:none}
+
+/* chalk writing: every word waits for the write head. boards.js sets opacity (or the wipe, or the stroke) on each thing as the head reaches it */
+.w,.in{opacity:0}
+.wipe .w{display:inline-block;opacity:1}
+
+.head{break-inside:avoid;padding-bottom:2px}
+.kick{font:500 11.5px/1.35 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--chalk);margin:0 0 7px}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance;color:var(--white);text-shadow:0 0 1px rgba(255,255,255,.35)}
+h1{font-size:clamp(60px,19vw,132px);line-height:.92;margin:2px 0 12px;position:relative;width:max-content;max-width:100%}
+h2{font-size:clamp(27px,7.6vw,44px);line-height:1.07}
+h2.long{font-size:clamp(23px,6.3vw,38px)}
+h3{font-size:clamp(21px,5.6vw,27px);line-height:1.12;margin-top:2px}
+/* a link is underlined once its last word is written: boards.js sets --u on the link itself */
+h2 a,h3 a,.inst a{--u:0;text-decoration:none;background:linear-gradient(var(--chalk),var(--chalk)) 0 100%/calc(var(--u)*100%) 2px no-repeat;padding-bottom:1px}
+h2 a:hover,h3 a:hover{color:var(--chalk)}
+.who{font:400 21px/1.2 var(--note);color:var(--chalk);margin:9px 0 0}
+.inst{font-size:15.5px;line-height:1.4;color:var(--dim);margin:7px 0 0}
+.inst a{color:var(--white);background-size:calc(var(--u)*100%) 1.5px;padding-bottom:2px}
+.blk{break-inside:avoid;margin:14px 0 0}
+p.d{margin:13px 0 0;max-width:62ch;text-shadow:0 0 .6px rgba(255,255,255,.3)}
+.touch p.d{text-shadow:none}   /* on phones the long paragraphs are written while the board slides: keep their paint cheap */
+p.lead{font-size:19px;line-height:1.4;margin:0 0 10px;max-width:30em}
+p.say{margin:0 0 9px;max-width:34em}
+p.chalknote{font:400 20px/1.25 var(--note);color:var(--chalk);margin:10px 0 0;max-width:26em}
+.lab{font:500 11px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:0 0 1px}
+.mods ol{list-style:none;margin:0;padding:0;counter-reset:m}
+.mods li{counter-increment:m}
+.mods button{display:flex;align-items:baseline;gap:10px;width:100%;min-height:44px;padding:8px 0 6px;border:0;background:none;text-align:left;cursor:pointer;font:400 21px/1.15 var(--note);color:var(--white)}
+.mods button::before{content:counter(m) ".";color:var(--chalk);flex:none}
+.mods button span{position:relative}
+.lk{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;column-gap:20px}
+.lk a{display:inline-block;position:relative;padding:12px 0 11px;font-size:15.5px;line-height:21px;font-weight:500;text-decoration:none;color:var(--white)}
+.lk a::after{content:" \2197";color:var(--chalk);font-size:.9em}
+.lk a>span{position:relative;background:linear-gradient(var(--faint),var(--faint)) 0 100%/100% 1px no-repeat}
+.lk a:hover{color:var(--chalk)}
+svg.ul{position:absolute;left:0;bottom:-6px;width:100%;height:9px;overflow:visible;pointer-events:none}
+svg.ul path{fill:none;stroke:var(--chalk);stroke-width:2.1;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .45s cubic-bezier(.3,.7,.2,1)}
+.on-ul svg.ul path,[aria-pressed="true"] svg.ul path{stroke-dashoffset:0}
+h1 svg.ul{bottom:-2px;height:12px}
+h1 svg.ul path{stroke-width:2.6;transition:none}
+
+/* the index on the first board */
+.idx{margin-top:16px}
+.idx ol{list-style:none;margin:3px 0 0;padding:0}
+.idx a{display:flex;align-items:baseline;gap:12px;min-height:44px;padding:9px 0 8px;border-top:1px dashed var(--faint);text-decoration:none;font:400 19.5px/1.15 var(--note);color:var(--white)}
+.idx li:last-child a{border-bottom:1px dashed var(--faint)}
+.idx a b{flex:none;font:500 11.5px/1 var(--mono);letter-spacing:.08em;color:var(--chalk);width:4.6em}
+.idx a:hover{color:var(--chalk)}
+.hint{font:400 19px/1.25 var(--note);color:var(--chalk);margin:12px 0 0}
+.hint .m{display:none}
+
+/* chalk sketches (doodles.js): the city, the topic, or something next to it. Strokes are drawn by boards.js, one after another */
+.doodle{break-inside:avoid;margin:16px 0 0;display:flex;justify-content:center}
+.doodle.left{justify-content:flex-start}.doodle.right{justify-content:flex-end}
+.doodle+.doodle{margin-top:14px}
+svg.dd{flex:none;height:100%;max-width:100%;overflow:visible}
+svg.dd path{fill:none;stroke:var(--chalk);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+svg.dd path.t{stroke:var(--white);stroke-width:1.5;opacity:.78}
+svg.dd path.w{stroke:var(--white);stroke-width:2}
+svg.dd path.b{stroke-width:3.2}
+svg.dd text{font-family:var(--note);fill:var(--chalk);opacity:0}
+svg.dd text.w{fill:var(--white)}
+
+/* the last board */
+.next{list-style:none;margin:14px 0 0;padding:0;max-width:30em}
+.next a{display:flex;justify-content:space-between;align-items:baseline;gap:14px;min-height:48px;padding:11px 0 9px;border-top:1px dashed var(--faint);text-decoration:none;font:400 22px/1.15 var(--note)}
+.next li:last-child a{border-bottom:1px dashed var(--faint)}
+.next a b{color:var(--chalk);font:500 15px/1 var(--mono);transition:transform .2s}
+.next a:hover{color:var(--chalk)}.next a:hover b{transform:translateX(4px)}
+.mail{font-size:17px;margin:16px 0 0}
+.mail a{font-weight:600;text-decoration-color:var(--chalk);text-decoration-thickness:2px;text-underline-offset:.22em}
+.cbtn{margin-top:16px;min-height:46px;padding:0 18px;border:1.5px dashed var(--white);border-radius:4px;background:none;font:400 20px/1 var(--note);color:var(--white);cursor:pointer}
+.cbtn:hover{border-color:var(--chalk);color:var(--chalk)}
+
+/* the wipe across the hall when the boards are cleaned */
+#wipe{position:absolute;z-index:5;top:0;bottom:0;left:0;width:46%;pointer-events:none;opacity:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.14) 40%,rgba(255,255,255,.3) 55%,transparent);transform:translate3d(-110%,0,0) skewX(-12deg)}
+#wipe.go{animation:wipe .7s cubic-bezier(.4,0,.3,1)}
+@keyframes wipe{0%{opacity:1;transform:translate3d(-110%,0,0) skewX(-12deg)}100%{opacity:1;transform:translate3d(330%,0,0) skewX(-12deg)}}
+
+#track{pointer-events:none}
+
+/* drawing */
+.chalk-in-hand .board{touch-action:none}
+body.drawing{user-select:none;-webkit-user-select:none}
+@media(hover:hover) and (pointer:fine){
+  .board{cursor:var(--cur,crosshair)}
+  .board a,.board button{cursor:pointer}
+  .hint .m{display:inline}.hint .t{display:none}
+}
+
+@media(max-height:640px){:root{--tray:56px}.stick{height:44px}.tbtn{min-height:44px}}
+@media(max-width:379px){.tbtn{padding:4px 7px;letter-spacing:.08em}.stick{width:28px}}
+
+@media(min-width:900px){
+  :root{--beam:62px;--tray:70px;--side:max(34px,calc((100vw - 1240px)/2))}
+  body{font-size:18.5px;line-height:1.52}
+  .slate{border-width:9px}
+  .flow{left:44px;right:44px;top:34px;columns:2;column-gap:64px;column-fill:auto}
+  .head{column-span:all;margin-bottom:6px}
+  .first .head{column-span:none}
+  .colbreak{break-before:column}
+  h2{font-size:clamp(40px,4vw,60px)}h2.long{font-size:clamp(33px,3.2vw,48px)}
+  h3{font-size:33px}
+  .kick{font-size:12.5px}.lab{font-size:12px}
+  .who{font-size:28px}.inst{font-size:18px}
+  p.lead{font-size:25px}p.chalknote{font-size:25px}
+  .mods button{font-size:26px}
+  .lk a{font-size:18px}
+  .idx a{font-size:23px}
+  .hint{font-size:24px}
+  .next a{font-size:25px}.mail{font-size:19px}
+  .bno{right:20px;bottom:12px;font-size:19px}
+  .rail{width:7px}.rail.l{left:calc(var(--side) - 22px)}.rail.r{right:calc(var(--side) - 22px)}
+  .rail .cw{display:block;position:absolute;left:-7px;width:21px;height:74px;top:0;border-radius:3px;background:linear-gradient(90deg,#3c3935,#6d6861 40%,#2b2926);box-shadow:0 4px 8px rgba(0,0,0,.5);transform:translate3d(0,40px,0)}
+  .rail .cw::before{content:"";position:absolute;left:10px;bottom:100%;width:1.5px;height:100vh;background:#8d877d}
+  #tray{padding:0 var(--side);gap:10px}
+  .stick{width:44px;height:52px}.stick i{height:12px;left:3px;right:3px;margin-top:-6px}
+  .tbtn{font-size:11.5px;padding:4px 14px}
+  #count{display:block}#trayhint{display:block}
+  .touch #trayhint{display:none}
+}
+
+@media(min-width:900px) and (max-height:780px){
+  body{font-size:16.5px}
+  .flow{top:24px}
+  h1{font-size:clamp(60px,9vw,104px)}
+  h2{font-size:clamp(34px,3.4vw,46px)}h2.long{font-size:clamp(28px,2.7vw,38px)}h3{font-size:27px}
+  .who{font-size:23px}.inst{font-size:16px}p.lead{font-size:21px}p.chalknote,.hint{font-size:21px}
+  .mods button{font-size:22px;min-height:40px}.lk a{font-size:16px;padding:9px 0 8px}.idx a{font-size:20px;min-height:38px;padding:7px 0 6px}
+}
+
+/* ---- calm version: reduced motion, or no layout engine. Boards are a plain stack. ---- */
+/* in the calm stack the first board is taller than the screen, so the cue stands on the tray instead (its centre is free here) and covers only a sliver of board */
+.calm{--cue-bottom:4px;--cue-ink:#1a1612}
+.calm #hall{position:static;display:block;height:auto;background:var(--wall)}
+.calm #under{display:none}
+.calm #beam{position:sticky;top:0;z-index:40}
+.calm #bay{height:auto;overflow:visible;padding:18px 0 8px;background:linear-gradient(90deg,rgba(0,0,0,.4),transparent 9%,transparent 91%,rgba(0,0,0,.4)),var(--recess)}
+.calm #boards{position:static}
+.calm .board{position:relative;top:auto;left:auto;right:auto;height:auto;margin:0 var(--side) 22px;transform:none;cursor:auto}
+.calm .slate{position:relative;inset:auto}
+.calm .flow{position:relative;inset:auto;left:auto;right:auto;top:auto;height:auto;padding:16px 16px 40px;opacity:1}
+.calm .doodles{display:flex;flex-wrap:wrap;gap:6px 34px;align-items:flex-end;break-inside:avoid}
+.calm svg.dd path{stroke-dashoffset:0}.calm svg.dd text{opacity:1}.calm h1 svg.ul path{stroke-dashoffset:0}
+.calm .w,.calm .in{opacity:1}.calm h2 a,.calm h3 a,.calm .inst a{--u:1}
+.calm .rail,.calm #sheen,.calm #dust,.calm #wipe,.calm #pick,.calm #eraser,.calm #trayhint,.calm #track{display:none}
+.calm #tray{position:sticky;bottom:0;z-index:40}
+.calm .smear{display:none}
+@media(min-width:900px){.calm .flow{padding:34px 44px 50px}}
+@media(prefers-reduced-motion:reduce){.stick i,svg.ul path,.next a b{transition:none}}
+noscript p{position:relative;z-index:60;margin:90px 20px;color:#15120e;font-size:18px}
