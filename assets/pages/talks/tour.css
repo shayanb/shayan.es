@@ -1,0 +1,283 @@
+/* Talks ("On tour"): the stylesheet of /talks/. Fonts are next to this file; the tape font is shared. */
+@font-face{font-family:Gothic;src:url(fonts/league-gothic-latin-wdth-normal.woff2) format('woff2');font-weight:400;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:Archivo;src:url(fonts/archivo-latin-wdth-normal.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:Mono;src:url(fonts/dm-mono-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Mono;src:url(../shared/dm-mono-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:TapeMono;src:url(../shared/dm-mono-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+@property --key{syntax:'<color>';inherits:true;initial-value:#ffb21a}
+@property --wash{syntax:'<color>';inherits:true;initial-value:#19c8ff}
+:root{
+  /* One world: a dark stage. Paper-white poster ink, three lighting gels picked per visit. */
+  --stage:#0a090c;
+  --paper:#f4ecd9;         /* poster ink on the dark, and the setlist sheet */
+  --ink:#141210;
+  --dim:#aaa293;           /* a row out of the spotlight: still 7:1 on the stage */
+  --meta:#958e80;          /* small print out of the spotlight: 5.6:1 */
+  --g1:#ffb21a;--g2:#ff2e7e;--g3:#19c8ff;   /* set by the script */
+  --key:#ffb21a;--wash:#19c8ff;             /* this year's gels, set by the script */
+  --mx:3px;--my:2px;                         /* print misregistration, set by the script */
+  --tape:#efe9dc;--tape-ink:#141210;--tape-hot:#f0392b;
+  --display:Gothic,"Arial Narrow",Impact,sans-serif;
+  --body:Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:Mono,ui-monospace,"SF Mono",Menlo,monospace;
+  color-scheme:dark;
+  /* no transition on these two here: animating an inherited property on the root restyles the whole page every frame.
+     The things that show the gel colour fade by themselves (the canvas lights, the lit row, the desk keys). */
+}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--stage);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--stage);color:var(--paper);font:400 16px/1.48 var(--body);overflow-x:clip;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--key);outline-offset:3px;border-radius:2px}
+h1,h2,h3,h4,p,ul,ol{margin:0;padding:0}
+ul,ol{list-style:none}
+
+/* the stage behind everything */
+#stage{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;display:block;z-index:0;pointer-events:none}
+main{position:relative;z-index:2;overflow-x:clip}   /* nothing may widen the page, not even the headline in a fallback font */
+
+/* label tape, shared with the homepage. White gaffer tape here, because the stage is black. */
+.tape{display:inline-block;background:var(--tape);color:var(--tape-ink);font:500 12px/1 TapeMono,ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;padding:8px 10px 7px;border:0;border-radius:1.5px;cursor:pointer;
+  background-image:linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,0) 45%,rgba(0,0,0,.14));text-shadow:0 1px 0 rgba(255,255,255,.6);box-shadow:0 2px 5px rgba(0,0,0,.6)}
+a.tape:hover,button.tape:hover{background-color:var(--tape-hot);color:#fff;text-shadow:none}
+#top{position:fixed;z-index:50;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:14px clamp(14px,4vw,40px);pointer-events:none}
+#top>*{pointer-events:auto}
+#top .left{display:flex;gap:8px;flex-wrap:wrap}
+#top .me{transform:rotate(-1.5deg)}#top .here{transform:rotate(1deg);cursor:default}#top .menu{transform:rotate(-1deg);min-height:28px}
+#menu{position:fixed;z-index:49;top:52px;right:clamp(14px,4vw,40px);display:flex;flex-direction:column;align-items:flex-end;gap:7px}
+#menu[hidden]{display:none}
+#menu a:nth-child(odd){transform:rotate(1.2deg)}#menu a:nth-child(even){transform:rotate(-1deg)}
+#menu a[aria-current]{background-color:var(--tape-hot);color:#fff;text-shadow:none}
+
+/* small print */
+.mono{font:500 12.5px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.wrap{width:min(100%,74rem);margin:0 auto;padding:0 clamp(16px,5vw,64px)}
+
+/* poster ink: paper white with two gel inks printed a little off */
+.riso{color:var(--paper);text-shadow:var(--mx) var(--my) 0 var(--g1),calc(var(--mx)*-.8) calc(var(--my)*1.4) 0 var(--g3)}
+
+/* ---------- hero ---------- */
+#hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-top:84px;padding-bottom:104px}
+#hero .kick{display:flex;justify-content:space-between;gap:1em;border-top:2px solid var(--paper);padding-top:9px}
+#hero h1{font:400 min(57.5vw,31svh)/.8 var(--display);font-stretch:75%;text-transform:uppercase;letter-spacing:-.012em;margin:.16em 0 .14em -.02em;white-space:nowrap}
+#hero .lede{font-size:17px;line-height:1.45;max-width:31em;text-wrap:pretty}
+.stats{display:flex;justify-content:space-between;gap:0 10px;margin-top:22px;border-top:2px solid var(--paper)}
+.stats li{padding-top:8px}
+.stats b{display:block;font:400 54px/.9 var(--display);font-stretch:80%;color:var(--key)}
+.stats span{display:block;font:650 13.5px/1.2 var(--body);font-stretch:75%;letter-spacing:.07em;text-transform:uppercase;margin-top:5px}
+.tonight{margin-top:22px;border:5px dotted var(--key);border-radius:10px;padding:12px 14px 10px}
+.tonight .mono{color:var(--key)}
+.tonight strong{display:block;font:760 21px/1.1 var(--body);font-stretch:80%;margin:5px 0 3px;text-wrap:balance}
+.tonight p{font-size:15px;color:#d9d1c0}
+.tonight a{display:inline-flex;align-items:center;min-height:44px;font:500 13px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;text-underline-offset:.3em;text-decoration-color:var(--key);text-decoration-thickness:2px}
+
+/* ---------- section heads ---------- */
+.head{padding-top:clamp(70px,13vh,150px);margin-bottom:26px}
+.head h2{font:400 clamp(84px,25vw,190px)/.8 var(--display);font-stretch:75%;text-transform:uppercase;letter-spacing:-.01em;margin-left:-.02em}
+.head p{font-size:17px;max-width:30em;margin-top:16px;text-wrap:pretty}
+
+/* ---------- the dates ---------- */
+#bigyear{position:fixed;z-index:1;pointer-events:none;top:54px;left:50%;transform:translateX(-50%);font:400 min(60vw,36svh)/.86 var(--display);font-stretch:75%;display:flex;color:var(--key);opacity:0;transition:opacity .4s;contain:layout style}
+#bigyear.on{opacity:.17}
+@media(pointer:fine){#bigyear{transition:opacity .4s,color .6s}}
+#bigyear .col{height:.86em;overflow:hidden}
+#bigyear .strip{display:flex;flex-direction:column;will-change:transform}
+#bigyear .strip span{height:.86em;display:block;text-align:center}
+
+.yr{padding-bottom:34px}
+.yr h3{display:flex;align-items:center;gap:12px;font:500 13px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--paper);padding:26px 0 6px}
+.yr h3::after{content:"";flex:1;height:2px;background:currentColor;opacity:.85}
+.yr h3 b{font:400 34px/.8 var(--display);font-stretch:80%;letter-spacing:.01em}
+.yr h3 small{font:inherit;order:3}
+.yr h3 small{color:var(--meta)}
+
+.date{position:relative;padding:18px 0 16px;border-bottom:1px solid rgba(244,236,217,.2);color:var(--dim);transition:color .3s}
+.date[hidden]{display:none}
+.date{scroll-margin-top:36vh}
+.date .meta{display:flex;align-items:center;gap:12px;font:500 12.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--meta);transition:color .3s}
+.date .type{border:1.5px solid currentColor;padding:4px 6px 3px;border-radius:2px}
+.date .cc{display:inline-flex;align-items:center;gap:6px}
+.date .cc img{width:18px;height:18px;display:block;opacity:.8;transition:opacity .3s}
+.date h4{font:760 23px/1.1 var(--body);font-stretch:80%;letter-spacing:-.005em;margin-top:10px;text-wrap:balance}
+.date h4 button{all:unset;display:block;width:100%;cursor:pointer;padding:2px 0 3px;font:inherit}
+.date h4 button:focus-visible{outline:3px solid var(--key);outline-offset:3px}
+.date h4 .plus{display:inline-block;font:500 15px/1 var(--mono);margin-left:.4em;transform:translateY(-.12em);color:var(--key);opacity:.85;transition:transform .3s}
+.date.open h4 .plus{transform:translateY(-.12em) rotate(45deg)}
+.date .place{font-size:15.5px;line-height:1.35;margin-top:4px}
+.date .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.date .links a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1.5px solid currentColor;border-radius:99px;font:500 12.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transition:background-color .2s,color .2s,border-color .2s}
+.date .links a:hover{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+/* in the spotlight */
+.date.lit{color:var(--paper)}
+.date.lit .meta{color:var(--key)}
+.date.lit .cc img{opacity:1}
+.date.lit h4{text-shadow:0 0 26px rgba(255,244,220,.35)}
+.date.lit .links a.watch{background:var(--key);border-color:var(--key);color:var(--ink)}
+.date::before{content:"";position:absolute;left:calc(clamp(16px,5vw,64px)*-1 + 4px);top:20px;bottom:18px;width:4px;background:var(--key);transform:scaleY(0);transform-origin:50% 0;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.date.lit::before{transform:scaleY(1)}
+
+/* the ticket stub */
+.stubwrap{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1),visibility 0s .45s}
+.date.open .stubwrap{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.stubwrap>div{overflow:hidden}
+.stub{position:relative;margin:16px 6px 8px 2px;background:var(--paper);color:var(--ink);padding:26px 18px 16px;max-width:36rem;transform:rotate(var(--r,-.8deg)) translateY(-14px);opacity:0;transition:transform .5s cubic-bezier(.2,.9,.3,1.2),opacity .3s;
+  /* torn top edge and punched corners */
+  -webkit-mask:radial-gradient(circle at 6px 0,transparent 4.5px,#000 5px) -6px 0/12px 100% repeat-x;mask:radial-gradient(circle at 6px 0,transparent 4.5px,#000 5px) -6px 0/12px 100% repeat-x}
+.date.open .stub{transform:rotate(var(--r,-.8deg));opacity:1}
+.stub .no{display:flex;justify-content:space-between;gap:1em;font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;border-bottom:1.5px dashed var(--ink);padding-bottom:9px;margin-bottom:10px}
+.stub p{font-size:15.5px;line-height:1.45}
+.stub a{font-weight:700;text-underline-offset:.2em}
+
+/* ---------- jam sessions: a setlist taped to the stage ---------- */
+.setlist{position:relative;background:var(--paper);color:var(--ink);padding:34px 20px 26px;max-width:46rem;transform:rotate(-.7deg);
+  background-image:linear-gradient(#f4ecd9,#e6dcc4);box-shadow:0 30px 50px -20px rgba(0,0,0,.9)}
+/* the light on the paper: one highlight drawn once, moved by transform only */
+.sheenbox{position:absolute;inset:0;overflow:hidden;z-index:-1;pointer-events:none}
+.sheenbox i{position:absolute;left:0;top:0;width:72rem;height:31.2rem;background:radial-gradient(closest-side,rgba(255,255,255,.75),rgba(255,255,255,0));will-change:transform;transform:translate3d(-24rem,-15.6rem,0)}
+.setlist::before,.setlist::after{content:"";position:absolute;top:-13px;width:96px;height:30px;background:#1b1a1d;background-image:linear-gradient(rgba(255,255,255,.14),rgba(255,255,255,0) 40%,rgba(0,0,0,.35));box-shadow:0 2px 4px rgba(0,0,0,.5)}
+.setlist::before{left:18px;transform:rotate(-4deg)}.setlist::after{right:22px;transform:rotate(3deg)}
+.setlist h2{font:400 clamp(72px,21vw,132px)/.8 var(--display);font-stretch:75%;text-transform:uppercase;letter-spacing:-.01em}
+.setlist>p{font-size:16.5px;margin:12px 0 18px;max-width:30em}
+.jam{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:13px 0 12px;border-top:1.5px solid var(--ink)}
+.jam .when{grid-column:1/-1;font:500 12.5px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.jam .when span+span::before{content:" \00b7  "}
+.jam h3{font:780 21px/1.1 var(--body);font-stretch:80%}
+.jam .role{align-self:start;font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;border:2px solid currentColor;border-radius:3px;padding:5px 7px 4px;transform:rotate(var(--r,2deg))}
+.jam .role.hacker{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.jam .built{grid-column:1/-1;margin-top:8px;padding-left:14px;border-left:4px solid var(--ink);font-size:15.5px;line-height:1.42}
+.jam .built a{font-weight:780;text-underline-offset:.2em;text-decoration-thickness:2px}
+.jam .built dl{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:3px 12px}
+.jam .built dt{font:500 12px/1.6 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.jam .built dd{margin:0}
+
+/* ---------- in the crowd: a festival line-up ---------- */
+.lineup{padding-bottom:10px}
+.lineup .row{display:grid;grid-template-columns:1fr;gap:0;padding:14px 0 12px;border-top:2px solid var(--paper)}
+.lineup .row h3{font:400 40px/.85 var(--display);font-stretch:80%;color:var(--c,var(--key));display:flex;align-items:baseline;gap:10px}
+.lineup .row h3 small{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--meta)}
+.lineup ul{display:flex;flex-wrap:wrap;gap:0 16px;margin-top:4px}
+.lineup li{display:flex}
+.lineup a{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:0 7px;min-height:44px;padding:7px 0 5px;text-decoration:none}
+.lineup a b{font:400 27px/1 var(--display);font-stretch:82%;text-transform:uppercase;letter-spacing:.01em}
+.lineup a i{font:500 12px/1.2 var(--mono);font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:var(--meta)}
+.lineup a:hover b{color:var(--c,var(--key))}
+
+/* ---------- also on air, foot ---------- */
+#air{padding-top:clamp(60px,11vh,120px)}
+#air .card{border-top:2px solid var(--paper);border-bottom:2px solid var(--paper);padding:18px 0 20px;display:grid;gap:10px}
+#air h2{font:400 clamp(60px,17vw,120px)/.82 var(--display);font-stretch:75%;text-transform:uppercase}
+#air p{font-size:17px;max-width:28em}
+.go{display:inline-flex;align-items:center;gap:.6em;min-height:48px;padding:0 20px;border-radius:99px;background:var(--key);color:var(--ink);font:780 16px/1 var(--body);text-decoration:none;justify-self:start}
+.go:hover{background:var(--paper)}
+footer.wrap{padding-top:64px;padding-bottom:130px;display:grid;gap:12px}
+footer .next{display:flex;flex-wrap:wrap;gap:6px 22px}
+footer .next a{display:inline-flex;align-items:center;min-height:44px;font:760 19px/1 var(--body);font-stretch:80%;text-underline-offset:.25em;text-decoration-thickness:2px;text-decoration-color:var(--key)}
+footer .mail{font:500 13px/1.6 var(--mono);letter-spacing:.06em;color:var(--dim)}
+footer .mail a{color:var(--paper)}
+
+/* ---------- the lighting desk ---------- */
+#desk{position:fixed;z-index:40;left:0;right:0;bottom:0;display:flex;justify-content:flex-end;align-items:stretch;gap:6px;padding:8px 10px 10px;pointer-events:none}
+#desk>*{pointer-events:auto}
+#desk .chips{flex:1;display:flex;gap:6px;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .3s,transform .3s,visibility 0s .3s}
+.in-dates #desk .chips{opacity:1;visibility:visible;transform:none;transition:opacity .3s,transform .3s,visibility 0s}
+.in-dates #desk{background:linear-gradient(rgba(10,9,12,0),rgba(10,9,12,.92) 34%)}
+.key{flex:1;min-height:46px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;border:0;border-radius:5px;cursor:pointer;background:#1c1b20;color:#d8d0bf;font:500 11.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:6px 4px 5px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.13),inset 0 -3px 0 rgba(0,0,0,.5),0 3px 8px rgba(0,0,0,.6)}
+.key::before{content:"";width:16px;height:4px;border-radius:2px;background:#3a3840;transition:background-color .2s,box-shadow .2s}
+.key[aria-pressed=true]{color:#fff}
+.key[aria-pressed=true]::before{background:var(--key);box-shadow:0 0 9px var(--key)}
+.key:active{transform:translateY(1px)}
+.key small{font:inherit;opacity:.7}
+#lights{flex:0 0 auto;min-width:76px}
+#lights::before{width:30px;height:12px;border-radius:0;background:linear-gradient(90deg,var(--g1) 0 8px,transparent 8px 11px,var(--g2) 11px 19px,transparent 19px 22px,var(--g3) 22px 30px);box-shadow:0 0 10px rgba(255,255,255,.2)}
+
+@media(min-width:900px){
+  body{font-size:17px}
+  #hero{padding-bottom:max(40px,7svh)}
+  #hero h1{font-size:min(23.5vw,46svh);font-stretch:100%;margin-top:.1em}
+  .herogrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:0 clamp(40px,6vw,96px);align-items:start}
+  #hero .lede{font-size:20px}
+  .stats{margin-top:0;display:grid;grid-template-columns:repeat(4,auto)}
+  .stats b{font-size:84px}
+  .stats span{font-size:15px}
+  .tonight{grid-column:2;margin-top:24px}
+  .tonight strong{font-size:25px}
+  .head p{font-size:19px}
+  #bigyear{left:auto;right:3.5vw;top:50%;transform:translateY(-52%);font-size:min(30vw,70svh)}
+  .yr h3 b{font-size:44px}
+  .date{display:grid;grid-template-columns:8.5rem minmax(0,1fr) minmax(0,auto);gap:0 28px;padding:24px 0 22px}
+  .date .meta{grid-column:1;grid-row:1;flex-direction:column;align-items:flex-start;gap:10px;padding-top:5px}
+  .date .body{grid-column:2;grid-row:1}
+  .date h4{font-size:32px;margin-top:0}
+  .date .place{font-size:17px;margin-top:6px}
+  .date .links{grid-column:3;grid-row:1;margin-top:2px;justify-content:flex-end;align-content:flex-start;max-width:22rem}
+  .date .stubwrap{grid-column:2/4;grid-row:2}
+  .date::before{left:-22px;top:26px;bottom:24px}
+  .stub{margin-top:20px;padding:30px 26px 20px}
+  .stub p{font-size:17px}
+  .setlist{padding:46px 44px 36px}
+  .jam{grid-template-columns:9.5rem 1fr auto;gap:4px 20px}
+  .jam .when{grid-column:1;padding-top:5px;line-height:1.5}
+  .jam .when span{display:block}
+  .jam .when span+span::before{content:none}
+  .jam h3{font-size:25px}
+  .jam .built{grid-column:2/4}
+  .lineup .row{grid-template-columns:8.5rem 1fr;gap:0 28px;padding:16px 0 12px}
+  .lineup .row h3{font-size:64px;flex-direction:column;gap:6px}
+  .lineup a b{font-size:36px}
+  .lineup ul{gap:0 24px;margin-top:0}
+  #desk{left:50%;right:auto;transform:translateX(-50%);padding:8px;gap:8px;bottom:12px;border-radius:9px}
+  .in-dates #desk{background:#0f0e12;box-shadow:0 0 0 1px rgba(244,236,217,.16),0 14px 30px rgba(0,0,0,.7)}
+  #desk .chips{gap:8px}
+  .key{min-width:104px;min-height:42px;font-size:12px}
+  body:not(.in-dates) #desk{left:auto;right:clamp(14px,4vw,40px);transform:none}
+  body:not(.in-dates) #desk .chips{display:none}
+}
+/* wide screens: the desk becomes a rack in the left margin, out of the way of the dates */
+@media(min-width:1360px){
+  #desk,body:not(.in-dates) #desk{left:clamp(14px,2vw,34px);right:auto;bottom:26px;transform:none;flex-direction:column;background:none;box-shadow:none;padding:0}
+  #desk .chips,body:not(.in-dates) #desk .chips{display:flex;flex-direction:column;flex:0 0 auto;transform:translateX(-10px)}
+  .in-dates #desk .chips{transform:none}
+  .key{min-width:94px;min-height:54px;flex:0 0 auto}
+}
+@media(max-width:899px){.date .body{display:contents}}
+/* phones: the first screen is packed a little tighter so the spotlight box clears the scroll cue */
+@media(max-width:899px){#hero{padding-top:70px}#hero h1{margin:.12em 0 .1em -.02em}.stats,.tonight{margin-top:16px}.cue{--cue-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+  /* where the first screen is too short for the box to sit above the cue, the box starts just below the fold instead.
+     Small-viewport units only, so nothing moves when the toolbar does. */
+  .tonight{margin-top:clamp(16px,calc((830px - 100svh)*999),calc(100svh - 576px))}}
+@media(max-width:380px){.tonight{margin-top:clamp(16px,calc((830px - 100svh)*999),calc(100svh - 542px))}}   /* narrower phones: the headline and figures above are shorter */
+/* phones: the spotlight box keeps one height (two lines of title, one of place), so its link never ends up under the cue; the list below has the full text */
+@media(max-width:899px){.tonight strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}.tonight p:not(.mono){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+@media(max-width:899px){.key{font-size:11px;letter-spacing:.05em}body:not(.in-dates) #lights{min-width:64px;opacity:.94}}
+@media(max-width:380px){#hero .lede{font-size:16px}.stats b{font-size:46px}.stats span{font-size:10.5px;letter-spacing:.06em}.date h4{font-size:21px}.key{font-size:10.5px;letter-spacing:.06em}}
+/* (the old short-screen rule lived here as a max-height query; on an iPhone that query flips when the toolbar collapses
+   and shifted the whole page mid-scroll, so its values are now the phone values at every height, see above) */
+
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important}
+  #bigyear{display:none}
+  .date{color:var(--paper)}.date .meta{color:var(--key)}.date .cc img{opacity:1}
+  .date::before{display:none}
+  .yr h3 b{font-size:64px}
+}
+.noscript{padding:120px 20px;font-size:18px}
+
+/* ---------- the shared scroll cue (kit/scrollcue.html) ---------- */
+.cue{position:fixed;z-index:48;left:50%;bottom:var(--cue-bottom,calc(18px + env(safe-area-inset-bottom,0px)));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;
+  background:none;border:0;padding:8px 14px;margin:0;cursor:pointer;color:var(--cue-ink,var(--tape));-webkit-tap-highlight-color:transparent;
+  transition:opacity .45s ease,visibility 0s linear 0s;opacity:1;visibility:visible}
+.cue .tape{font-size:13px;padding:10px 14px 9px;transform:rotate(-1.2deg);animation:cue-bob 1.9s cubic-bezier(.45,0,.55,1) infinite}
+.cue .cue-rail{position:relative;display:block;width:2px;height:34px;border-radius:1px;background:currentColor;opacity:.55;overflow:visible}
+.cue .cue-rail i{position:absolute;left:-3px;top:0;width:8px;height:8px;border-radius:50%;background:var(--tape-hot,#f0392b);animation:cue-fall 1.9s cubic-bezier(.5,0,.6,1) infinite}
+.cue .cue-arrow{display:block;width:12px;height:12px;margin-top:-13px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);opacity:.8}
+.cue:hover .tape,.cue:focus-visible .tape,.cue.cue-nudge .tape{background-color:var(--tape-hot,#f0392b)}
+.cue:focus-visible{outline:2px solid var(--tape-hot,#f0392b);outline-offset:2px}
+.cue.cue-gone{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s ease,visibility 0s linear .45s}
+.cue.cue-nudge .tape{animation-duration:1.1s}
+@keyframes cue-bob{0%,100%{transform:rotate(-1.2deg) translateY(0)}50%{transform:rotate(-1.2deg) translateY(5px)}}
+@keyframes cue-fall{0%{transform:translateY(-4px);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:translateY(30px);opacity:0}}
+@media (min-width:900px){.cue .tape{font-size:14px;padding:12px 18px 11px}.cue .cue-rail{height:44px}@keyframes cue-fall{0%{transform:translateY(-4px);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:translateY(40px);opacity:0}}}
+@media (max-height:620px){.cue .cue-rail,.cue .cue-arrow{display:none}}
+@media (prefers-reduced-motion:reduce){.cue .tape,.cue .cue-rail i{animation:none}.cue .cue-rail i{top:13px}}
