@@ -1,0 +1,391 @@
+/* Art, "Walkthrough".
+   One pinned stage. Vertical scroll moves the track sideways, so you walk along a gallery wall.
+   Every room is .room > .wall (bays hang here) + .floorstrip. A flipped copy of the walls lies in .mirror: the polished floor. */
+
+@font-face{font-family:Bodoni;src:url(fonts/bodoni-moda-latin-opsz-normal.woff2) format('woff2');font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:Bodoni;src:url(fonts/bodoni-moda-latin-opsz-italic.woff2) format('woff2');font-weight:400 900;font-style:italic;font-display:swap}
+@font-face{font-family:Instrument;src:url(fonts/instrument-sans-latin-wght-normal.woff2) format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:Instrument;src:url(fonts/instrument-sans-latin-wght-italic.woff2) format('woff2');font-weight:400 700;font-style:italic;font-display:swap}
+@font-face{font-family:TapeMono;src:url(../shared/dm-mono-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+
+:root{
+  --tape:#101010;--tape-ink:#f4f1ea;--tape-hot:#f0392b;
+  --display:Bodoni,"Bodoni 72",Didot,"Times New Roman",serif;
+  --text:Instrument,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:TapeMono,ui-monospace,Menlo,monospace;
+  --stageh:100vh;--wall:82vh;--top:66px;--ms:.5;
+  --slot:calc(var(--wall)*.47);         /* the band of wall a work hangs in */
+  --fh:calc(var(--wall)*.39);--fw:calc(100vw - 92px);
+  --hot:#d8402c;
+  color-scheme:light;
+}
+/* The pinned stage is as tall as the large viewport, which does not move when a phone's toolbar slides away.
+   The wall (everything you read) is measured in the small viewport, so it is always in view; the floor takes the rest. */
+@supports(height:1svh){:root{--wall:82svh}}
+@supports(height:1lvh){:root{--stageh:100lvh}}
+*{box-sizing:border-box;min-width:0}
+html{background:#191a1c;-webkit-text-size-adjust:100%}
+body{margin:0;background:#191a1c;color:#17171a;font:400 16px/1.45 var(--text);overflow-x:clip;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px;border-radius:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+img{display:block}
+
+/* ---------- label tape (shared with the homepage) ---------- */
+.tape{display:inline-block;background:var(--tape);color:var(--tape-ink);font:500 12px/1 TapeMono,ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;padding:8px 10px 7px;border:0;border-radius:1.5px;cursor:pointer;
+  background-image:linear-gradient(rgba(255,255,255,.2),rgba(255,255,255,0) 45%,rgba(0,0,0,.3));text-shadow:0 1.5px 0 rgba(0,0,0,.55);box-shadow:0 2px 5px rgba(0,0,0,.4)}
+a.tape:hover,button.tape:hover{background-color:var(--tape-hot)}
+#top{position:fixed;z-index:50;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:14px clamp(14px,4vw,40px);pointer-events:none}
+#top>*{pointer-events:auto}
+#top .left{display:flex;gap:8px;flex-wrap:wrap}
+#top .me{transform:rotate(-1.5deg)}#top .here{transform:rotate(1deg);cursor:default}#top .menu{transform:rotate(-1deg);min-height:28px}
+#menu{position:fixed;z-index:49;top:52px;right:clamp(14px,4vw,40px);display:flex;flex-direction:column;align-items:flex-end;gap:7px}
+#menu[hidden]{display:none}
+#menu a:nth-child(odd){transform:rotate(1.2deg)}#menu a:nth-child(even){transform:rotate(-1deg)}
+#menu a[aria-current]{background-color:var(--tape-hot)}
+/* over a dark wall the tapes turn white: left pair and Menu are judged separately, each by the wall behind it */
+#top.dark-l .left,#top.dark-r .menu,#menu.dark-r{--tape:#f4f1ea;--tape-ink:#141414}
+#top.dark-l .left .tape,#top.dark-r .menu,#menu.dark-r .tape{text-shadow:0 1px 0 rgba(255,255,255,.6);background-image:linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,0) 45%,rgba(0,0,0,.12))}
+#top.dark-l .left a.tape:hover,#top.dark-r .menu:hover,#menu.dark-r a.tape:hover,#menu.dark-r a[aria-current]{color:#fff;text-shadow:none}
+
+/* ---------- the stage ---------- */
+#walk{position:relative}
+.stage{position:sticky;top:0;height:var(--stageh);overflow:hidden;overflow:clip;background:#191a1c;transition:opacity .28s}
+.stage.dim{opacity:0}
+.track,.mtrack{display:flex;height:100%;width:max-content}
+.track,.mtrack{will-change:transform}
+/* the few things that answer the walk every frame (lamp, glint, swinging sheet) are layers of their own on the wall, so moving them repaints nothing */
+.track .spot,.track .board,.track .glass::before,.track .cell .glass::after{will-change:transform}
+.room{flex:none;display:flex;flex-direction:column;height:100%;color:var(--ink);--g:0;--sway:0}
+.wall{position:relative;flex:none;height:var(--wall);display:flex;background:var(--wallc)}
+/* light falling down the wall, a touch brighter at eye level */
+.wall::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.16),rgba(0,0,0,0) 22%,rgba(255,255,255,.05) 55%,rgba(0,0,0,.10) 100%)}
+.floorstrip{flex:1;background:linear-gradient(180deg,var(--floor1),var(--floor2));box-shadow:inset 0 12px 14px -10px rgba(0,0,0,.42);border-top:3px solid var(--skirt)}
+.jamb{flex:none;width:26px;height:100%;background:linear-gradient(90deg,#0a0a0b,#2c2c2f 55%,#0e0e10)}
+
+/* the polished floor: a flipped copy of the walls, fading with distance */
+.mirror{position:absolute;left:0;right:0;bottom:0;height:calc(var(--stageh) - var(--wall) - 3px);overflow:hidden;pointer-events:none;opacity:.36}
+.mflip{position:absolute;left:0;bottom:100%;height:var(--wall);transform-origin:50% 100%;transform:scaleY(calc(var(--ms)*-1))}
+/* the fade into the floor: a strip of floor colour inside each copied wall (painted once, it rides along with the copy) */
+.mfade{position:absolute;z-index:5;left:0;right:0;bottom:0;height:calc((var(--stageh) - var(--wall))/var(--ms));pointer-events:none}
+.mirror .label,.mirror .lede,.mirror .roomlist,.mirror .kicker,.mirror .count,.mirror .rt-note,.mirror canvas,.mirror .cap{visibility:hidden}
+.mirror .wall::before{display:none}
+/* on a phone the label sits under the work, so the copy hangs the work low to bring its reflection into the floor */
+.mirror .bay.work,.mirror .bay.detail{justify-content:flex-end;padding-bottom:6px}
+.mirror .hang{height:auto}
+.mirror .print .hang{padding-top:0}
+.mirror .board::before,.mirror .board::after,.mirror .beam{display:none}
+.mirror .label{display:none}
+.mirror .stk{transition:none}
+
+/* ---------- bays ---------- */
+.bay{flex:none;width:100vw;display:flex;flex-direction:column;align-items:center;padding:var(--top) 24px 0;position:relative}
+.hang{flex:none;height:var(--slot);width:100%;display:flex;align-items:center;justify-content:center;position:relative}
+.work .hang{transform:translateY(var(--dy,0px))}
+.bay.detail{width:auto;padding-left:8px;padding-right:40px}
+
+/* entrance */
+.entrance{align-items:flex-start;padding-left:26px;padding-right:26px}
+.kicker,.cat,.count,.rt-no{font:500 11.5px/1.2 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.entrance .kicker{margin:calc(var(--wall)*.03) 0 10px}
+h1{font:500 clamp(50px,15.5vw,68px)/.92 var(--display);font-style:italic;letter-spacing:-.015em;margin:0 0 14px;text-wrap:balance}
+h1 b{font-style:normal;font-weight:500;display:block}
+.lede{font-size:16px;line-height:1.46;max-width:32em;margin:0 0 10px}
+.count{margin:0 0 12px}
+.roomlist{list-style:none;margin:0;padding:0;width:100%;max-width:25rem;border-top:1.5px solid currentColor}
+.roomlist a{display:flex;align-items:baseline;gap:12px;min-height:46px;padding:11px 0 9px;border-bottom:1px solid var(--rule);text-decoration:none;font-weight:500}
+.roomlist .n{font:500 11.5px/1 var(--mono);letter-spacing:.12em;color:var(--dim);width:2.2em}
+.roomlist .q{margin-left:auto;font:500 11.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.roomlist .q i{font-style:normal;display:inline-block;margin-left:.6em;transition:transform .2s}
+.roomlist a:hover .q i{transform:translateX(4px)}
+
+/* room title, set like vinyl lettering on the wall */
+.roomtitle{align-items:flex-start;justify-content:center;padding-top:var(--top);padding-bottom:calc(var(--wall)*.12)}
+.rt-no{margin:0 0 12px}
+.roomtitle h2{font:500 clamp(54px,17vw,76px)/.9 var(--display);letter-spacing:-.02em;margin:0 0 16px;text-wrap:balance}
+.roomtitle h2 em{font-style:italic}
+.rt-note{font-size:16px;line-height:1.45;max-width:17em;margin:0;color:var(--ink)}
+.rt-note small{display:block;font:500 11.5px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-top:12px}
+
+/* the museum label */
+.label{width:100%;max-width:25rem;padding-top:calc(var(--wall)*.022)}
+.cat{margin:0 0 6px}
+.label h3{font:500 21px/1.14 var(--text);letter-spacing:-.012em;margin:0 0 3px;text-wrap:balance}
+.label h3 em{font-style:italic}
+.label h3 span{font-weight:400;white-space:nowrap}
+.meta{font-size:15px;line-height:1.35;color:var(--dim);margin:0 0 7px}
+.ex{font-size:15px;line-height:1.44;margin:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
+.acts{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:2px}
+.more,.watch{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0;background:none;border:0;cursor:pointer;font:600 14.5px/1 var(--text);letter-spacing:.01em;text-decoration:none;color:var(--ink)}
+.more::before{content:"";width:17px;height:17px;border-radius:50%;border:1.5px solid currentColor;background:
+  linear-gradient(currentColor,currentColor) 50% 50%/7px 1.5px no-repeat,linear-gradient(currentColor,currentColor) 50% 50%/1.5px 7px no-repeat}
+.more span,.watch span{border-bottom:1.5px solid var(--accent);padding-bottom:2px}
+.more:hover span,.watch:hover span{border-bottom-color:currentColor}
+.watch b{font:500 11.5px/1 var(--mono);letter-spacing:.1em;color:var(--dim)}
+
+/* a hung picture: button > frame > mat > img, with glass over it */
+.pic{position:relative;display:block;padding:0;border:0;background:none;cursor:zoom-in;flex:none}
+.frame{position:relative;display:block;padding:var(--bw,7px);background:var(--fc,#141414);box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 16px 22px -8px rgba(0,0,0,.42),0 3px 5px rgba(0,0,0,.3)}
+.mat{display:block;padding:var(--mw,14px);background:#fbfaf6;box-shadow:inset 0 0 0 1px rgba(0,0,0,.10),inset 0 2px 5px rgba(0,0,0,.16)}
+.pic img{height:min(var(--fh),calc(var(--fw)/var(--a)));width:auto;aspect-ratio:var(--a);background:#2a2a2c}
+.glass{position:absolute;inset:var(--bw,7px);overflow:hidden;pointer-events:none}
+.glass::before{content:"";position:absolute;top:-10%;bottom:-10%;left:-40%;width:42%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.30) 45%,rgba(255,255,255,.08) 60%,transparent);
+  transform:translate3d(calc(var(--g)*170%),0,0) skewX(-18deg)}
+.frame.oak{--fc:#b28a57;background-image:linear-gradient(90deg,rgba(0,0,0,.10),rgba(255,255,255,.14) 30%,rgba(0,0,0,.08) 70%,rgba(255,255,255,.1))}
+.frame.white{--fc:#f4f3ef;box-shadow:0 0 0 1px rgba(0,0,0,.12),0 16px 22px -8px rgba(0,0,0,.36),0 3px 5px rgba(0,0,0,.22)}
+.frame.steel{--fc:#8d9094;background-image:linear-gradient(135deg,rgba(255,255,255,.35),rgba(0,0,0,.15))}
+.pic.small{--fh:calc(var(--wall)*.24);--fw:60vw}
+.cap{font:500 11.5px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:10px 0 0;text-align:center}
+/* the lamp over a picture */
+.spot{position:absolute;left:50%;top:-8%;width:150%;height:125%;margin-left:-75%;pointer-events:none;
+  background:radial-gradient(ellipse 50% 52% at 50% 46%,rgba(255,255,255,var(--lux,.5)),rgba(255,255,255,0) 100%);transform-origin:50% -20%;transform:rotate(calc(var(--sway)*.5deg))}
+.star{--lux:.95}
+
+/* ---- room 1: projections ---- */
+.room.dark .wall::before{background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0) 30%,rgba(0,0,0,.25) 100%)}
+.proj{--fw:calc(100vw - 44px);--fh:calc(var(--wall)*.34)}
+.proj .pic{cursor:zoom-in}
+/* the glow of the projection on the wall: one modest shadow at the edge, and the wide halo as a painted gradient behind the picture
+   (no filter and no 140px blur on a layer that moves) */
+.proj .pic::before{content:"";position:absolute;left:-24%;right:-24%;top:-36%;bottom:-36%;pointer-events:none;background:radial-gradient(closest-side,rgba(170,200,255,.16),rgba(170,200,255,.07) 60%,rgba(170,200,255,0))}
+.proj .pic img,.proj .pic .tcard{position:relative;box-shadow:0 0 0 1px rgba(255,255,255,.05),0 0 38px 5px rgba(170,200,255,.2)}
+.proj .pic::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0) 40%,rgba(0,0,0,.18))}
+/* the projector's cone is drawn on the canvas together with its dust; only the calm page, where nothing moves, uses a clipped gradient */
+.beam{position:absolute;left:50%;bottom:50%;width:100%;height:calc(var(--top) + var(--slot)*.5);transform:translateX(-50%);pointer-events:none;opacity:calc(.55 + var(--lux,.5)*.5)}
+.flat .beam{background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.035));clip-path:polygon(47% 0,53% 0,96% 100%,4% 100%)}
+.beam canvas{position:absolute;inset:0;width:100%;height:100%}
+
+/* ---- room 3: the vitrine ---- */
+.casebay{padding:0;align-items:stretch}
+.cell{flex:none;height:calc(var(--top) + var(--slot));display:flex;align-items:flex-end;justify-content:center;position:relative;padding:calc(var(--top) + 22px) 30px 0}
+.cell::before{content:"";position:absolute;left:0;right:0;top:calc(var(--top) + 4px);bottom:0;pointer-events:none;border-top:2px solid rgba(255,255,255,.7);border-left:1px solid rgba(255,255,255,.34);border-right:1px solid rgba(0,0,0,.18);
+  background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.03) 40%,rgba(255,255,255,.07))}
+.cell .glass{inset:calc(var(--top) + 6px) 1px 0 1px;background:linear-gradient(112deg,transparent 22%,rgba(255,255,255,.09) 30%,rgba(255,255,255,.02) 37%,transparent 38%,transparent 61%,rgba(255,255,255,.06) 66%,transparent 72%)}
+.cell .glass::before{width:26%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.26) 40%,rgba(255,255,255,.06) 62%,transparent)}
+.cell .glass::after{content:"";position:absolute;top:-10%;bottom:-10%;left:-30%;width:7%;background:rgba(255,255,255,.16);transform:translate3d(calc(var(--g)*420%),0,0) skewX(-18deg)}
+.obj{--fh:calc(var(--slot) - 62px);--fw:calc(100vw - 110px);margin-bottom:0;transform:rotate(var(--r,0deg));transform-origin:50% 100%}
+.obj .card{display:block;padding:6px;background:#fbfaf6;box-shadow:0 2px 3px rgba(0,0,0,.3)}
+.obj::after{content:"";position:absolute;left:4%;right:4%;bottom:-7px;height:14px;background:radial-gradient(ellipse at 50% 0,rgba(0,0,0,.5),transparent 70%)}
+.plinth{flex:1;background:linear-gradient(180deg,var(--pl1),var(--pl2));border-top:4px solid var(--pl0);padding:calc(var(--wall)*.02) 24px 0;color:var(--plink);display:flex;justify-content:center;
+  box-shadow:inset 1px 0 0 rgba(255,255,255,.06),inset -1px 0 0 rgba(0,0,0,.25)}
+.plinth .label{padding-top:0;--ink:var(--plink);--dim:var(--pldim);color:var(--plink)}
+.plinth .more{color:var(--plink)}
+
+/* ---- room 4: sheets on a rail, each sticker photo a print of its own ---- */
+.room.print .wall::after{content:"";position:absolute;left:0;right:0;top:calc(var(--top) + 12px);height:7px;background:linear-gradient(180deg,#d9d5cb,#8d897f);box-shadow:0 3px 4px rgba(0,0,0,.25)}
+.print .hang{align-items:flex-start;padding-top:44px;z-index:1}
+.board{position:relative;display:block;flex:none;transform-origin:50% -30px;transform:rotate(calc(var(--sway)*var(--k,1)*1deg))}
+.board::before,.board::after{content:"";position:absolute;top:-32px;width:1.5px;height:34px;background:#3a3936}
+.board::before{left:16%}.board::after{right:16%}
+/* gallery.js sets each sheet's size and each print's place from the number of photos in the group (see layStickers) */
+.sheet{position:relative;display:block;width:260px;height:200px;background:#f6f2e8;box-shadow:0 14px 20px -8px rgba(0,0,0,.4),0 2px 4px rgba(0,0,0,.22)}
+.sheet .clip{position:absolute;z-index:70;top:-7px;width:18px;height:16px;border-radius:2px;background:linear-gradient(180deg,#4a4946,#1c1c1b);box-shadow:0 1px 2px rgba(0,0,0,.4)}
+.sheet .clip.l{left:calc(16% - 9px)}.sheet .clip.r{right:calc(16% - 9px)}
+.stk{position:absolute;left:0;top:0;width:120px;height:90px;display:block;padding:4px;border:0;background:#fff;cursor:zoom-in;box-shadow:0 1px 2px rgba(0,0,0,.42),0 6px 9px -5px rgba(0,0,0,.4);transform:rotate(var(--or,0deg));transition:transform .18s}
+.stk img{display:block;width:100%;height:100%;object-fit:cover;background:#2a2a2c}
+.stk .tcard{width:100%;height:100%}
+.stk:hover,.stk:focus-visible{transform:rotate(var(--or,0deg)) scale(1.05);z-index:60!important}
+.stkbay.wide{width:auto}
+.stkbay.wide .label{align-self:flex-start;width:min(calc(100vw - 48px),25rem);margin-left:max(0px,calc((100vw - 48px - 25rem)/2));will-change:transform}
+
+/* a work with no photograph hangs as a title card */
+.tcard{display:flex;container-type:size;background:#ece7da;color:#17171a;text-align:left;overflow:hidden}
+.tc-in{display:flex;flex-direction:column;justify-content:flex-end;gap:.5em;width:100%;padding:9%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.tcard em{font:500 18px/1.02 var(--display);font-style:italic;letter-spacing:-.01em;overflow-wrap:anywhere}
+.tcard small{font:500 11px/1 var(--mono);letter-spacing:.14em}
+@supports(width:1cqw){.tcard em{font-size:clamp(15px,12.5cqw,54px)}}
+.pic .tcard{height:min(var(--fh),calc(var(--fw)/var(--a)));aspect-ratio:var(--a)}
+img.nosize{object-fit:cover}
+
+/* ---------- the floor plan ---------- */
+#plan{position:fixed;z-index:30;left:0;right:0;bottom:max(12px,env(safe-area-inset-bottom));display:flex;justify-content:center;align-items:stretch;gap:8px;pointer-events:none;transition:opacity .3s,transform .3s}
+#plan>*{pointer-events:auto;flex:none}
+/* more rooms than the four in the YAML today: the plan still fits a phone */
+#plan{padding:0 8px}#plan .planbox{flex:0 1 auto;min-width:0}
+#plan.many .rehang small{display:none}
+#plan.away{opacity:0;transform:translateY(14px);visibility:hidden;transition:opacity .3s,transform .3s,visibility 0s .3s}
+#plan.away>*{pointer-events:none}
+.planbox{position:relative;display:flex;background:rgba(18,18,20,.9);border:1px solid rgba(255,255,255,.2);padding:4px;gap:3px;border-radius:3px;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.planbox a{position:relative;display:flex;align-items:center;justify-content:center;width:44px;height:44px;flex:0 1 44px;min-width:26px;border:1px solid rgba(255,255,255,.34);color:#f3f1ea;text-decoration:none;font:500 11.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.planbox a span{display:none}
+.planbox a[aria-current]{background:#f3f1ea;color:#141416}
+.planbox .you{position:absolute;left:4px;bottom:1px;width:9px;height:3px;background:var(--hot);border-radius:2px;margin-left:-4.5px;pointer-events:none;will-change:transform}
+.rehang{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 13px;background:rgba(18,18,20,.9);border:1px solid rgba(255,255,255,.2);border-radius:3px;color:#f3f1ea;cursor:pointer;font:500 11.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.rehang:hover{background:#f3f1ea;color:#141416}
+.rehang small{font:inherit;opacity:.62;letter-spacing:.08em}
+
+/* ---------- the way out ---------- */
+#exit{position:relative;z-index:2;background:#191a1c;color:#f1efe8;padding:clamp(56px,12vh,120px) 26px 110px}
+#exit .in{max-width:44rem;margin:0 auto}
+#exit h2{font:500 clamp(44px,12vw,72px)/.95 var(--display);font-style:italic;letter-spacing:-.015em;margin:0 0 14px}
+#exit p{font-size:16.5px;line-height:1.5;margin:0 0 18px;max-width:34em;color:#d9d6cd}
+.next{list-style:none;margin:26px 0 0;padding:0;border-top:1.5px solid #f1efe8}
+.next a{display:flex;justify-content:space-between;align-items:baseline;gap:1em;min-height:48px;padding:13px 0 11px;border-bottom:1px solid rgba(255,255,255,.2);text-decoration:none;font-weight:500;font-size:17px}
+.next a b{font-weight:400;transition:transform .2s}.next a:hover b{transform:translateX(4px)}
+.mail{margin-top:26px!important}.mail a{font-weight:600;text-decoration-color:var(--hot);text-decoration-thickness:2px;text-underline-offset:.2em}
+
+/* ---------- the closer look ---------- */
+#look{position:fixed;inset:0;z-index:80;background:#0e0e10;color:#f1efe8;display:flex;flex-direction:column}
+#look[hidden]{display:none}
+.lk-top{flex:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 8px 8px 18px;font:500 11.5px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#b9b6ad}
+.lk-x{min-height:44px;padding:0 16px;background:none;border:1px solid rgba(255,255,255,.35);border-radius:2px;color:#f1efe8;cursor:pointer;font:inherit;letter-spacing:.14em;text-transform:uppercase}
+.lk-x:hover{background:#f1efe8;color:#141416}
+.lk-body{flex:1;min-height:0;display:flex;flex-direction:column}
+.lk-view{position:relative;flex:none;height:46%;min-height:200px}
+.lk-track{height:100%;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
+.lk-track::-webkit-scrollbar{display:none}
+.lk-track figure{flex:0 0 100%;min-width:0;margin:0;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;padding:6px 14px}
+.lk-track figure>.tcard{width:min(100%,30rem);aspect-ratio:4/3;box-shadow:0 18px 40px rgba(0,0,0,.6)}
+.lk-track img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;box-shadow:0 18px 40px rgba(0,0,0,.6)}
+.lk-nav{position:absolute;top:50%;margin-top:-24px;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(14,14,16,.72);color:#f1efe8;cursor:pointer;font:400 20px/1 var(--text)}
+.lk-nav:hover{background:#f1efe8;color:#141416}
+.lk-nav[disabled]{opacity:.25;cursor:default}
+.lk-prev{left:10px}.lk-next{right:10px}
+.lk-count{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);font:500 11.5px/1 var(--mono);letter-spacing:.14em;background:rgba(14,14,16,.72);padding:6px 9px;border-radius:2px}
+.lk-label{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:18px 22px 40px;-webkit-overflow-scrolling:touch}
+.lk-label .in{max-width:34rem;margin:0 auto}
+.lk-label h2{font:500 30px/1.06 var(--display);letter-spacing:-.01em;margin:0 0 4px;text-wrap:balance}
+.lk-label h2 em{font-style:italic}
+.lk-label h2 span{font-weight:400;font-size:.7em;white-space:nowrap}
+.lk-label dl{margin:12px 0 16px;display:grid;grid-template-columns:auto 1fr;gap:5px 16px;font-size:15px;line-height:1.35}
+.lk-label dt{font:500 11.5px/1.7 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#a09d94}
+.lk-label dd{margin:0}
+.lk-label p{font-size:16px;line-height:1.55;margin:0 0 .85em;color:#e4e1d8}
+.lk-label p a{text-decoration-color:var(--hot);text-decoration-thickness:2px;text-underline-offset:.2em;overflow-wrap:anywhere}
+/* a video: its still with a play button, then (after the press) the player in the same place, and under it the link that always works */
+.lk-track figure.vid{flex-direction:column;gap:10px;container-type:size}
+.lk-track figure.vid .watch{flex:none;color:#f1efe8;--accent:var(--hot);--dim:#a09d94}
+.lk-track figure.vid>img{max-height:calc(100% - 56px)}
+.lk-still,.lk-player{position:relative;flex:none;width:100%;max-height:calc(100% - 56px);aspect-ratio:var(--a,1.7778);background:#000;box-shadow:0 18px 40px rgba(0,0,0,.6)}
+.lk-player{--a:1.7778}
+@supports(width:1cqw){.lk-still,.lk-player{width:min(100cqw,calc((100cqh - 56px)*var(--a,1.7778)));max-height:none}}
+.lk-still img{width:100%;height:100%;object-fit:cover;box-shadow:none}
+.lk-still .tcard{width:100%;height:100%}
+.lk-player iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.lk-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;width:100%;border:0;padding:0;background:rgba(14,14,16,.2);cursor:pointer}
+.lk-play i{position:relative;width:86px;height:86px;border-radius:50%;background:#f1efe8;box-shadow:0 8px 26px rgba(0,0,0,.55);transition:transform .18s,background-color .18s}
+.lk-play i::after{content:"";position:absolute;left:50%;top:50%;margin:-17px 0 0 -10px;border-style:solid;border-width:17px 0 17px 28px;border-color:transparent transparent transparent #141416}
+.lk-play:hover i,.lk-play:focus-visible i{transform:scale(1.07);background:#fff}
+.lk-play:focus-visible{outline-offset:-6px}
+
+/* ---------- wider screens: several works on the wall at once ---------- */
+@media(min-width:900px){
+  :root{--ms:.62;--wall:74vh;--top:70px;--slot:calc(var(--wall) - var(--top) - 6vh);--fh:calc(var(--wall)*.52);--fw:44vw}
+  @supports(height:1svh){:root{--wall:74svh}}
+  .bay{width:auto;flex-direction:row;align-items:center;gap:34px;padding:var(--top) clamp(36px,4.4vw,84px) 0}
+  .hang{width:auto;height:var(--slot)}
+  .bay.detail{padding-left:0;margin-left:calc(clamp(36px,4.4vw,84px)*-1 + 6px)}
+  .entrance{flex-direction:column;align-items:flex-start;justify-content:center;width:min(46vw,640px);padding:var(--top) clamp(40px,5vw,96px) 4vh;gap:0}
+  .entrance .kicker{margin-top:0}
+  h1{font-size:clamp(64px,7.2vw,112px);margin-bottom:20px}
+  .lede{font-size:18px}
+  .roomtitle{flex-direction:column;align-items:flex-start;justify-content:center;width:auto;min-width:30vw;padding:var(--top) clamp(48px,6vw,110px) 5vh;gap:0}
+  .roomtitle h2{font-size:clamp(76px,8.4vw,132px)}
+  .rt-note{font-size:18px}
+  .label{width:17.5rem;max-width:none;align-self:flex-end;padding:0 0 calc(var(--wall)*.11)}
+  .label h3{font-size:22px}
+  .ex{-webkit-line-clamp:5;line-clamp:5}
+  .pic.small{--fh:calc(var(--wall)*.3);--fw:26vw}
+  .cap{position:absolute;left:0;right:0;top:100%}
+  .mirror .bay.work,.mirror .bay.detail{justify-content:flex-start;padding-bottom:0}
+  .mirror .hang{height:var(--slot)}
+  .mirror .print .hang{padding-top:46px}
+  .mirror .board::before,.mirror .board::after{display:block}
+  .mirror .label{display:block}
+  .proj{--fw:50vw;--fh:calc(var(--wall)*.46)}
+  .beam{height:calc(var(--top) + var(--slot)*.5)}
+  .casebay{flex-direction:column;align-items:stretch;gap:0;padding:0;width:clamp(330px,27vw,440px)}
+  .room.case .wall{padding:0 clamp(40px,5vw,90px)}
+  .cell{height:calc(var(--wall)*.6);padding:calc(var(--top) + 26px) 34px 0}
+  .obj{--fh:calc(var(--wall)*.6 - var(--top) - 70px);--fw:calc(clamp(330px,27vw,440px) - 90px)}
+  .plinth{padding:18px 26px 0;justify-content:flex-start}
+  .plinth .label{width:auto;align-self:flex-start;padding:0}
+  .plinth .ex{-webkit-line-clamp:2;line-clamp:2}
+  .print .hang{padding-top:46px}
+  .print .label{padding-bottom:calc(var(--wall)*.2)}
+  #plan{left:clamp(20px,3vw,44px);right:auto;bottom:22px;padding:0;max-width:calc(100vw - 40px)}
+  #plan.many .rehang small{display:inline}
+  .planbox a{width:auto;flex:none;padding:0 13px}
+  .planbox a span{display:inline;margin-left:.7em;opacity:.8}
+  #exit{padding-left:clamp(40px,8vw,140px);padding-right:clamp(40px,8vw,140px)}
+  #exit .in{margin:0;max-width:52rem}
+  .lk-body{flex-direction:row}
+  .lk-view{flex:1.35;height:auto}
+  .lk-label{flex:1;max-width:34rem;padding:26px 40px 60px 26px;border-left:1px solid rgba(255,255,255,.14)}
+  .lk-label h2{font-size:40px}
+  .lk-track figure{padding:10px 70px 34px}
+  .lk-play i{width:104px;height:104px}
+}
+/* a wide but low window (a 13 inch laptop): the entrance text fits between the tapes and the floor */
+@media(min-width:900px){
+  .low h1{font-size:clamp(56px,5.7vw,78px);margin-bottom:14px}
+  .low .entrance{padding-bottom:1vh}
+  .low .entrance .kicker{margin-bottom:8px}
+  .low .lede{font-size:17px;margin-bottom:8px}.low .count{margin-bottom:10px}
+  .low .roomlist a{min-height:40px;padding:9px 0 7px}
+}
+/* short phone screens. The class is set once by gallery.js from the small viewport height: a (max-height) query
+   would flip while scrolling, when the phone's toolbar slides away, and everything would change size under the finger */
+@media(max-width:899px){
+  .short h1{font-size:46px;margin-bottom:9px}.short .lede{font-size:15px;line-height:1.4;margin-bottom:6px}.short .count{margin-bottom:8px}
+  .short .roomlist a{min-height:44px;padding:9px 0 8px}
+  .short .ex{-webkit-line-clamp:2;line-clamp:2}
+  .short .label h3{font-size:19px}
+  .short .roomtitle h2{font-size:52px}
+}
+
+/* ---------- reduced motion, or no sticky walk: an ordinary page, room after room ---------- */
+.flat #walk{height:auto!important}
+.flat .stage{position:relative;height:auto;overflow:visible}
+.flat .track{display:block;width:auto;transform:none!important;will-change:auto}
+.flat .room{display:block;height:auto;overflow:hidden}
+.flat .wall{height:auto;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;padding-bottom:44px;gap:0}
+.flat .floorstrip{height:34px;flex:none}
+.flat .jamb,.flat .mirror,.flat .beam canvas{display:none}
+.flat .bay{visibility:visible!important;padding-bottom:26px}
+.flat .hang,.flat .work .hang{transform:none}
+.flat .roomtitle,.flat .entrance{width:100%;padding-bottom:18px}
+.flat .entrance{padding-top:calc(var(--top) + 20px)}
+/* the calm page gives the entrance the whole first screen too, so the scroll cue has clear wall under it */
+.flat .entrance{min-height:calc(100vh - 34px);min-height:calc(100svh - 34px)}
+.flat .room:not(:first-child) .roomtitle{padding-top:44px}
+.flat .board,.flat .spot{transform:none}
+.flat .bay.detail{margin-left:0;padding-left:24px}
+.flat .label{align-self:flex-start;padding-bottom:0}
+.flat .cap{position:static}
+.flat .room.case .wall{padding-left:0;padding-right:0}
+.flat .casebay{padding-bottom:0}
+.flat .plinth{padding-bottom:22px}
+.flat .room.print .wall::after{display:none}
+.flat .board::before,.flat .board::after{display:none}
+.flat .print .hang{padding-top:10px}
+.flat .hang{height:auto;min-height:0;padding-bottom:6px}
+.flat .cell{height:auto;padding-bottom:0}
+.flat #plan{position:static;transform:none;justify-content:center;padding:18px 0;background:#191a1c;pointer-events:auto}
+.flat .planbox .you{display:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* ---------- the shared scroll cue (kit/scrollcue.html, pasted as is) ---------- */
+.cue{position:fixed;z-index:48;left:50%;bottom:var(--cue-bottom,calc(18px + env(safe-area-inset-bottom,0px)));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;
+  background:none;border:0;padding:8px 14px;margin:0;cursor:pointer;color:var(--cue-ink,var(--tape));-webkit-tap-highlight-color:transparent;
+  transition:opacity .45s ease,visibility 0s linear 0s;opacity:1;visibility:visible}
+.cue .tape{font-size:13px;padding:10px 14px 9px;transform:rotate(-1.2deg);animation:cue-bob 1.9s cubic-bezier(.45,0,.55,1) infinite}
+.cue .cue-rail{position:relative;display:block;width:2px;height:34px;border-radius:1px;background:currentColor;opacity:.55;overflow:visible}
+.cue .cue-rail i{position:absolute;left:-3px;top:0;width:8px;height:8px;border-radius:50%;background:var(--tape-hot,#f0392b);animation:cue-fall 1.9s cubic-bezier(.5,0,.6,1) infinite}
+.cue .cue-arrow{display:block;width:12px;height:12px;margin-top:-13px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);opacity:.8}
+.cue:hover .tape,.cue:focus-visible .tape,.cue.cue-nudge .tape{background-color:var(--tape-hot,#f0392b)}
+.cue:focus-visible{outline:2px solid var(--tape-hot,#f0392b);outline-offset:2px}
+.cue.cue-gone{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s ease,visibility 0s linear .45s}
+.cue.cue-nudge .tape{animation-duration:1.1s}
+@keyframes cue-bob{0%,100%{transform:rotate(-1.2deg) translateY(0)}50%{transform:rotate(-1.2deg) translateY(5px)}}
+@keyframes cue-fall{0%{transform:translateY(-4px);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:translateY(30px);opacity:0}}
+@media (min-width:900px){.cue .tape{font-size:14px;padding:12px 18px 11px}.cue .cue-rail{height:44px}@keyframes cue-fall{0%{transform:translateY(-4px);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:translateY(40px);opacity:0}}}
+@media (max-height:620px){.cue .cue-rail,.cue .cue-arrow{display:none}}
+@media (prefers-reduced-motion:reduce){.cue .tape,.cue .cue-rail i{animation:none}.cue .cue-rail i{top:13px}}
+/* this page: dark rail on the pale entrance floor; the floor plan waits until the first scroll, so the cue has the floor to itself.
+   On a wide screen the first dark room is already behind the bottom centre: there the cue is white tape, like the Menu tape over a dark wall. */
+.cue{--cue-ink:#101010}
+.cue.on-dark{--cue-ink:#f1efe8;--tape:#f4f1ea;--tape-ink:#141414}
+.cue.on-dark .tape{text-shadow:0 1px 0 rgba(255,255,255,.6);background-image:linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,0) 45%,rgba(0,0,0,.12))}
+.cue.on-dark:hover .tape,.cue.on-dark:focus-visible .tape,.cue.on-dark.cue-nudge .tape{color:#fff;text-shadow:none}
