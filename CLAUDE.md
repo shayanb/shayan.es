@@ -76,3 +76,12 @@ JEKYLL_ENV=production bundle exec jekyll build
 - Homepage: `/` (uses resume layout)
 - Blog posts: `/articles/YEAR-MONTH/TITLE`
 - Static pages use their filename as URL
+### Inner pages (scroll-driven)
+
+About, Experience (`career.html`), Audits, Publications (`publications.html`, at `/scholar/`), Teaching, Projects, Apps, Talks, Podcasts, Art, Connect and the 404 page each have their own scroll-driven design.
+
+- Each page file uses `_layouts/inner.html` and sets `page_slug`; its code, fonts and pictures live in `assets/pages/<page_slug>/`. Shared pieces: `_includes/inner/` (head, tape menu, analytics) and `_data/inner_pages.yml` (the menu).
+- **Content still comes from the YAML in `_data/index/`.** The page file hands the raw YAML to the browser (`window.SITE_DATA`, via `jsonify`), and `assets/pages/<page_slug>/build-data.js` shapes it for the page. To add or change an item, edit the YAML as before; nothing else needs to run.
+- Pictures: a page looks up a small WebP copy in its `img-manifest.js`; a picture without a copy is loaded from the path in the YAML. `assets/pages/<page_slug>/_tools/` holds the optional script that makes the small copies and rewrites the manifest (see its README).
+- Page-specific data: `_data/index/about.yml` (words of the About page), `priority` and `security_tool` in `projects.yml` (order of the sheets on Projects; tools named on Audits), `citations` in the front matter of `publications.html`, optional `_data/index/connect.yml` (extra channels on Connect).
+- The pages before this design are in git history (commit `df29cc8` and earlier).

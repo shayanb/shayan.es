@@ -20,6 +20,7 @@ The intersection of technology and humanity requires constant vigilance. As we b
 - [Projects](https://shayan.es/projects/): Open-source tools including MoaV (censorship circumvention), retroMaid (ROM metadata scraper), Legions (Web3 Node security toolkit) and more
 - [Apps](https://shayan.es/apps/): Software applications including Nedagram (text-over-sound), PadSnap, and other tools
 - [Talks & Media](https://shayan.es/talks/): Conference presentations, podcasts, workshops, and panels
+- [Podcasts](https://shayan.es/podcasts/): Shir Ya Khat (Persian-language blockchain podcast), C4 LIVE, and guest episodes
 - [Art](https://shayan.es/art/): Digital art exploring technology and human creativity
 - [Connect](https://shayan.es/connect/): Contact and social profiles
 
