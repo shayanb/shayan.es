@@ -1,0 +1,390 @@
+/* Apps ("Inside"): the page's own stylesheet. Paths are relative to this file; the 500 weight of DM Mono is the
+   label-tape font every inner page shares. */
+@font-face{font-family:Fig;src:url(fonts/figtree-latin-wght-normal.woff2) format('woff2');font-weight:300 900;font-display:swap}
+@font-face{font-family:Mono;src:url(fonts/dm-mono-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Mono;src:url(../shared/dm-mono-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:TapeMono;src:url(../shared/dm-mono-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+:root{
+  /* Two places: the desk the laptop sits on, and the screen you fall into. The script picks the colours per visit. */
+  --desk:#c9a46a; --desk-ink:#17140f;
+  --wall:#173a5e;           /* wallpaper base */
+  --accent:#f2b63a; --accent-ink:#17140f;
+  --paper:#f6f1e6; --paper-2:#ebe4d3; --ink:#17140f; --soft:#5b5548;
+  --metal:#3b3d42; --metal-hi:#585a60; --metal-lo:#25262a; --glass:#0b0b0c;
+  --ui:Fig,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:Mono,ui-monospace,"SF Mono",Menlo,monospace;
+  --bz:10px; --bzt:52px; --bzb:12px; --strip:50px;
+  --tape:#101010;--tape-ink:#f4f1ea;--tape-hot:#f0392b;
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--desk);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--desk);color:var(--desk-ink);font:400 16px/1.45 var(--ui);overflow-x:clip;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--tape-hot);outline-offset:3px;border-radius:4px}
+img{display:block;max-width:100%}
+
+/* ---- label tape, shared with the Lid homepage ---- */
+.tape{display:inline-block;background:var(--tape);color:var(--tape-ink);font:500 12px/1 TapeMono,ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;padding:8px 10px 7px;border:0;border-radius:1.5px;cursor:pointer;
+  background-image:linear-gradient(rgba(255,255,255,.2),rgba(255,255,255,0) 45%,rgba(0,0,0,.3));text-shadow:0 1.5px 0 rgba(0,0,0,.55);box-shadow:0 2px 5px rgba(0,0,0,.4);transition:background-color .35s,color .35s}
+a.tape:hover,button.tape:hover{background-color:var(--tape-hot)}
+#top{position:fixed;z-index:50;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:14px clamp(14px,4vw,40px);pointer-events:none}
+#top>*{pointer-events:auto}
+#top .left{display:flex;gap:8px;flex-wrap:wrap}
+#top .me{transform:rotate(-1.5deg)}#top .here{transform:rotate(1deg);cursor:default}#top .menu{transform:rotate(-1deg);min-height:28px}
+#menu{position:fixed;z-index:49;top:52px;right:clamp(14px,4vw,40px);display:flex;flex-direction:column;align-items:flex-end;gap:7px}
+#menu[hidden]{display:none}
+#menu a:nth-child(odd){transform:rotate(1.2deg)}#menu a:nth-child(even){transform:rotate(-1deg)}
+#menu a[aria-current]{background-color:var(--tape-hot)}
+/* once you are inside the screen the tape sits on the black bezel, so it turns white */
+.inside{--tape:#f1ede3;--tape-ink:#141210}
+.inside .tape{text-shadow:0 1px 0 rgba(255,255,255,.5);background-image:linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,0) 45%,rgba(0,0,0,.14))}
+.inside a.tape:hover,.inside button.tape:hover,.inside #menu a[aria-current]{color:#fff;text-shadow:none}
+
+/* ---- the shared scroll cue (kit/scrollcue.html) ---- */
+.cue{position:fixed;z-index:48;left:50%;bottom:var(--cue-bottom,calc(18px + env(safe-area-inset-bottom,0px)));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;
+  background:none;border:0;padding:8px 14px;margin:0;cursor:pointer;color:var(--cue-ink,var(--tape));-webkit-tap-highlight-color:transparent;
+  transition:opacity .45s ease,visibility 0s linear 0s;opacity:1;visibility:visible}
+.cue .tape{font-size:13px;padding:10px 14px 9px;transform:rotate(-1.2deg);animation:cue-bob 1.9s cubic-bezier(.45,0,.55,1) infinite}
+.cue .cue-rail{position:relative;display:block;width:2px;height:34px;border-radius:1px;background:currentColor;opacity:.55;overflow:visible}
+.cue .cue-rail i{position:absolute;left:-3px;top:0;width:8px;height:8px;border-radius:50%;background:var(--tape-hot,#f0392b);animation:cue-fall 1.9s cubic-bezier(.5,0,.6,1) infinite}
+.cue .cue-arrow{display:block;width:12px;height:12px;margin-top:-13px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);opacity:.8}
+.cue:hover .tape,.cue:focus-visible .tape,.cue.cue-nudge .tape{background-color:var(--tape-hot,#f0392b)}
+.cue:focus-visible{outline:2px solid var(--tape-hot,#f0392b);outline-offset:2px}
+.cue.cue-gone{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s ease,visibility 0s linear .45s}
+.cue.cue-nudge .tape{animation-duration:1.1s}
+@keyframes cue-bob{0%,100%{transform:rotate(-1.2deg) translateY(0)}50%{transform:rotate(-1.2deg) translateY(5px)}}
+@keyframes cue-fall{0%{transform:translateY(-4px);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:translateY(30px);opacity:0}}
+@media (min-width:900px){.cue .tape{font-size:14px;padding:12px 18px 11px}.cue .cue-rail{height:44px}@keyframes cue-fall{0%{transform:translateY(-4px);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:translateY(40px);opacity:0}}}
+@media (max-height:620px){.cue .cue-rail,.cue .cue-arrow{display:none}}
+@media (prefers-reduced-motion:reduce){.cue .tape,.cue .cue-rail i{animation:none}.cue .cue-rail i{top:13px}}
+
+/* ---- the scroll track and the pinned stage ---- */
+#track{position:relative}
+/* The stage is as tall as the LARGE viewport, which does not change when a phone's toolbar slides away, and every
+   scroll length is in the same unit, so nothing on the page changes size in the middle of a scroll.
+   What has to stay in view sits in the top 100svh of the stage (--low is the difference, set once by the script). */
+#stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:var(--desk)}
+.seg{height:85vh;height:85lvh;pointer-events:none}
+.seg.intro{height:175vh;height:175lvh}
+.seg.home{height:55vh;height:55lvh}
+.seg.over{height:150vh;height:150lvh}
+#svh{position:fixed;left:0;top:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none}
+
+/* ---- the desk: words and the laptop ---- */
+#desk{position:absolute;inset:0;overflow:hidden}
+#desk::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 58%,rgba(255,255,255,.2),rgba(255,255,255,0) 55%),linear-gradient(rgba(0,0,0,0) 55%,rgba(0,0,0,.16))}
+#hello{position:absolute;z-index:2;left:clamp(16px,4.5vw,64px);right:clamp(16px,4.5vw,64px);top:clamp(64px,11vh,104px);max-width:33rem;will-change:transform,opacity}
+#hello .eyebrow{font:500 12.5px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;margin:0 0 .9em}
+#hello h1{font:800 clamp(38px,10.6vw,66px)/.96 var(--ui);letter-spacing:-.035em;margin:0 0 .42em;text-wrap:balance}
+#hello p{margin:0 0 .7em;max-width:27em;font-size:17px;line-height:1.42}
+
+#scene{position:absolute;inset:0;perspective:calc(var(--lw,600px)*2.3);perspective-origin:50% 42%;will-change:transform}
+#rig{position:absolute;left:50%;top:var(--ly,60%);width:var(--lw,600px);height:calc(var(--lw,600px)/1.434);margin-left:calc(var(--lw,600px)/-2);font-size:calc(var(--lw,600px)/100);transform-style:preserve-3d;transform-origin:50% 100%;transform:rotateX(52deg)}
+#rig *{position:absolute}
+/* a soft shadow without a blur filter: a plain box and its own box-shadow, drawn once */
+#shadow{left:2em;right:2em;top:4.9em;bottom:1.6em;transform:translateZ(-1.7em);background:rgba(0,0,0,.42);box-shadow:0 1.5em 3.2em 5em rgba(0,0,0,.42)}
+#base{inset:0;transform-style:preserve-3d;border-radius:2.6em;background:linear-gradient(#3f4146,#33353a 60%,#2d2f33)}
+#base .well{left:6.2%;right:6.2%;top:9%;height:44%;border-radius:1.1em;background-color:#131416;
+  background-image:repeating-linear-gradient(90deg,rgba(255,255,255,0) 0,rgba(255,255,255,0) 5.75em,#2a2b2f 5.75em,#2a2b2f 6.23em),repeating-linear-gradient(0deg,rgba(255,255,255,0) 0,rgba(255,255,255,0) 5.4em,#2a2b2f 5.4em,#2a2b2f 5.9em);
+  box-shadow:inset 0 0 0 .5em #2a2b2f}
+#base .pad{left:30%;right:30%;top:59%;bottom:5%;border-radius:1em;background:#383a3f;box-shadow:inset 0 0 0 .12em rgba(0,0,0,.35),inset 0 .2em .4em rgba(255,255,255,.05)}
+#base .grille{top:11%;height:40%;width:2.6%;background-image:radial-gradient(circle,#1c1d20 .22em,rgba(0,0,0,0) .26em);background-size:.9em .9em}
+#base .grille.l{left:1.9%}#base .grille.r{right:1.9%}
+#base .lip{left:1.4em;right:1.4em;top:100%;height:1.6em;transform-origin:50% 0;transform:rotateX(-90deg);background:linear-gradient(#2a2b2f,#1b1c1f);border-radius:0 0 1em 1em}
+#base .lip::after{content:"";left:42%;right:42%;top:0;height:.45em;background:#17181a;border-radius:0 0 .6em .6em}
+#lid{inset:0;transform-style:preserve-3d;transform-origin:50% 0;transform:translateZ(.16em) rotateX(0deg)}
+#lid .outer{inset:0;transform:translateZ(.95em);backface-visibility:hidden;border-radius:2.6em;overflow:hidden;
+  background:linear-gradient(160deg,#55575d,#3e4045 38%,#2f3135 72%,#292a2e)}
+#lid .outer i{inset:0;background:radial-gradient(60% 80% at 50% 50%,rgba(255,255,255,.22),rgba(255,255,255,0) 70%);transform:translate3d(-28%,-40%,0);will-change:transform}
+#lid .outer::after{content:"";inset:0;border-radius:inherit;box-shadow:inset 0 0 0 .14em rgba(255,255,255,.08),inset 0 -.6em 1.2em rgba(0,0,0,.25)}
+#lid .inner{inset:0;transform:rotateX(180deg);backface-visibility:hidden;border-radius:2.6em;background:var(--glass);overflow:hidden;box-shadow:inset 0 0 0 .22em #303236}
+#lid .lip{left:1.4em;right:1.4em;top:100%;height:.95em;transform-origin:50% 0;transform:rotateX(90deg);background:linear-gradient(#4a4c51,#303236);border-radius:0 0 .5em .5em}
+#mini{left:1.9%;right:1.9%;top:4.6%;bottom:3.4%;border-radius:1.1em;overflow:hidden;background:var(--wall)}
+#mini canvas{inset:0;width:100%;height:100%}
+#mini .mstrip{left:0;right:0;top:0;height:7.5%;background:rgba(12,12,13,.84)}
+#mini .off{inset:0;background:#050506;opacity:1}
+#mini .sheen{inset:0;background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.1) 46%,rgba(255,255,255,0) 60%)}
+
+/* ---- the screen you fall into ---- */
+#os{position:absolute;inset:0;background:#0b0b0c;opacity:0;visibility:hidden;will-change:transform,opacity;
+  font-family:var(--ui);color:var(--ink)}
+#os .cam{position:absolute;left:50%;top:21px;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:#1b1c20;box-shadow:inset 0 0 0 2px #101113,0 0 0 1px rgba(255,255,255,.05)}
+#os .cam::after{content:"";position:absolute;left:3px;top:3px;width:3px;height:3px;border-radius:50%;background:#2c3a55}
+#screen{position:absolute;left:var(--bz);right:var(--bz);top:var(--bzt);bottom:var(--bzb);border-radius:14px;overflow:hidden;background:var(--wall);isolation:isolate}
+#wall{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+#glare{position:absolute;inset:-20%;z-index:40;pointer-events:none;background:linear-gradient(112deg,rgba(255,255,255,0) 38%,rgba(255,255,255,.075) 47%,rgba(255,255,255,.02) 53%,rgba(255,255,255,0) 60%);will-change:transform}
+#boot{position:absolute;inset:0;z-index:45;background:#050506;opacity:0;pointer-events:none;transition:opacity .22s}
+#boot.on{opacity:1}
+
+#strip{position:absolute;z-index:30;left:0;right:0;top:0;height:var(--strip);display:flex;align-items:center;gap:14px;padding:0 14px;
+  background:rgba(13,13,15,.86);color:#efe9dc;font:500 12.5px/1 var(--mono);letter-spacing:.04em}
+#strip .sys{display:flex;align-items:baseline;gap:.9em;white-space:nowrap}
+#strip .sys b{font:800 16px/1 var(--ui);letter-spacing:-.01em;color:#fff}
+#strip .sys b i{font-style:normal;color:var(--accent)}
+#strip .sys span{opacity:.7}
+#launch{flex:1;display:flex;justify-content:center;gap:6px;list-style:none;margin:0;padding:0}
+#launch li{flex:0 1 38px}
+#launch button{position:relative;display:block;width:100%;aspect-ratio:1;padding:0;border:0;background:none;cursor:pointer;border-radius:11px;transition:transform .18s}
+#launch .ic{display:block;width:100%;height:100%;font-size:18px}
+#launch button:hover{transform:translateY(2px) scale(1.08)}
+#launch button::after{content:"";position:absolute;left:50%;bottom:-5px;width:14px;height:3px;margin-left:-7px;border-radius:2px;background:var(--accent);opacity:0;transform:scaleX(.3);transition:opacity .2s,transform .2s}
+#launch button.run::after{opacity:.55;transform:scaleX(.45)}
+#launch button.now::after{opacity:1;transform:none}
+#launch button.now{transform:translateY(3px)}
+#strip .right{display:flex;align-items:center;gap:6px;margin-left:auto;white-space:nowrap}
+#restart{display:inline-flex;align-items:center;gap:.55em;height:44px;padding:0 10px;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer;border-radius:8px}
+#restart:hover{color:var(--accent)}
+#restart svg{width:15px;height:15px;transition:transform .5s}
+#restart:hover svg{transform:rotate(180deg)}
+#clock{font-variant-numeric:tabular-nums;padding-right:4px}
+
+/* an app's icon tile, used in the launcher, the home grid, window tabs and the overview */
+.ico{display:block;width:100%;height:100%;border-radius:26%;overflow:hidden;background:#fff;box-shadow:0 0 0 1.5px var(--ink),0 3px 0 rgba(0,0,0,.28)}
+#grid .ico{transition:box-shadow .25s}
+.ico img{width:100%;height:100%;object-fit:contain;padding:11%}
+.ico.solid img{object-fit:cover;padding:0}
+.ico.letter{position:relative;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);font:800 1em/1 var(--ui)}
+.ico.letter b{position:relative;font-weight:800}
+/* an app without a logo: its letter, and one quarter arc of the wallpaper's tiles in a corner chosen by its name */
+.ico.letter::before{content:"";position:absolute;width:56%;height:56%;background:var(--g0)}
+.ico.letter.g1::before{background:var(--g1)}.ico.letter.g2::before{background:var(--g2)}
+.ico.letter.k0::before{left:0;top:0;border-radius:0 0 100% 0}.ico.letter.k1::before{right:0;top:0;border-radius:0 0 0 100%}
+.ico.letter.k2::before{right:0;bottom:0;border-radius:100% 0 0 0}.ico.letter.k3::before{left:0;bottom:0;border-radius:0 100% 0 0}
+
+/* the note that lives on the desktop */
+#note{position:absolute;z-index:1;left:22px;bottom:calc(var(--low,0px) + 22px);width:15.5rem;padding:14px 16px 15px;background:#fff7c9;color:var(--ink);font-size:15px;line-height:1.38;transform:rotate(-1.6deg);
+  box-shadow:0 12px 20px -10px rgba(0,0,0,.6),0 1px 0 rgba(0,0,0,.3);clip-path:polygon(0 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%)}
+#note b{display:block;font:800 19px/1.1 var(--ui);letter-spacing:-.02em;margin-bottom:.35em}
+#note p{margin:0 0 .5em}#note p:last-child{margin:0}
+#note .m{font:500 12px/1.4 var(--mono);letter-spacing:.03em}
+
+/* phone: the home grid */
+#home{position:absolute;z-index:2;left:0;right:0;top:var(--strip);bottom:var(--low,0px);display:none;flex-direction:column;padding:12px 12px 10px}
+#home .hd{display:flex;align-items:center;min-height:47px;align-self:flex-start;margin:0 0 10px 2px;padding:7px 10px;background:rgba(13,13,15,.86);color:#f3eee2;font:500 12.5px/1.3 var(--mono);letter-spacing:.04em;border-radius:8px}
+#grid{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:6px 6px;list-style:none;margin:0;padding:0;align-content:space-evenly}
+#grid button{display:flex;flex-direction:column;align-items:center;gap:7px;width:100%;min-height:44px;padding:2px 0;border:0;background:none;cursor:pointer;color:#fff}
+#grid .ic{width:var(--gi,60px);height:var(--gi,60px);font-size:calc(var(--gi,60px)*.48);transition:transform .15s}
+#grid button:active .ic{transform:scale(.92)}
+#grid .nm{max-width:100%;padding:3px 7px 4px;background:rgba(13,13,15,.82);color:#f6f1e6;font:600 15px/1.15 var(--ui);border-radius:7px;text-align:center}
+#grid .nm span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+/* two apps with one name: the name keeps to one line and the platform from the data sits under it */
+#grid .nm.twin span{display:block;white-space:nowrap;text-overflow:ellipsis}
+#grid .nm small{display:block;margin-top:1px;font:500 12.5px/1.2 var(--ui);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.82}
+/* four or five to a row when there are many apps or the screen is short */
+#grid.c4{gap:6px 2px;margin:0 -4px}
+#grid.c4 .nm{padding:3px 5px 4px}
+#grid.dense .nm span{-webkit-line-clamp:1}
+#grid button.run .ic .ico{box-shadow:0 0 0 1.5px var(--ink),0 0 0 4.5px var(--accent),0 3px 0 4.5px rgba(0,0,0,.28)}
+
+/* ---- windows: folder cards with a tab ---- */
+#wins{position:absolute;inset:0;z-index:5;pointer-events:none}
+.win{position:absolute;left:0;top:0;width:var(--ww,680px);pointer-events:auto;opacity:0;visibility:hidden;will-change:transform,opacity;transform-origin:50% 50%;
+}
+.win .tab{position:relative;z-index:1;display:inline-flex;align-items:center;gap:9px;max-width:78%;height:40px;margin:0 0 -1.5px 16px;padding:0 15px 0 8px;background:var(--paper);border:1.5px solid var(--ink);border-bottom:0;border-radius:13px 13px 0 0;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.win .tab{transition:background-color .25s}
+.win.top .tab{background:var(--accent);color:var(--accent-ink)}
+.win .tab .ic{flex:none;width:26px;height:26px;font-size:14px}
+.win .tab .ic .ico{box-shadow:0 0 0 1.5px var(--ink)}
+.win h2{margin:0;font:800 17px/1.1 var(--ui);letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.win .card{position:relative;background:var(--paper);border:1.5px solid var(--ink);border-radius:16px;overflow:hidden;box-shadow:0 30px 46px -20px rgba(0,0,0,.62),0 3px 0 rgba(0,0,0,.3)}
+.win .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;height:38px;padding:0 6px 0 16px;border-bottom:1.5px solid var(--ink);background:var(--paper-2);font:500 12px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.win .bar .meta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.win .bar .meta em{font-style:normal;background:var(--ink);color:var(--paper);padding:3px 6px 2px;border-radius:4px;margin-left:.7em}
+.win .bar .acts{display:flex;align-items:center;gap:2px;flex:none}
+.win .bar .n{padding:0 8px;font-variant-numeric:tabular-nums}
+.win .bar button{display:inline-flex;align-items:center;gap:.5em;height:30px;padding:0 9px;border:0;border-radius:7px;background:none;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer}
+.win .bar button:hover{background:var(--ink);color:var(--paper)}
+.win .bar button svg{width:13px;height:13px}
+/* close: a boxed cross at the end of the title band. It is this page's own mark, not any system's window button. */
+.win .bar .x{width:36px;padding:0;justify-content:center}
+.win .bar .x span{display:grid;place-items:center;width:24px;height:24px;border:1.5px solid currentColor;border-radius:7px}
+.win .bar .x svg{width:10px;height:10px}
+.win .bar .x:hover{background:none;color:inherit}
+.win .bar .x:hover span,.win .bar .x:active span{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.dragging .tab,.dragging .bar{cursor:grabbing}
+.win .body{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:0 20px;padding:16px 18px 18px 16px}
+.win .left{display:flex;flex-direction:column;gap:10px}
+.win .right{display:flex;flex-direction:column}
+.win .lead{margin:0 0 .5em;font:800 21px/1.14 var(--ui);letter-spacing:-.02em;text-wrap:balance}
+.win .long{margin:0 0 1em;font-size:15px;line-height:1.46;color:#2a261e}
+.win .tags{display:flex;flex-wrap:wrap;gap:5px;list-style:none;margin:0;padding:0}
+.win .tags li{font:500 11.5px/1 var(--mono);letter-spacing:.04em;padding:5px 7px 4px;border:1.2px solid var(--ink);border-radius:99px;white-space:nowrap}
+.win .go{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.btn{display:inline-flex;align-items:center;gap:.5em;min-height:44px;padding:0 18px;border-radius:99px;background:var(--ink);color:var(--paper);font:700 15.5px/1 var(--ui);text-decoration:none;border:1.5px solid var(--ink);cursor:pointer}
+.btn svg{width:12px;height:12px}
+.btn:hover{background:var(--accent);color:var(--accent-ink)}
+.btn.quiet{background:none;color:var(--ink)}
+.btn.quiet:hover{background:var(--ink);color:var(--paper)}
+.btn.store{font-size:14.5px;padding:0 15px}
+
+/* screenshots: a native sideways scroller */
+.shots{position:relative;border:1.5px solid var(--ink);border-radius:10px;overflow:hidden;background:#141416}
+.shots .rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;aspect-ratio:4/3}
+.shots .rail::-webkit-scrollbar{display:none}
+.shots figure{position:relative;flex:0 0 100%;margin:0;scroll-snap-align:center;min-width:0}
+.shots img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.shots img:not([src]){visibility:hidden}
+.shots .nav{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;padding:6px;pointer-events:none}
+.shots .nav button{pointer-events:auto;width:44px;height:44px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.shots .nav button span{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--paper);border:1.5px solid var(--ink)}
+.shots .nav button:hover span{background:var(--accent)}
+.shots .nav button:disabled{opacity:.3;cursor:default}
+.shots .nav svg{width:11px;height:11px}
+.shots .nav .of{font:500 12px/1 var(--mono);letter-spacing:.08em;color:var(--ink);background:var(--paper);border:1.5px solid var(--ink);padding:5px 8px 4px;border-radius:99px;font-variant-numeric:tabular-nums}
+.shots figure.gone{display:none}
+/* a phone app's tall screenshots stand side by side, each at its own shape */
+.shots.tall .rail{gap:10px;padding:10px;scroll-snap-type:x proximity;scroll-padding:0 10px}
+.shots.tall figure{flex:0 0 auto;height:100%;scroll-snap-align:start;border-radius:9px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.16)}
+.shots.tall img{object-fit:cover}
+.shots.tall .of,.shots.fits .nav{display:none}
+.shots.tall .nav{top:0;align-items:center}
+/* no screenshot: a panel of glazed tiles laid from the app's own name, with its icon on it */
+.shots.none{display:grid;place-items:center;aspect-ratio:4/3;background:var(--wall)}
+.shots.none canvas,#tiles .p.none canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shots.none .ic{position:relative;width:34%;aspect-ratio:1;font-size:60px}
+.shots.none .ic .ico{box-shadow:0 0 0 1.5px var(--ink),0 0 0 7px var(--paper),0 0 0 8.5px var(--ink),0 14px 22px rgba(0,0,0,.4)}
+
+/* two apps get a nod to their own era, drawn only from their own screenshots and data */
+.win.skin-2010 .card{background:#e9ebee}
+.win.skin-2010 .bar{background-image:linear-gradient(#fdfdfd,#d5d9de 49%,#c3c8cf 51%,#d9dde2);border-bottom-color:#555}
+.win.skin-2010 .body{background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 2px,rgba(255,255,255,0) 2px 6px)}
+.win.skin-2010 .shots{background:#0d0d0f;border-radius:26px;border-width:1.5px;box-shadow:inset 0 0 0 7px #1c1c1f,inset 0 0 0 8px #3b3b40}
+.win.skin-2010 .shots .rail{aspect-ratio:auto;height:min(46vh,340px)}
+.win.skin-2010 .shots img{inset:22px 0;height:calc(100% - 44px)}
+.win.skin-2010 .btn{background-image:linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,0) 50%);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 1px 2px rgba(0,0,0,.4)}
+.win.skin-retro .card{background:#efe9d9;border-radius:0;border-width:2px;box-shadow:8px 8px 0 var(--ink)}
+.win.skin-retro .tab{border-radius:0;border-width:2px;border-bottom:0;margin-bottom:-2px}
+.win.skin-retro .bar{background:#e0191d;color:#ffe14d;border-bottom-width:2px}
+.win.skin-retro .bar button:hover{background:#ffe14d;color:var(--ink)}
+.win.skin-retro .bar .x:hover{background:none;color:inherit}
+.win.skin-retro .bar .x span{border-radius:0}
+.win.skin-retro .bar .x:hover span{background:#ffe14d;border-color:#ffe14d;color:var(--ink)}
+.win.skin-retro .body{background-image:radial-gradient(rgba(23,20,15,.16) 1px,rgba(0,0,0,0) 1.2px);background-size:7px 7px}
+.win.skin-retro .lead{font:500 19px/1.2 var(--mono);letter-spacing:-.02em}
+.win.skin-retro .long{font:400 14.5px/1.5 var(--mono);letter-spacing:-.01em;background:#efe9d9}
+.win.skin-retro .shots{border-radius:0;border-width:2px}
+.win.skin-retro .btn{border-radius:0;border-width:2px;background:#ffe14d;color:var(--ink);box-shadow:4px 4px 0 var(--ink);font-family:var(--mono);font-weight:500}
+.win.skin-retro .btn.quiet{background:#efe9d9}
+.win.skin-retro .btn:hover{background:var(--ink);color:#ffe14d}
+.win.skin-retro .tags li{border-radius:0;background:#efe9d9}
+
+/* ---- the overview ---- */
+#over{position:absolute;z-index:8;left:0;right:0;top:var(--strip);bottom:var(--low,0px);padding:18px 26px 22px;display:flex;flex-direction:column;opacity:0;visibility:hidden}
+#over .hd{display:flex;align-items:baseline;gap:1em;flex-wrap:wrap;margin:0 0 14px;color:#fff}
+#over h2{margin:0;font:800 clamp(26px,3vw,40px)/1 var(--ui);letter-spacing:-.03em;text-shadow:0 2px 0 rgba(0,0,0,.3)}
+#over .hd p{margin:0;font:500 12.5px/1.3 var(--mono);letter-spacing:.05em;background:rgba(13,13,15,.86);padding:6px 9px;border-radius:7px}
+#tiles{flex:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:14px 16px;list-style:none;margin:0;padding:0}
+#tiles li{display:flex}
+#tiles button{position:relative;flex:1;display:flex;flex-direction:column;align-items:stretch;padding:0;border:0;background:none;cursor:pointer;text-align:left;transition:transform .2s}
+#tiles button:hover{transform:translateY(-4px) rotate(-.6deg)}
+#tiles .t{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;max-width:88%;height:30px;margin:0 0 -1.5px 10px;padding:0 10px 0 6px;background:var(--paper);border:1.5px solid var(--ink);border-bottom:0;border-radius:10px 10px 0 0;font:800 14px/1 var(--ui);letter-spacing:-.01em}
+#tiles .t .ic{flex:none;width:19px;height:19px;font-size:11px}
+#tiles .t .ic .ico{box-shadow:0 0 0 1.2px var(--ink)}
+#tiles .t span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tiles button:hover .t{background:var(--accent);color:var(--accent-ink)}
+#tiles .p{position:relative;flex:1;min-height:0;border:1.5px solid var(--ink);border-radius:11px;overflow:hidden;background:var(--paper-2);box-shadow:0 14px 14px -8px rgba(0,0,0,.4)}
+#tiles .p img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+#tiles .p .ic{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px;font-size:28px}
+#tiles .p.none .ic .ico{box-shadow:0 0 0 1.5px var(--ink),0 0 0 5px var(--paper),0 0 0 6.5px var(--ink)}
+#tiles .p small{position:absolute;right:6px;bottom:6px;background:var(--paper);border:1.2px solid var(--ink);border-radius:99px;padding:4px 7px 3px;font:500 11px/1 var(--mono);letter-spacing:.06em}
+#veil{position:absolute;inset:0;z-index:9;background:rgba(8,8,10,.55);opacity:0;visibility:hidden}
+
+/* ---- the foot ---- */
+#foot{position:relative;z-index:2;background:var(--ink);color:#f3eee2;padding:clamp(44px,8vw,88px) clamp(18px,5vw,72px) clamp(40px,6vw,64px)}
+#foot .in{max-width:60rem;margin:0 auto;display:grid;gap:28px}
+#foot h2{margin:0;font:800 clamp(30px,6vw,52px)/1 var(--ui);letter-spacing:-.03em;text-wrap:balance}
+#foot p{margin:0;max-width:34em;font-size:17px}
+#foot .next{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}
+#foot .next a{display:inline-flex;align-items:center;gap:.6em;min-height:48px;padding:0 20px;border:1.5px solid #f3eee2;border-radius:99px;text-decoration:none;font-weight:700}
+#foot .next a:hover{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+#foot .mail{font:500 15px/1.4 var(--mono)}
+#foot .mail a{text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:.25em}
+#foot .small{font:400 12.5px/1.5 var(--mono);opacity:.6}
+noscript p{position:relative;z-index:60;margin:0;padding:14px 18px;background:#fff7c9;color:#17140f}
+
+/* ---- phone layout: the screen is the whole viewport, windows become sheets ---- */
+@media(max-width:899px){
+  :root{--bz:6px;--bzb:8px;--strip:44px}
+  #os .cam{display:none}
+  #screen{border-radius:12px}
+  #strip{padding:0 4px 0 12px;gap:8px}
+  #strip .sys span,#launch{display:none}
+  #home{display:flex}
+  #note{display:none}
+  .win{width:auto;display:flex;flex-direction:column;align-items:flex-start}
+  .win .tab{flex:none;height:42px;margin-left:12px;max-width:74%}
+  .win .tab,.win .bar{touch-action:pan-y;cursor:default}
+  .win .tab .ic{width:28px;height:28px}
+  .win h2{font-size:18px}
+  .win .card{flex:1;min-height:0;align-self:stretch;display:flex;flex-direction:column;border-radius:16px 16px 12px 12px;box-shadow:0 18px 30px -12px rgba(0,0,0,.6)}
+  .win .bar{flex:none;height:44px;padding:0 2px 0 11px;gap:5px;font-size:11.5px;letter-spacing:.05em}
+  .win .bar .meta em{margin-left:.45em;padding:3px 5px 2px}
+  .win .bar .n{padding:0 2px}
+  .win .bar button{height:44px;padding:0 9px}
+  .win .bar .all{width:40px;padding:0;justify-content:center}
+  .win .bar .all span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .win .bar .all svg{width:15px;height:15px}
+  .win .bar .x{width:44px}
+  .win .bar .x span{width:30px;height:30px;border-radius:9px}
+  .win .bar .x svg{width:12px;height:12px}
+  .win.tight .bar .n,.win.tight2 .bar .meta em{display:none}
+  .win .body{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;padding:12px 13px 13px}
+  .win .left,.win .right{display:contents}
+  .win .lead{order:1;margin:0;font-size:20px}
+  .win .shots{order:2;flex:0 1 auto;min-height:150px;display:flex;flex-direction:column}
+  .win .shots .rail{flex:1;min-height:0;aspect-ratio:4/3;max-height:36vh}
+  .win .shots.none{display:grid;flex:1 1 200px;max-height:300px;aspect-ratio:auto}
+  .win .shots.none .ic{width:min(30%,104px)}
+  .win .long{order:3;flex:0 1 auto;min-height:4.2em;margin:0;overflow-y:auto;overscroll-behavior:auto;-webkit-overflow-scrolling:touch}
+  .win .tags{order:4;flex:none;max-height:58px;overflow:hidden;margin-top:auto}
+  .win .go{order:5;flex:none;margin-top:0}
+  .win .tags+.go,.win .long+.go{margin-top:0}
+  .win .go .btn{flex:1 1 auto;justify-content:center}
+  .win .go .btn.store{min-height:44px;white-space:nowrap}
+  .win .shots.tall .rail{aspect-ratio:auto;height:min(36vh,300px);max-height:none}
+  .win .shots.tall{flex:0 .25 auto;min-height:190px}
+  .win.skin-2010 .shots{flex:none}
+  .win.skin-2010 .shots .rail{flex:none;aspect-ratio:auto;height:min(44vh,400px);max-height:none}
+  #over{display:none}
+}
+/* a long description scrolls inside its sheet; the fade at its foot is a plain gradient that rides along, not a mask */
+@media(max-width:899px){
+  .win{--fade0:rgba(246,241,230,0);--fade1:#f6f1e6}
+  .win.skin-2010{--fade0:rgba(233,235,238,0);--fade1:#e9ebee}
+  .win.skin-retro{--fade0:rgba(239,233,217,0);--fade1:#efe9d9}
+  .win .long.more::after{content:"";display:block;position:sticky;bottom:0;height:30px;margin-top:-8px;background:linear-gradient(var(--fade0),var(--fade1));pointer-events:none}
+}
+/* short and low screens: set once by the script from the measured height, never by a media query that could
+   flip while a phone's toolbar moves */
+@media(max-width:899px){
+  .short .win .shots .rail{max-height:29vh}
+  .short .win .shots.tall .rail{height:min(29vh,300px)}
+  .short .win .tags{display:none}
+  .short .win .lead{font-size:18px}
+}
+@media(min-width:900px){
+  .lowrise .win .body{padding:13px 16px 15px 14px}
+  .lowrise .win .long{font-size:14.5px;line-height:1.42}
+  .lowrise .win .lead{font-size:19px}
+}
+
+/* ---- calm page: reduced motion. No pin, no flying windows: a laptop, then the apps as a plain column. ---- */
+.calm #stage{position:relative;height:auto;overflow:visible}
+.calm .seg{display:none}
+.calm #desk{position:relative;inset:auto;height:auto;min-height:100vh;min-height:100svh;padding-bottom:36px}
+.calm #hello{position:relative;top:auto;left:auto;right:auto;margin:0 clamp(16px,4.5vw,64px);padding-top:clamp(70px,12vh,110px)}
+.calm #scene{position:relative;inset:auto;height:calc(var(--lw)*.92);margin-top:10px}
+.calm #os{position:relative;inset:auto;opacity:1;visibility:visible;padding:var(--bzt) var(--bz) var(--bzb)}
+.calm #screen{position:relative;inset:auto;padding:calc(var(--strip) + 22px) clamp(10px,3vw,30px) 30px}
+.calm #strip{position:absolute}
+.calm #home,.calm #over,.calm #veil,.calm #glare,.calm #note,.calm #wall{display:none}
+.calm #wins{position:relative;inset:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,34rem),1fr));gap:34px 26px;align-items:start;max-width:92rem;margin:0 auto}
+.calm .win{position:relative;width:auto;opacity:1;visibility:visible;transform:none!important}
+.calm .win .tab,.calm .win .bar{cursor:default}
+.calm .win .long,.calm .win .long.more{overflow:visible}
+.calm .win .long.more::after{display:none}
+.calm .win{height:auto!important}
+.calm .win .bar .all,.calm .win .bar .x{display:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

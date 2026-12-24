@@ -1,6 +1,57 @@
 # Apps developed
 # Real projects by Shayan
 
+- name: "MoaV Deploy"
+  platform: "iOS / Android"
+  logo: "/img/apps/moav-deploy-logo.png"
+  short_description: "Install and manage your own MoaV server from your phone"
+  description: "MoaV Deploy is a Flutter app for Android and iOS that turns a plain VPS into a running MoaV server and then keeps it running. It connects to your server over SSH, drives the moav CLI, and gives you a phone-sized control panel: add a user, hand out a bundle as a QR code, restart a service, check health. It is a server administration app, not a VPN client."
+  website: "https://moav.sh/docs/deploy/"
+  github: "https://github.com/MotherofallVPNs/moav-deploy-app"
+  links:
+    - name: "Google Play (open testing)"
+      link: "https://play.google.com/store/apps/details?id=org.motherofallvpns.moavdeploy"
+    - name: "iOS TestFlight beta"
+      link: "https://testflight.apple.com/join/7S972Bwk"
+  year: 2026
+  featured: true
+  tags: ["Anti-censorship", "VPN", "Server admin", "Open source"]
+  screenshots:
+    - "/img/apps/moav-deploy-screenshot-1.png"
+    - "/img/apps/moav-deploy-screenshot-2.png"
+    - "/img/apps/moav-deploy-screenshot-3.png"
+    - "/img/apps/moav-deploy-screenshot-4.png"
+
+- name: "Shir ya Khat"
+  platform: "iOS / Android"
+  logo: "/img/apps/shiryakhat-app-logo.png"
+  short_description: "Persian blockchain podcast, in one app"
+  description: "Every episode of the Shir ya Khat podcast with synchronized Farsi/English transcripts, full-text search, a tap-to-define blockchain glossary, and chapters. Free, no ads, no tracking, offline listening."
+  website: "https://shiryakhat.app"
+  github: "https://github.com/shiryakhat/mobileapp"
+  links:
+    - name: "iOS TestFlight beta"
+      link: "https://testflight.apple.com/join/VtyyXkUt"
+    - name: "Google Play"
+      link: "https://play.google.com/store/apps/details?id=net.shiryakhat.app"
+  year: 2026
+  featured: true
+  tags: ["Podcast", "Education", "Farsi", "Blockchain"]
+  screenshots:
+    - "/img/apps/shiryakhat-app-screenshot-1.jpg"
+
+- name: "Analogous"
+  # to add: year, logo, screenshots
+  platform: "macOS"
+  short_description: "Find any frame you've ever shot"
+  description: "A free Mac app to organise and search your film scans. Everything stays on your Mac, no account."
+  website: "https://analogous.photos"
+  links:
+    - name: "Mac App Store"
+      link: "https://apps.apple.com/app/id6841737563"
+  featured: true
+  tags: ["Photography", "Film", "macOS"]
+
 - name: "Nedagram"
   platform: "WebApp"
   logo: "/img/apps/nedagram-logo.png"
