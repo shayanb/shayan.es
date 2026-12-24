@@ -15,8 +15,9 @@ nav:
 hello:
   kicker: "Hello"
   text: "Security researcher, educator and human-centered technologist. This lid is the short version of me: every sticker is something I broke, built, taught or drew."
-  hint_touch: "Scroll to stick. Tap to peel."
-  hint_mouse: "Scroll to stick. Click to peel. Drag to move."
+  scroll_cue: "Scroll"
+  hint_touch: "to stick them on. Tap one to peel it."
+  hint_mouse: "to stick them on. Click one to peel it, drag to move it."
 
 # One entry per stop of the camera, in scroll order. Each owns one cluster of stickers (the group names below).
 chapters:

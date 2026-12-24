@@ -259,7 +259,8 @@ void main(){
   }
   const tauOf = k => reelI > k ? 2 : reelI === k ? reelHold + reelFrac : reelI === k - 1 ? reelFrac - 1 : -2;
   function camTarget() {
-    const at = (i, h) => { const K = keys[i]; return { x: mix(K.x0, K.x1, h) + K.dx * (h - .5), y: K.y + K.dy * (h - .5), s: K.s * (1 + .05 * h), r: K.r * (1 - .5 * h), fx: K.fx, fy: K.fy }; };
+    // the drift inside a chapter eases in and out, so the camera's speed is continuous where a chapter hands over to the flight
+    const at = (i, h0) => { const K = keys[i], h = h0 * h0 * (3 - 2 * h0); return { x: mix(K.x0, K.x1, h) + K.dx * (h - .5), y: K.y + K.dy * (h - .5), s: K.s * (1 + .05 * h), r: K.r * (1 - .5 * h), fx: K.fx, fy: K.fy }; };
     const A = at(reelI, reelHold); if (reelFrac <= 0 || reelI >= keys.length - 1) return A;
     const B = at(reelI + 1, 0), e = smooth(reelFrac), out = {};
     for (const p of ['x', 'y', 'r', 'fx', 'fy']) out[p] = mix(A[p], B[p], e);
@@ -307,12 +308,13 @@ void main(){
     const id = $('#lidno'); if (id) id.textContent = 'Lid ' + (seed >>> 16).toString(16).toUpperCase().padStart(4, '0') ;
   }
 
+  const cue = $('#cue'); let cueGone = false;
   let last = 0, acc = 0, nAcc = 0;
   function frame(now) {
     requestAnimationFrame(frame);
     const raw = (now - last) / 1000; last = now; if (raw <= 0 || raw > 1) return;
     const dt = Math.min(raw, .05); time += dt;
-    if (raw < .2 && time > 2 && !HQ) { acc += raw; nAcc++; if (nAcc >= 45) { if (acc / nAcc > .024 && resScale > .55) { resScale *= .84; resize(); } acc = nAcc = 0; } }
+    if (raw < .2 && time > 2 && !HQ) { acc += raw; nAcc++; if (nAcc >= 60) { if (acc / nAcc > .04 && resScale > .6) { resScale *= .84; resize(); } acc = nAcc = 0; } }
     reel(dt);
     // light and tilt
     const idle = REDUCED ? 0 : 1, tx = (ptr.on ? (ptr.x - .5) * 1.7 : .22) + idle * .14 * Math.sin(time * .5), ty = (ptr.on ? (ptr.y - .5) * 1.7 : -.2) + idle * .12 * Math.cos(time * .37) + clamp(vel * .5, -.8, .8);
@@ -324,13 +326,13 @@ void main(){
     for (const p of ['x', 'y', 'r', 'fx', 'fy']) cam[p] += (T[p] - cam[p]) * kc;
     cam.s *= Math.exp((Math.log(T.s) - Math.log(cam.s)) * kc);
     shake *= Math.exp(-dt * 9); party += ((partyOn ? 1 : 0) - party) * (1 - Math.exp(-dt * 4));
-    const camDraw = { ...cam, x: cam.x + Math.sin(time * 71) * shake / cam.s, y: cam.y + Math.cos(time * 83) * shake / cam.s };
+    const camDraw = { ...cam, x: cam.x + Math.sin(time * 38) * shake / cam.s, y: cam.y + Math.cos(time * 44) * shake / cam.s };
     // stickers
     for (const s of order) {
       const want = !s.gone && tauOf(s.scene) >= s.tau && time >= s.delay;
       if (want !== s.present) { s.present = want; if (!want && sel === s) select(null); }
       if (REDUCED) { s.k = want ? 1 : 0; s.v = 0; }
-      else if (want) { const acc2 = (1 - s.k) * 210 - s.v * 19; s.v += acc2 * dt; s.k += s.v * dt; if (s.was < .97 && s.k >= .97 && !s.ghost) shake = Math.min(5, shake + 1.1 + s.cw / 260); }
+      else if (want) { const acc2 = (1 - s.k) * 210 - s.v * 19; s.v += acc2 * dt; s.k += s.v * dt; if (s.was < .97 && s.k >= .97 && !s.ghost && !TOUCH) shake = Math.min(1.6, shake + .5 + s.cw / 600); }
       else { s.v = 0; s.k += (0 - s.k) * (1 - Math.exp(-dt * 7)); if (s.k < .002) s.k = 0; }
       s.was = s.k;
       s.peel += ((sel === s ? .46 : 0) - s.peel) * (1 - Math.exp(-dt * 9));
@@ -339,10 +341,12 @@ void main(){
     }
     if (gl) render(camDraw, light); else render2d(camDraw);
     placeTag();
+    if (cue) { const gone = scrollY > VH * .12; if (gone !== cueGone) { cueGone = gone; cue.classList.toggle('gone', gone); } }
     // labels tilt a little as they come and go
     if (!REDUCED) for (let i = Math.max(0, reelI - 1); i <= Math.min(sections.length - 1, reelI + 1); i++) {
       const [top, hgt] = boxes[i], pin = top + clamp(scrollS - top, 0, hgt - VH) - scrollS, p = clamp(pin / VH, -1, 1);
-      labels[i].style.transform = `translateY(${(p * Math.abs(p) * 36).toFixed(1)}px) rotate(${(labels[i].dataset.r * 1 + p * 5).toFixed(2)}deg)`;
+      const tf = `translateY(${(p * Math.abs(p) * 36).toFixed(1)}px) rotate(${(labels[i].dataset.r * 1 + p * 5).toFixed(2)}deg)`;
+      if (labels[i]._tf !== tf) labels[i].style.transform = labels[i]._tf = tf;
     }
   }
 
@@ -463,6 +467,8 @@ void main(){
     order.forEach(s => { if (s.scene === 0) s.delay = .15 + s.order * .55; });
     pointers();
     $('#shuffle').addEventListener('click', shuffle);
+    // the scroll cue also works as a button: it takes a first-time visitor to the first chapter
+    if (cue) cue.addEventListener('click', () => { const b = boxes[1]; if (b) scrollTo({ top: b[0] + Math.max(0, b[1] - VH) * .3, behavior: REDUCED ? 'auto' : 'smooth' }); });
     addEventListener('resize', () => { if (!TOUCH || canvas.clientWidth !== W) resize(); else measure(); });
     document.fonts.ready.then(() => { measure(); makeKeys(); });
     requestAnimationFrame(t => { last = t; requestAnimationFrame(frame); });

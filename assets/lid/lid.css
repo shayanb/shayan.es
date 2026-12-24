@@ -41,7 +41,7 @@ section{height:205vh}
 section:first-child{height:165vh}
 section:last-child{height:155vh}
 .pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 14px max(16px,env(safe-area-inset-bottom))}
-.label{pointer-events:auto;width:min(100%,25rem);filter:drop-shadow(0 9px 9px rgba(0,0,0,.34)) drop-shadow(0 1px 1px rgba(0,0,0,.4));transform:rotate(-1deg);transform-origin:20% 100%;will-change:transform}
+.label{pointer-events:auto;width:min(100%,25rem);box-shadow:0 10px 18px -6px rgba(0,0,0,.42),0 1px 2px rgba(0,0,0,.35);border-radius:5px 5px 22px 5px;transform:rotate(-1deg);transform-origin:20% 100%;will-change:transform}
 .paper{position:relative;background:var(--paper);padding:14px 18px 18px;border-radius:5px;
   clip-path:polygon(0 0,100% 0,100% calc(100% - 26px),calc(100% - 26px) 100%,0 100%)}
 .paper::after{content:"";position:absolute;right:0;bottom:0;width:26px;height:26px;border-top-left-radius:5px;
@@ -53,7 +53,14 @@ p{margin:0 0 .7em;max-width:34em}
 .rows a{display:flex;justify-content:space-between;align-items:baseline;gap:1em;padding:8px 0;border-top:1.5px solid var(--ink);text-decoration:none;font-weight:700}
 .rows a span{font:500 13px/1 var(--mono);transition:transform .2s}
 .rows a:hover{color:var(--hot)}.rows a:hover span{transform:translateX(4px)}
-.hint{font:500 12px/1.4 var(--mono);letter-spacing:.04em;margin:0}
+.hint{font:500 12px/1.5 var(--mono);letter-spacing:.04em;margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.hint .go{font:800 17px/1 var(--body);letter-spacing:0;color:#fff;background:var(--hot);padding:9px 13px 8px;border-radius:99px;white-space:nowrap}
+.hint .go i,#cue i{display:inline-block;font-style:normal;margin-left:.25em;animation:nudge 1.5s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(-2px)}50%{transform:translateY(4px)}}
+/* a scroll cue nobody can miss, on screens where the first label sits off to the side */
+#cue{position:fixed;z-index:4;left:50%;bottom:28px;margin-left:-76px;width:152px;text-align:center;background-color:var(--hot);font-size:15px;padding:15px 0 14px;transition:opacity .35s,visibility .35s}
+#cue.gone{opacity:0;visibility:hidden}
+@media(max-width:899px){#cue{display:none}}
 .acts{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:.9em}
 .btn{display:inline-block;font:700 16px/1 var(--body);text-decoration:none;color:#fff;background:var(--hot);border:0;border-radius:99px;padding:14px 20px;min-height:44px;cursor:pointer}
 .btn:hover{background:var(--ink)}
@@ -89,4 +96,4 @@ button.tape{border:0;cursor:pointer;-webkit-appearance:none;appearance:none}
 .nogl .hint{display:none}
 .hint .m{display:none}
 @media(hover:hover) and (pointer:fine){.hint .m{display:inline}.hint .t{display:none}}
-@media(prefers-reduced-motion:reduce){.rows a span{transition:none}}
+@media(prefers-reduced-motion:reduce){.rows a span{transition:none}.hint .go i,#cue i{animation:none}}
