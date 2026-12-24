@@ -71,6 +71,15 @@ JEKYLL_ENV=production bundle exec jekyll build
 - Google Analytics integration
 - Social media profile links
 
+### Homepage ("Lid")
+
+The homepage is a scroll-driven WebGL page: a dark grey laptop lid that scrolling covers in stickers.
+
+- `index.html` uses `_layouts/lid.html` (a standalone layout; it reuses `_includes/head.html`, which skips the site CSS when `page.layout == 'lid'`).
+- Words (nav, chapter labels, sticker notes and links) live in `_data/lid.yml`.
+- `assets/lid/`: `lid.js` (camera, scroll, WebGL), `stickers.js` (sticker drawings, matched to the data by id), `lid.css`, `fonts/`, `img/`.
+- The old homepage layout is still in `_layouts/home.html`; set `layout: home` in `index.html` to go back.
+
 ### URL Structure
 
 - Homepage: `/` (uses resume layout)

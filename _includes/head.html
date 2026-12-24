@@ -73,8 +73,13 @@
   <link rel="icon" type="image/png" sizes="32x32" href="{{ '/favicon.png' | relative_url }}">
 
   <!-- CSS -->
+  {% if page.layout == 'lid' %}
+  <link rel="preload" href="{{ '/assets/lid/fonts/bricolage-grotesque-latin-standard-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/lid/lid.css' | relative_url }}">
+  {% else %}
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" integrity="sha512-SfTiTlX6kk+qitfevl/7LibUOeJWlt9rbyDn92a1DqWOw9vWG2MFoays0sgObmWazO5BQPiFucnnEAjpAB+/Sw==" crossorigin="anonymous" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="{{ '/css/main.css' | relative_url }}">
+  {% endif %}
 
   <!-- Structured Data -->
   <script type="application/ld+json">
@@ -136,6 +141,7 @@
   }
   </script>
 
+  {% unless page.layout == 'lid' %}
   <!-- Dark mode initialization -->
   <script>
     (function() {
@@ -149,4 +155,5 @@
     body { visibility: hidden; }
     html.theme-loaded body { visibility: visible; }
   </style>
+  {% endunless %}
 </head>
