@@ -9,6 +9,7 @@ nav:
   - { title: "Scholar", url: "/scholar/" }
   - { title: "Projects", url: "/projects/" }
   - { title: "Talks", url: "/talks/" }
+  - { title: "Podcasts", url: "/podcasts/" }
   - { title: "Art", url: "/art/" }
   - { title: "Connect", url: "/connect/" }
 
@@ -48,7 +49,8 @@ chapters:
     links:
       - { label: "Publications", url: "/scholar/" }
       - { label: "Teaching", url: "/teaching/" }
-      - { label: "Talks and podcasts", url: "/talks/" }
+      - { label: "Talks", url: "/talks/" }
+      - { label: "Podcasts", url: "/podcasts/" }
   - kicker: "A way through"
     title: "Rage-coding"
     text: "MoaV turns a cheap server into 16+ ways around censorship with one command. Nedagram sends text as sound over a phone call when the internet is gone. Shir ya Khat has explained blockchain in Farsi since 2016."
@@ -210,7 +212,7 @@ stickers:
     link_url: "/scholar/"
   verify:
     title: "Don’t trust, verify"
-    note: "A 2023 talk on staking. The rest of my talks, workshops and podcasts are on one page."
+    note: "A 2023 talk on staking. The rest of my talks and workshops are on one page."
     link_label: "Talks and media"
     link_url: "/talks/"
   academy:
