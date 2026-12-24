@@ -1,0 +1,134 @@
+---
+layout: inner
+title: Podcasts
+permalink: /podcasts/
+description: "Shir Ya Khat, the Persian-language blockchain and cryptocurrency podcast I started and host, C4 LIVE, and a handful of guest spots on other people's shows."
+page_slug: podcasts
+css: [tuner.css]
+---
+{% comment %}
+  Podcasts: "Tuner". A radio receiver whose dial is the years; scrolling turns it.
+  Every episode comes from _data/index/podcasts.yml: add an item there and it shows here, in its station,
+  season and year. Code, pictures and fonts are in assets/pages/podcasts/ (see build-data.js for how the
+  YAML becomes the page, and _tools/README.md for the optional small pictures).
+{% endcomment %}
+<script>/* the finish is picked before first paint */document.documentElement.dataset.set=["walnut","black","steel"][Math.random()*3|0]</script>
+<canvas id="static" aria-hidden="true"></canvas>
+
+<!-- shared label tape, from the site kit -->
+<header id="top">
+  <div class="left"><a class="tape me" href="{{ '/' | relative_url }}">Shayan Eskandari</a><span class="tape here">Podcasts</span></div>
+  <button class="tape menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+{% include inner/menu.html %}
+<!-- shared scroll cue, from the site kit -->
+<button class="cue" type="button" aria-label="Scroll down to begin">
+  <span class="tape">Scroll</span>
+  <span class="cue-rail" aria-hidden="true"><i></i></span>
+  <span class="cue-arrow" aria-hidden="true"></span>
+</button>
+
+<!-- the tuner: stays at the top, the needle follows the scroll -->
+<div id="tuner">
+  <div class="cheek l" aria-hidden="true"></div><div class="cheek r" aria-hidden="true"></div>
+  <div class="t-row">
+    <button class="t-station" id="tStation" type="button" aria-expanded="false" aria-controls="drawer">
+      <span class="t-name"><i class="led" aria-hidden="true"></i><span id="stName">Standby</span><i class="caret" aria-hidden="true"></i></span>
+      <span class="t-read" id="tRead">&nbsp;</span>
+    </button>
+    <div class="t-leds" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="knob mini" aria-hidden="true"><div class="knob-rot"></div><div class="knob-shine"></div></div>
+  </div>
+  <div class="glass" id="glass">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="scale" id="scale" role="group" aria-label="Dial: jump to a year or an episode">
+      <div class="years" id="years" role="group" aria-label="Years on the dial"></div>
+      <div class="bands" id="bands"></div>
+    </div>
+    <div class="aimer" id="aimer" aria-hidden="true"></div>
+    <div class="needle" id="needle" aria-hidden="true"></div>
+    <div class="pulse" aria-hidden="true"></div>
+    <div class="glare" aria-hidden="true"></div>
+  </div>
+  <div id="drawer" class="drawer" hidden>
+    <p class="lab">Presets</p>
+    <div class="presets" data-presets></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <section class="hero">
+    <p class="kicker" id="kicker">&nbsp;</p>
+    <h1 id="h1">Podcasts on one dial.</h1>
+    <p class="lede">Most of this band is Shir Ya Khat (<span lang="fa" dir="rtl">شیر یا خط</span>), the Persian-language blockchain and cryptocurrency podcast I started and host. The oldest episode on the dial is from <span id="firstYear">2017</span>. The rest is C4 LIVE, with the Certified Ethereum Professional committee I chair, and a handful of guest spots on other people's shows.</p>
+    <p class="hint">Scroll to turn the dial, or pick a year on it. The presets jump straight to a season.</p>
+  </section>
+
+  <aside class="console" aria-label="Receiver controls">
+    <div class="console-in">
+      <div class="c-coin">
+        <div class="coin" id="coin" aria-hidden="true"></div>
+        <p class="c-note"><b lang="fa" dir="rtl">شیر یا خط</b> Shir ya khat is how you call a coin toss in Persian: lion or line.</p>
+        <button class="key big" id="flipBtn" type="button">Flip for an episode</button>
+        <p class="c-say" id="coinSay" aria-live="polite"></p>
+      </div>
+      <div class="c-row">
+        <div class="vu" data-ch="left" aria-hidden="true"></div>
+        <div class="vu" data-ch="right" aria-hidden="true"></div>
+        <div class="c-knob" aria-hidden="true">
+          <div class="knob" id="knob"><div class="knob-rot"></div><div class="knob-shine"></div></div>
+          <span class="lab">Tuning</span>
+        </div>
+      </div>
+      <div class="c-presets">
+        <p class="lab">Presets</p>
+        <div class="presets" data-presets></div>
+      </div>
+      <div class="c-set">
+        <button class="key" id="setBtn" type="button">Change the set</button>
+        <span class="lab" id="setName">&nbsp;</span>
+      </div>
+    </div>
+  </aside>
+
+  <main id="band">
+    <noscript><p class="lede">This page builds its episode list with a script. The same episodes are on <a href="{{ '/talks/' | relative_url }}">shayan.es/talks</a>.</p></noscript>
+  </main>
+</div>
+
+<footer class="foot">
+  <p class="foot-end">That is the end of the band.</p>
+  <p class="foot-next">Next on the site: <a href="{{ '/talks/' | relative_url }}">talks and workshops</a>, or <a href="{{ '/projects/' | relative_url }}">projects</a>.</p>
+  <p class="foot-mail">Want me on your show? <a href="mailto:me@shayan.es">me@shayan.es</a></p>
+</footer>
+
+<button class="fab" id="fab" type="button" aria-label="Flip the coin for a random episode" hidden>
+  <span class="coin small" id="coinFab" aria-hidden="true"></span>
+</button>
+<div class="toast" id="toast" role="status" hidden></div>
+
+{% comment %} The raw YAML goes to the browser; build-data.js turns it into what tuner.js reads. {% endcomment %}
+<script>
+window.PAGE = { assets: "{{ '/assets/pages/podcasts/' | relative_url }}", site: "{{ site.baseurl }}" };
+window.SITE_DATA = {
+  podcasts: {{ site.data.index.podcasts | jsonify | replace: '</', '<\/' | replace: '<!--', '<\!--' }},
+  nonprofit: {{ site.data.index.nonprofit | jsonify | replace: '</', '<\/' | replace: '<!--', '<\!--' }}
+};
+</script>
+<script src="{{ '/assets/pages/podcasts/img-manifest.js' | relative_url }}"></script>
+<script src="{{ '/assets/pages/podcasts/build-data.js' | relative_url }}"></script>
+<script src="{{ '/assets/pages/podcasts/tuner.js' | relative_url }}"></script>
+<script>
+/* Scroll cue: shows on the first screen, leaves for good once the visitor has scrolled most of a screen,
+   turns red and bobs faster if nothing has happened for 5 seconds, and a click or tap scrolls one screen. */
+(()=>{const c=document.querySelector('.cue');if(!c)return;
+const vh=innerHeight;let learned=false,t=setTimeout(()=>c.classList.add('cue-nudge'),5000);
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function on(){const y=window.scrollY;
+  if(y>vh*.6)learned=true;
+  c.classList.toggle('cue-gone',learned||y>24);
+  if(y>24&&t){clearTimeout(t);t=0}}
+addEventListener('scroll',on,{passive:true});on();
+c.addEventListener('click',()=>{scrollTo({top:Math.round(vh*.92),behavior:calm?'auto':'smooth'})});
+})();
+</script>
