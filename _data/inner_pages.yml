@@ -1,0 +1,14 @@
+# The menu on the scroll-driven inner pages (the black label tapes). Order here is the order in the menu.
+# slug matches a page's page_slug in its front matter, which is also its folder in assets/pages/.
+- { title: "Home",         url: "/",          slug: "home" }
+- { title: "About",        url: "/about/",    slug: "about" }
+- { title: "Experience",   url: "/career/",   slug: "experience" }
+- { title: "Audits",       url: "/audits/",   slug: "audits" }
+- { title: "Publications", url: "/scholar/",  slug: "publications" }
+- { title: "Teaching",     url: "/teaching/", slug: "teaching" }
+- { title: "Projects",     url: "/projects/", slug: "projects" }
+- { title: "Apps",         url: "/apps/",     slug: "apps" }
+- { title: "Talks",        url: "/talks/",    slug: "talks" }
+- { title: "Podcasts",     url: "/podcasts/", slug: "podcasts" }
+- { title: "Art",          url: "/art/",      slug: "art" }
+- { title: "Connect",      url: "/connect/",  slug: "connect" }

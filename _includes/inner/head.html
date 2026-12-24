@@ -1,0 +1,51 @@
+{% if page.title %}{% capture title %}{{ page.title }} | {{ site.title }}{% endcapture %}{% else %}{% capture title %}{{ site.title }}{% endcapture %}{% endif %}
+{% if page.description %}{% capture description %}{{ page.description | strip_html | strip_newlines | truncate: 160 }}{% endcapture %}{% elsif page.excerpt %}{% capture description %}{{ page.excerpt | strip_html | strip_newlines | truncate: 160 }}{% endcapture %}{% else %}{% capture description %}{{ site.description }}{% endcapture %}{% endif %}
+{% if page.image %}{% capture featured_image %}{{ site.url }}{{ page.image }}{% endcapture %}{% else %}{% capture featured_image %}{{ site.url }}/img/shayan.jpeg{% endcapture %}{% endif %}
+{% capture page_assets %}{{ '/assets/pages/' | append: page.page_slug | append: '/' | relative_url }}{% endcapture %}
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+  <meta name="description" content="{{ description }}">
+  {% if page.keywords %}<meta name="keywords" content="{{ page.keywords | array_to_sentence_string }}">{% elsif site.keywords %}<meta name="keywords" content="{{ site.keywords | array_to_sentence_string }}">{% endif %}
+  <meta name="author" content="{{ site.owner.name }}">
+  {% if page.noindex %}<meta name="robots" content="noindex">{% else %}<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">{% endif %}
+  {% if page.theme_color %}<meta name="theme-color" content="{{ page.theme_color }}">{% endif %}
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ page.url | replace:'index.html','' | prepend: site.url }}">
+  <meta property="og:title" content="{{ title }}">
+  <meta property="og:description" content="{{ description }}">
+  <meta property="og:image" content="{{ featured_image }}">
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@{{ site.owner.twitter }}">
+  <meta name="twitter:title" content="{{ title }}">
+  <meta name="twitter:description" content="{{ description }}">
+  <meta name="twitter:image" content="{{ featured_image }}">
+
+  <link rel="canonical" href="{{ page.url | replace:'index.html','' | prepend: site.url }}">
+  <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ '/feed.xml' | prepend: site.url }}">
+  <link href="https://github.com/{{ site.owner.github }}" rel="me">
+  <link href="https://linkedin.com/in/{{ site.owner.linkedin }}" rel="me">
+  <link href="https://x.com/{{ site.owner.twitter }}" rel="me">
+  {% if site.owner.orcid %}<link href="https://orcid.org/{{ site.owner.orcid }}" rel="me">{% endif %}
+  <link rel="shortcut icon" href="{{ '/favicon.ico' | relative_url }}">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ '/favicon.png' | relative_url }}">
+
+  {% comment %} The label-tape font every inner page shares, then the page's own stylesheets. {% endcomment %}
+  <link rel="preload" href="{{ '/assets/pages/shared/dm-mono-latin-500-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  {% for sheet in page.css %}<link rel="stylesheet" href="{{ page_assets }}{{ sheet }}">
+  {% endfor %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": {{ title | jsonify }},
+    "url": "{{ page.url | replace:'index.html','' | prepend: site.url }}",
+    "description": {{ description | jsonify }},
+    "author": { "@type": "Person", "name": {{ site.owner.name | jsonify }}, "url": "{{ site.url }}", "jobTitle": {{ site.owner.job | jsonify }} }
+  }
+  </script>
+</head>

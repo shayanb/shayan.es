@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+{% comment %}
+  Layout for the scroll-driven inner pages (About, Experience, Audits, Publications, Teaching, Projects,
+  Apps, Talks, Podcasts, Art, Connect, 404). Each page brings its own world: its markup is the page file,
+  its code and pictures live in assets/pages/<page_slug>/, and its content comes from the YAML in _data.
+  Front matter a page can set: page_slug, css (list of stylesheets in its assets folder), theme_color.
+{% endcomment %}
+{% include inner/head.html %}
+<body{% if page.body_class %} class="{{ page.body_class }}"{% endif %}>
+{{ content }}
+{% include inner/analytics.html %}
+</body>
+</html>
