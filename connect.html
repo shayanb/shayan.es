@@ -1,264 +1,125 @@
 ---
-layout: page
+layout: inner
 title: Connect
 permalink: /connect/
+page_slug: connect
+css: [switchboard.css]
+# The words on the page. The lines on the board are not here: they come from the owner block of _config.yml
+# (fill in a key, for example telegram, and its jack appears) and, for a line with no key there, from an
+# optional _data/index/connect.yml (a list of: name, url, and if you like handle).
+heading: "Let's Connect"
+subtitle: "Find me across the web and get in touch"
+intro: "I'm always interested in discussing security research, blockchain technology, and innovative projects. Whether you're looking for collaboration, have a security question, or just want to chat about the latest in tech, I'd love to hear from you."
+note: "Note: For security vulnerabilities or responsible disclosure, please use encrypted communication via Keybase or PGP."
+# The keys under "What is the call about?": label is on the key and becomes the subject line of the email.
+topics:
+  - { value: "Security Research", label: "Security Research" }
+  - { value: "Collaboration", label: "Collaboration Opportunity" }
+  - { value: "Speaking", label: "Speaking Engagement" }
+  - { value: "Consulting", label: "Consulting Inquiry" }
+  - { value: "General", label: "General Question" }
 ---
+{% assign mail = site.owner.email | default: "me@shayan.es" %}
+<header id="top">
+  <div class="left"><a class="tape me" href="{{ '/' | relative_url }}">Shayan Eskandari</a><span class="tape here">Connect</span></div>
+  <button class="tape menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+{% include inner/menu.html %}
+<button class="cue" type="button" aria-label="Scroll down to begin">
+  <span class="tape">Scroll</span>
+  <span class="cue-rail" aria-hidden="true"><i></i></span>
+  <span class="cue-arrow" aria-hidden="true"></span>
+</button>
 
-<div class="connect-page">
-  <div class="page-header">
-    <h1>Let's Connect</h1>
-    <p class="page-subtitle">Find me across the web and get in touch</p>
-  </div>
-
-  <div class="connect-intro">
-    <p>I'm always interested in discussing security research, blockchain technology, and innovative projects. Whether you're looking for collaboration, have a security question, or just want to chat about the latest in tech, I'd love to hear from you.</p>
-  </div>
-
-  <div class="social-platforms">
-    <h2>Find Me Online</h2>
-    <div class="platforms-grid">
-      
-      {% if site.owner.github %}
-      <a href="https://github.com/{{ site.owner.github }}" target="_blank" rel="noopener" class="platform-card github">
-        <div class="platform-icon">
-          <i class="fa fa-github"></i>
-        </div>
-        <div class="platform-content">
-          <h3>GitHub</h3>
-        </div>
-      </a>
-      {% endif %}
-
-      {% if site.owner.linkedin %}
-      <a href="https://linkedin.com/in/{{ site.owner.linkedin }}" target="_blank" rel="noopener" class="platform-card linkedin">
-        <div class="platform-icon">
-          <i class="fa fa-linkedin"></i>
-        </div>
-        <div class="platform-content">
-          <h3>LinkedIn</h3>
-        </div>
-      </a>
-      {% endif %}
-
-      {% if site.owner.twitter %}
-      <a href="https://x.com/{{ site.owner.twitter }}" target="_blank" rel="noopener" class="platform-card twitter">
-        <div class="platform-icon">
-          <span class="x-icon">𝕏</span>
-        </div>
-        <div class="platform-content">
-          <h3>X (Twitter)</h3>
-        </div>
-      </a>
-      {% endif %}
-
-      {% if site.owner.keybase %}
-      <a href="https://keybase.io/{{ site.owner.keybase }}" target="_blank" rel="noopener" class="platform-card keybase">
-        <div class="platform-icon">
-          <i class="fa fa-key"></i>
-        </div>
-        <div class="platform-content">
-          <h3>Keybase</h3>
-        </div>
-      </a>
-      {% endif %}
-
-      {% if site.owner.instagram %}
-      <a href="https://instagram.com/{{ site.owner.instagram }}" target="_blank" rel="noopener" class="platform-card instagram">
-        <div class="platform-icon">
-          <i class="fa fa-instagram"></i>
-        </div>
-        <div class="platform-content">
-          <h3>Instagram</h3>
-        </div>
-      </a>
-      {% endif %}
-
-
-      {% if site.owner.medium %}
-      <a href="https://medium.com/@{{ site.owner.medium }}" target="_blank" rel="noopener" class="platform-card medium">
-        <div class="platform-icon">
-          <i class="fa fa-medium"></i>
-        </div>
-        <div class="platform-content">
-          <h3>Medium</h3>
-        </div>
-      </a>
-      {% endif %}
-
-      {% if site.owner.reddit %}
-      <a href="https://reddit.com/u/{{ site.owner.reddit }}" target="_blank" rel="noopener" class="platform-card reddit">
-        <div class="platform-icon">
-          <i class="fa fa-reddit"></i>
-        </div>
-        <div class="platform-content">
-          <h3>Reddit</h3>
-        </div>
-      </a>
-      {% endif %}
-
-      {% if site.owner.telegram %}
-      <a href="https://t.me/{{ site.owner.telegram }}" target="_blank" rel="noopener" class="platform-card telegram">
-        <div class="platform-icon">
-          <i class="fa fa-telegram"></i>
-        </div>
-        <div class="platform-content">
-          <h3>Telegram</h3>
-        </div>
-      </a>
-      {% endif %}
-
-      {% if site.owner.mastodon %}
-      <a href="{{ site.owner.mastodon }}" target="_blank" rel="noopener" class="platform-card mastodon">
-        <div class="platform-icon">
-          <i class="fa fa-mastodon"></i>
-        </div>
-        <div class="platform-content">
-          <h3>Mastodon</h3>
-        </div>
-      </a>
-      {% endif %}
-
-      {% if site.owner.stackoverflow %}
-      <a href="https://stackoverflow.com/users/{{ site.owner.stackoverflow }}/shayan" target="_blank" rel="noopener" class="platform-card stackoverflow">
-        <div class="platform-icon">
-          <i class="fa fa-stack-overflow"></i>
-        </div>
-        <div class="platform-content">
-          <h3>Stack Overflow</h3>
-        </div>
-      </a>
-      {% endif %}
-
-      {% if site.owner.google-scholar %}
-      <a href="https://scholar.google.com/citations?user={{ site.owner.google-scholar }}" target="_blank" rel="noopener" class="platform-card scholar">
-        <div class="platform-icon">
-          <i class="fa fa-graduation-cap"></i>
-        </div>
-        <div class="platform-content">
-          <h3>Google Scholar</h3>
-        </div>
-      </a>
-      {% endif %}
-
-      {% if site.owner.orcid %}
-      <a href="https://orcid.org/{{ site.owner.orcid }}" target="_blank" rel="noopener" class="platform-card orcid">
-        <div class="platform-icon">
-          <i class="fa fa-id-card-o"></i>
-        </div>
-        <div class="platform-content">
-          <h3>ORCID</h3>
-        </div>
-      </a>
-      {% endif %}
-
-      {% if site.owner.youtube %}
-      <a href="https://youtube.com/@{{ site.owner.youtube }}" target="_blank" rel="noopener" class="platform-card youtube">
-        <div class="platform-icon">
-          <i class="fa fa-youtube-play"></i>
-        </div>
-        <div class="platform-content">
-          <h3>YouTube</h3>
-        </div>
-      </a>
-      {% endif %}
-
-      {% if site.owner.email %}
-      <a href="mailto:{{ site.owner.email }}" class="platform-card email">
-        <div class="platform-icon">
-          <i class="fa fa-envelope"></i>
-        </div>
-        <div class="platform-content">
-          <h3>Email</h3>
-        </div>
-      </a>
-      {% endif %}
-
+<main>
+  <section class="hero" aria-labelledby="h-title">
+    <p class="kicker"><span>Exchange</span><span id="k-lines"></span></p>
+    <h1 id="h-title">{{ page.heading }}</h1>
+    <p class="sub" id="h-sub">{{ page.subtitle }}</p>
+    <div>
+      <p class="intro" id="h-intro">{{ page.intro }}</p>
+      <p class="hint"><span>Scroll down to my switchboard. Pick a jack and I'll patch you through.</span></p>
     </div>
-  </div>
+  </section>
 
-  <div class="contact-form-section">
-    <h2>Send a Message</h2>
-    <div class="contact-form-container">
-      <form class="contact-form" action="https://formspree.io/f/xblygpog" method="POST">
-        <div class="form-group">
-          <label for="name">Your Name</label>
-          <input type="text" id="name" name="name" required>
-        </div>
-        
-        <div class="form-group">
-          <label for="email">Your Email</label>
-          <input type="email" id="email" name="_replyto" required>
-        </div>
-        
-        <div class="form-group">
-          <label for="subject">Subject</label>
-          <select id="subject" name="subject" required>
-            <option value="">Select a topic</option>
-            <option value="Security Research">Security Research</option>
-            <option value="Collaboration">Collaboration Opportunity</option>
-            <option value="Speaking">Speaking Engagement</option>
-            <option value="Consulting">Consulting Inquiry</option>
-            <option value="General">General Question</option>
-          </select>
-        </div>
-        
-        <div class="form-group">
-          <label for="message">Your Message</label>
-          <textarea id="message" name="message" rows="6" required placeholder="Tell me about your project, question, or how I can help..."></textarea>
-        </div>
-        
-        <button type="submit" class="btn btn-primary submit-btn">
-          <span class="btn-text">Send Message</span>
-          <i class="fa fa-paper-plane"></i>
-        </button>
-      </form>
-      
-      <div class="contact-note">
-        <p><strong>Note:</strong> For security vulnerabilities or responsible disclosure, please use encrypted communication via Keybase or PGP.</p>
+  <section class="stage" aria-labelledby="b-title">
+    <h2 class="sr" id="b-title">Switchboard</h2>
+    <div id="board">
+      <div class="bhead">
+        <p><span id="b-shift">Night desk</span></p>
+        <button type="button" class="shift" id="new-shift"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.7-4"/><path d="M12.2 1.4v2.9H9.3"/></svg>New shift <span class="no" id="b-no"></span></button>
       </div>
+      <ul class="jacks" id="jacks"></ul>
+      <div class="shelf" id="shelf" data-label="Cords" aria-hidden="true"></div>
+      <div class="well" id="well" aria-hidden="true"></div>
+      <div class="out" id="out" role="status" aria-live="polite"></div>
+      <canvas id="slack" aria-hidden="true"></canvas>
+      <canvas id="cords" aria-hidden="true"></canvas>
+      <div class="glow" aria-hidden="true"><i id="light"></i></div>
     </div>
-  </div>
+  </section>
 
-  <!-- <div class="response-time">
-    <div class="response-card">
-      <i class="fa fa-clock-o"></i>
-      <h3>Response Time</h3>
-      <p>I typically respond to messages within 24-48 hours. For urgent security matters, please indicate priority in your subject line.</p>
+  <section class="dir" aria-labelledby="d-title">
+    <h2 id="d-title">Directory</h2>
+    <p class="lede">Every line on the board, in plain print.</p>
+    <ul id="dir"></ul>
+    <p class="note" id="note">{{ page.note }}</p>
+  </section>
+
+  <section class="addr" id="addr" aria-labelledby="a-title">
+    <span class="sheen" aria-hidden="true"><span id="sheen-band"></span></span>
+    <i class="screw" aria-hidden="true"></i><i class="screw" aria-hidden="true"></i><i class="screw" aria-hidden="true"></i><i class="screw" aria-hidden="true"></i>
+    <h2 id="a-title">What is the call about?</h2>
+    <div class="keys" id="keys" role="group" aria-labelledby="a-title"></div>
+    <a class="big" id="a-big" href="mailto:{{ mail }}">{{ mail }}</a>
+    <p class="subject" id="a-subject" aria-live="polite"></p>
+    <div class="acts">
+      <a class="go" id="a-write" href="mailto:{{ mail }}">Write to me</a>
+      <button type="button" class="go quiet" id="a-copy">Copy address</button>
     </div>
-  </div> -->
-</div>
+    <p class="said" id="a-said" role="status" aria-live="polite"></p>
+  </section>
+
+  <footer class="foot">
+    <ul>
+      <li><a href="{{ '/' | relative_url }}"><span class="t">Back to the lid</span><span aria-hidden="true">→</span></a></li>
+      <li><a href="{{ '/about/' | relative_url }}"><span class="t">About me</span><span aria-hidden="true">→</span></a></li>
+    </ul>
+    <p class="mail">Or skip the board: <a href="mailto:{{ mail }}">{{ mail }}</a></p>
+  </footer>
+</main>
+<noscript><p style="padding:0 20px 40px;font:17px Georgia,serif">The switchboard needs JavaScript. Write to <a href="mailto:{{ mail }}">{{ mail }}</a> or see <a href="{{ '/connect/' | relative_url }}">shayan.es/connect</a>.</p></noscript>
 
 <script>
-document.addEventListener('DOMContentLoaded', function() {
-  // Animate platform cards on scroll
-  const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
-  };
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry, index) => {
-      if (entry.isIntersecting) {
-        setTimeout(() => {
-          entry.target.classList.add('animate-in');
-        }, index * 100);
-      }
-    });
-  }, observerOptions);
-
-  document.querySelectorAll('.platform-card').forEach(card => {
-    observer.observe(card);
-  });
-
-  // Form submission animation
-  const form = document.querySelector('.contact-form');
-  const submitBtn = document.querySelector('.submit-btn');
-  
-  if (form && submitBtn) {
-    form.addEventListener('submit', function(e) {
-      submitBtn.classList.add('loading');
-      submitBtn.querySelector('.btn-text').textContent = 'Sending...';
-    });
-  }
-});
+(()=>{const b=document.querySelector('#top .menu'),m=document.getElementById('menu');
+b.addEventListener('click',()=>{const o=m.hidden;m.hidden=!o;b.setAttribute('aria-expanded',o);b.textContent=o?'Close':'Menu'});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden)b.click()});})();
+</script>
+<script>
+window.PAGE = { assets: "{{ '/assets/pages/connect/' | relative_url }}", site: "{{ site.baseurl }}" };
+/* The raw site data. build-data.js turns it into the lines on the board:
+   owner = the owner block of _config.yml, connect = the optional _data/index/connect.yml (extra lines),
+   words and topics = this page's front matter. */
+window.SITE_DATA = {
+  owner: {{ site.owner | jsonify }},
+  connect: {{ site.data.index.connect | jsonify }},
+  words: { title: {{ page.heading | jsonify }}, subtitle: {{ page.subtitle | jsonify }}, intro: {{ page.intro | jsonify }}, note: {{ page.note | jsonify }} },
+  topics: {{ page.topics | jsonify }}
+};
+</script>
+<script src="{{ '/assets/pages/connect/build-data.js' | relative_url }}"></script>
+<script src="{{ '/assets/pages/connect/board.js' | relative_url }}"></script>
+<script>
+/* Scroll cue: shows on the first screen, leaves for good once the visitor has scrolled most of a screen,
+   turns red and bobs faster if nothing has happened for 5 seconds, and a click or tap scrolls one screen. */
+(()=>{const c=document.querySelector('.cue');if(!c)return;
+const vh=innerHeight;let learned=false,t=setTimeout(()=>c.classList.add('cue-nudge'),5000);
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function on(){const y=window.scrollY;
+  if(y>vh*.6)learned=true;
+  c.classList.toggle('cue-gone',learned||y>24);
+  if(y>24&&t){clearTimeout(t);t=0}}
+addEventListener('scroll',on,{passive:true});on();
+c.addEventListener('click',()=>{scrollTo({top:Math.round(vh*.92),behavior:calm?'auto':'smooth'})});
+})();
 </script>
