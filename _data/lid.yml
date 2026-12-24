@@ -1,0 +1,322 @@
+# The homepage ("Lid"): a dark grey laptop lid that scrolling covers in stickers.
+# Layout: _layouts/lid.html. Code and images: assets/lid/.
+# Edit the words here. The sticker drawings themselves live in assets/lid/stickers.js, matched by id.
+
+nav:
+  - { title: "About", url: "/about/" }
+  - { title: "Career", url: "/career/" }
+  - { title: "Audits", url: "/audits/" }
+  - { title: "Scholar", url: "/scholar/" }
+  - { title: "Projects", url: "/projects/" }
+  - { title: "Talks", url: "/talks/" }
+  - { title: "Art", url: "/art/" }
+  - { title: "Connect", url: "/connect/" }
+
+hello:
+  kicker: "Hello"
+  text: "Security researcher, educator and human-centered technologist. This lid is the short version of me: every sticker is something I broke, built, taught or drew."
+  scroll_cue: "Scroll"
+  hint_touch: "to stick them on. Tap one to peel it."
+  hint_mouse: "to stick them on. Click one to peel it, drag to move it."
+
+# One entry per stop of the camera, in scroll order. Each owns one cluster of stickers (the group names below).
+chapters:
+  - kicker: "Breaking"
+    title: "A talent for breaking things"
+    text: "It started with my grandma’s radio and the school’s computer. My first company grew out of jailbreaking my friends’ iPhones, and became Iran’s first iPhone community."
+    links:
+      - { label: "The longer story", url: "/about/" }
+  - kicker: "Bitcoin"
+    title: "wth is Bit coin"
+    text: "In 2013 it seemed too good to be true. I spent six months trying to break it and, as I often joke, it broke me. So I moved my master’s to Bitcoin usability, then went to build Bitcoin ATMs."
+    links:
+      - { label: "Career", url: "/career/" }
+  - kicker: "Audits"
+    title: "Paid to break things"
+    text: "At ConsenSys Diligence I found my calling: reading other people’s smart contracts until the bugs give themselves up. 50+ audits and security reviews."
+    links:
+      - { label: "Security audits", url: "/audits/" }
+      - { label: "Ask about a review", url: "/connect/" }
+  - kicker: "On tour"
+    title: "Then came the job titles"
+    text: "CTO of Ether Capital, a publicly traded Ethereum company. Head of Security at Puffer Finance through its mainnet launch. Co-founder of Creed and of Rebellion."
+    links:
+      - { label: "Full career", url: "/career/" }
+  - kicker: "Scholar"
+    title: "My friend has a PhD"
+    text: "On blockchain’s technical nuances and their unforeseen consequences: front-running, oracles, cryptojacking. Now a post-doctoral fellow and adjunct professor at Nova SBE."
+    links:
+      - { label: "Publications", url: "/scholar/" }
+      - { label: "Teaching", url: "/teaching/" }
+      - { label: "Talks and podcasts", url: "/talks/" }
+  - kicker: "A way through"
+    title: "Rage-coding"
+    text: "MoaV turns a cheap server into 16+ ways around censorship with one command. Nedagram sends text as sound over a phone call when the internet is gone. Shir ya Khat has explained blockchain in Farsi since 2016."
+    links:
+      - { label: "Projects", url: "/projects/" }
+      - { label: "moav.sh", url: "https://moav.sh/" }
+  - kicker: "Play"
+    title: "Vibecoding and other habits"
+    text: "Ideas that turned into working apps within a few hours. Also mixed media, sticker designs and analogue photography."
+    links:
+      - { label: "Apps", url: "/apps/" }
+      - { label: "Art", url: "/art/" }
+
+finale:
+  title: "There’s room for one more"
+  text: "Audits and risk assessments, research, teaching, talks, or something that has no sticker yet."
+  cta_label: "Get in touch"
+  cta_url: "/connect/"
+  shuffle_label: "Shuffle the lid"
+
+# What you read when you peel a sticker. Leave link_label and link_url out for a sticker with no link.
+# The "papers" sticker counts _data/index/publications.yml itself, so it has no title here.
+stickers:
+  # hello
+  hello:
+    title: "Hello"
+    note: "Shayan Eskandari: security researcher, educator and human-centered technologist."
+    link_label: "About me"
+    link_url: "/about/"
+  hct:
+    title: "Human-centered technologist"
+    note: "As we build the future, it has to serve human flourishing rather than diminish it."
+    link_label: "About me"
+    link_url: "/about/"
+  hacker:
+    title: "“Hacker”"
+    note: "Security researcher is the job title. This is the short form."
+    link_label: "About me"
+    link_url: "/about/"
+  logo:
+    title: "shayan.es"
+    note: "The site’s mark. This page is a sketch for its next homepage."
+  me:
+    title: "That’s me"
+    note: "Post-doctoral fellow and adjunct professor at Nova SBE. PhD from Concordia University."
+    link_label: "About me"
+    link_url: "/about/"
+  # break
+  radio:
+    title: "Grandma’s radio"
+    note: "Early evidence of a talent for breaking things. The school’s computer is the other exhibit."
+    link_label: "About me"
+    link_url: "/about/"
+  warn:
+    title: "A talent for breaking things"
+    note: "I was drawn to the thrill of finding exploits and learning every system I met inside out."
+    link_label: "About me"
+    link_url: "/about/"
+  jail:
+    title: "i-Phone.ir, 2008–2012"
+    note: "Co-founder and CTO of Iran’s first iPhone community. It started with jailbreaking my friends’ iPhones and iPod touches (RIP)."
+    link_label: "Career"
+    link_url: "/career/"
+  konami:
+    title: "↑ ↑ ↓ ↓ ← → ← → B A"
+    note: "Type it on a keyboard, or tap this sticker again."
+  # bitcoin
+  wth:
+    title: "wth is Bit coin, 2013"
+    note: "I found Bitcoin while researching anomaly detection in the Linux kernel. It seemed too good to be true."
+    link_label: "About me"
+    link_url: "/about/"
+  broke:
+    title: "It broke me"
+    note: "I spent six months trying to break Bitcoin. As I often joke, it broke me."
+    link_label: "About me"
+    link_url: "/about/"
+  atm:
+    title: "Bitaccess, 2015–2018"
+    note: "Blockchain engineer: firmware on 1000+ Bitcoin ATMs and a cloud wallet that had processed over $1B by 2022."
+    link_label: "Career"
+    link_url: "/career/"
+  hexs:
+    title: "Bitcoin Transaction (VJ Edition), 2016"
+    note: "Video art: a Bitcoin transaction shown as what it is, hexadecimal."
+    link_label: "Art"
+    link_url: "/art/"
+  key:
+    title: "Master’s research"
+    note: "A first look at the usability of Bitcoin key management, 2015."
+    link_label: "Publications"
+    link_url: "/scholar/"
+  # audit
+  shield:
+    title: "50+ security audits"
+    note: "Smart contract and DeFi security reviews, many of them public."
+    link_label: "See the audits"
+    link_url: "/audits/"
+  breaking:
+    title: "Breaking Ethereum"
+    note: "A sticker from ConsenSys Diligence, where I was a security engineer and senior auditor from 2018 to 2021."
+    link_label: "Art and stickers"
+    link_url: "/art/"
+  winner:
+    title: "Hack the code"
+    note: "The Diligence hackathon winner sticker."
+    link_label: "Art and stickers"
+    link_url: "/art/"
+  legions:
+    title: "Legions, 2019–2020"
+    note: "A toolkit for researchers poking around EVM nodes and smart contracts."
+    link_label: "Legions on GitHub"
+    link_url: "https://github.com/ConsenSys/Legions"
+  balls:
+    title: "Diligence juggling balls"
+    note: "Swag for Devcon 5 in Osaka. Code auditing takes balance."
+    link_label: "Art and stickers"
+    link_url: "/art/"
+  # tour
+  tour:
+    title: "The tour so far"
+    note: "From Iran’s first iPhone community to teaching at Nova SBE."
+    link_label: "Full career"
+    link_url: "/career/"
+  alien:
+    title: "Ether Capital, 2021–2023"
+    note: "Chief Technology Officer of a publicly traded Ethereum company. Staking operations scaled past $100M."
+    link_label: "Career"
+    link_url: "/career/"
+  puffer:
+    title: "Puffer Finance, 2023–2024"
+    note: "Head of Security through the mainnet launch of a liquid staking protocol."
+    link_label: "Career"
+    link_url: "/career/"
+  merge:
+    title: "Merge, so yesterday"
+    note: "Talk to me about the surge. A sticker from my Ethereum staking years."
+    link_label: "Art and stickers"
+    link_url: "/art/"
+  creed:
+    title: "Creed, 2024–2025"
+    note: "A grassroots collective of security professionals changing how Web3 security is delivered and paid for."
+    link_label: "thecreed.xyz"
+    link_url: "https://thecreed.xyz/"
+  # scholar
+  phd:
+    title: "My friend has a PhD"
+    note: "Uncovering Blockchain Challenges: Technical Nuances and Their Unforeseen Consequences. Concordia University, 2024."
+    link_label: "Publications"
+    link_url: "/scholar/"
+  sok:
+    title: "SoK: Transparent Dishonesty"
+    note: "Front-running attacks on blockchain, 2019. There is one on oracles too."
+    link_label: "Publications"
+    link_url: "/scholar/"
+  papers:
+    note: "On front-running, oracles, cryptojacking, key management and auditing cryptoassets."
+    link_label: "Google Scholar and papers"
+    link_url: "/scholar/"
+  verify:
+    title: "Don’t trust, verify"
+    note: "A 2023 talk on staking. The rest of my talks, workshops and podcasts are on one page."
+    link_label: "Talks and media"
+    link_url: "/talks/"
+  academy:
+    title: "Blockchain Academy"
+    note: "Blockchain training at Nova SBE and Universidade da Beira Interior, part of BLOCKCHAIN.PT. I also teach Blockchain Fundamentals in the Master’s in Management."
+    link_label: "Teaching"
+    link_url: "/teaching/"
+  # through
+  moav:
+    title: "MoaV, the Mother of All VPNs"
+    note: "One command turns a cheap server into a node running 16+ censorship circumvention protocols."
+    link_label: "moav.sh"
+    link_url: "https://moav.sh/"
+  neda:
+    title: "Nedagram"
+    note: "Text over sound. Send a config file or a long password through a phone call, with no internet at all."
+    link_label: "nedagram.com"
+    link_url: "https://nedagram.com"
+  shir:
+    title: "Shir ya Khat"
+    note: "Heads or tails. A Persian-language blockchain podcast, running since 2016."
+    link_label: "shiryakhat.net"
+    link_url: "https://shiryakhat.net"
+  unch:
+    title: "IranUnchained"
+    note: "A DAO and NGO I co-founded in 2023."
+    link_label: "iranunchained.com"
+    link_url: "https://iranunchained.com/"
+  coin:
+    title: "CoinIran Academy"
+    note: "Smart contract courses in Farsi. This sticker is from Devconnect Istanbul."
+    link_label: "Teaching"
+    link_url: "/teaching/"
+  rage:
+    title: "Rage-coding"
+    note: "Rage-Coding the Mother of All VPNs: notes from Iran’s internet blackouts, a talk at Devcon 8 in Mumbai."
+    link_label: "Watch the talk"
+    link_url: "https://www.youtube.com/watch?v=p1bklAl3-BQ"
+  # play
+  vibe:
+    title: "Vibecoding"
+    note: "That moment when an idea turns into a working app within a few hours."
+    link_label: "Apps"
+    link_url: "/apps/"
+  trip:
+    title: "EtherTrip"
+    note: "A psychedelic trip through the Ethereum blockchain, with live 3D and synthesized sound."
+    link_label: "ethertrip.me"
+    link_url: "https://ethertrip.me"
+  duties:
+    title: "ethduties"
+    note: "Shows an Ethereum validator its upcoming duties, so maintenance can wait for a quiet slot."
+    link_label: "ethduti.es"
+    link_url: "https://ethduti.es/"
+  pad:
+    title: "PadSnap"
+    note: "Pads photos to fit Instagram without cropping them."
+    link_label: "padsnap.app"
+    link_url: "https://padsnap.app"
+  kind:
+    title: "Be kind cause we all die"
+    note: "One of my own sticker designs."
+    link_label: "Art and stickers"
+    link_url: "/art/"
+  film:
+    title: "Shot on film"
+    note: "Analogue photography. You can find it on Instagram."
+    link_label: "Instagram"
+    link_url: "https://www.instagram.com/shayanbahal"
+  skull:
+    title: "Smokey Skull, 2017"
+    note: "Mixed media: a memento mori built from cigarette packs."
+    link_label: "Art"
+    link_url: "/art/"
+  # loose
+  truth:
+    title: "Truth"
+    note: "One of my own sticker designs."
+    link_label: "Art and stickers"
+    link_url: "/art/"
+  cute:
+    title: "Temporary tattoo"
+    note: "Also one of mine."
+    link_label: "Art and stickers"
+    link_url: "/art/"
+  fragile:
+    title: "Fragile"
+    note: "Every lid has one."
+  star:
+    title: "A star"
+    note: "Every lid has a few of these."
+  bolt:
+    title: "A bolt"
+    note: "Every lid has a few of these."
+  smile:
+    title: "A smile"
+    note: "Be kind."
+  code:
+    title: "shayan.es"
+    note: "Scan it with your eyes."
+  heart:
+    title: "A heart"
+    note: "Every lid has a few of these."
+  # free spot
+  ghost:
+    title: "Your sticker here"
+    note: "Audits and risk assessments, research, teaching, talks, or something that has no sticker yet."
+    link_label: "Get in touch"
+    link_url: "/connect/"
