@@ -2,16 +2,7 @@
 # Layout: _layouts/lid.html. Code and images: assets/lid/.
 # Edit the words here. The sticker drawings themselves live in assets/lid/stickers.js, matched by id.
 
-nav:
-  - { title: "About", url: "/about/" }
-  - { title: "Career", url: "/career/" }
-  - { title: "Audits", url: "/audits/" }
-  - { title: "Scholar", url: "/scholar/" }
-  - { title: "Projects", url: "/projects/" }
-  - { title: "Talks", url: "/talks/" }
-  - { title: "Podcasts", url: "/podcasts/" }
-  - { title: "Art", url: "/art/" }
-  - { title: "Connect", url: "/connect/" }
+# The menu is not here: the homepage shows the same list as every inner page, _data/inner_pages.yml.
 
 hello:
   kicker: "Hello"

@@ -343,9 +343,10 @@ void main(){
     placeTag();
     if (cue) { const gone = scrollY > VH * .12; if (gone !== cueGone) { cueGone = gone; cue.classList.toggle('gone', gone); } }
     // labels tilt a little as they come and go
+    const tiltAmp = W < 900 ? 1.6 : 5;   // on a phone the label fills the width, so it can only tilt a little before a corner leaves the screen
     if (!REDUCED) for (let i = Math.max(0, reelI - 1); i <= Math.min(sections.length - 1, reelI + 1); i++) {
       const [top, hgt] = boxes[i], pin = top + clamp(scrollS - top, 0, hgt - VH) - scrollS, p = clamp(pin / VH, -1, 1);
-      const tf = `translateY(${(p * Math.abs(p) * 36).toFixed(1)}px) rotate(${(labels[i].dataset.r * 1 + p * 5).toFixed(2)}deg)`;
+      const tf = `translateY(${(p * Math.abs(p) * 36).toFixed(1)}px) rotate(${(labels[i].dataset.r * 1 + p * tiltAmp).toFixed(2)}deg)`;
       if (labels[i]._tf !== tf) labels[i].style.transform = labels[i]._tf = tf;
     }
   }

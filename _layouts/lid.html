@@ -14,7 +14,8 @@
     <a class="tape cta" href="{{ '/connect/' | relative_url }}">Connect</a>
     <button class="tape" id="menu" type="button" aria-expanded="false" aria-controls="sitenav">Menu</button>
     <nav id="sitenav" aria-label="Site">
-      {% for item in lid.nav %}<a class="tape" href="{{ item.url | relative_url }}">{{ item.title }}</a>
+      {% comment %} The same list as the inner pages' menu: _data/inner_pages.yml {% endcomment %}
+      {% for item in site.data.inner_pages %}<a class="tape" href="{{ item.url | relative_url }}"{% if item.slug == 'home' %} aria-current="page"{% endif %}>{{ item.title }}</a>
       {% endfor %}
     </nav>
   </div>
