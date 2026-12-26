@@ -29,7 +29,7 @@
   {% if site.keywords %}<meta name="keywords" content="{{ site.keywords | array_to_sentence_string }}">{% endif %}
   {% if page.keywords %}<meta name="keywords" content="{{ page.keywords | array_to_sentence_string }}">{% endif %}
   <meta name="author" content="{{ site.owner.name }}">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  {% if page.classic %}<meta name="robots" content="noindex, follow">{% else %}<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">{% endif %}
   
   <!-- Enhanced for LLM Crawlers -->
   <meta name="expertise" content="blockchain security, smart contract auditing, cybersecurity research, anti censorship, privacy tools, AI-driven development, human-centered technology, blockchain education, zero-knowledge proofs, digital identity">

@@ -94,3 +94,13 @@ About, Experience (`career.html`), Audits, Publications (`publications.html`, at
 - Pictures: a page looks up a small WebP copy in its `img-manifest.js`; a picture without a copy is loaded from the path in the YAML. `assets/pages/<page_slug>/_tools/` holds the optional script that makes the small copies and rewrites the manifest (see its README).
 - Page-specific data: `_data/index/about.yml` (words of the About page), `priority` and `security_tool` in `projects.yml` (order of the sheets on Projects; tools named on Audits), `citations` in the front matter of `publications.html`, optional `_data/index/connect.yml` (extra channels on Connect).
 - The pages before this design are in git history (commit `df29cc8` and earlier).
+
+### Classic site (`/classic/`)
+
+The text-based site that was live before the redesign is kept beside the new one, for visitors who prefer plain text.
+
+- Pages are the files in `classic/` (home, about, career, audits, scholar, teaching, projects, apps, talks, art, connect), each with `classic: true` and `new_url` in its front matter. They use the old `home`/`page`/`default` layouts and `css/main.scss`.
+- They read the same YAML in `_data/index/` as the new pages, so adding an item there updates both versions. Classic About and Connect keep their text in the page file. Classic templates must tolerate a missing optional field (an app with no year, for example).
+- `_layouts/default.html` passes classic pages through `_includes/classic/relink.html`, which sends internal links to their `/classic/` versions using the list in `_data/classic.yml`. A link written as `href="NEWSITE:/path/"` stays on the new site (the "New site" link in the classic menu and footer).
+- Links to it: the homepage (first label, menu, last label; words in `_data/lid.yml` under `classic`), and every inner page (last tape of `_includes/inner/menu.html`, and the line from `_includes/inner/classic.html` at the page end). An inner page links to its own classic version; exceptions are listed in `_data/classic.yml`.
+- Classic pages carry `noindex` (see `_includes/head.html`) and are not in `sitemap.xml`, so they do not compete with the new pages in search.

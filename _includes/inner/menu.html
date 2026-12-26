@@ -1,8 +1,10 @@
 {% comment %}
   The tape menu every inner page shares. The list is _data/inner_pages.yml: add a page there and it shows
-  on every page. Use: {% include inner/menu.html %} (the current page is marked from page.page_slug).
+  on every page. The last, light tape leads to the classic version of the page (_data/classic.yml). Use: {% include inner/menu.html %} (the current page is marked from page.page_slug).
 {% endcomment %}
 <nav id="menu" aria-label="Site" hidden>
   {% for item in site.data.inner_pages %}<a class="tape" href="{{ item.url | relative_url }}"{% if item.slug == page.page_slug %} aria-current="page"{% endif %}>{{ item.title }}</a>
   {% endfor %}
+  {% include classic/url.html %}<a class="tape alt" href="{{ classic_url | relative_url }}">{{ site.data.classic.label }}</a>
 </nav>
+<style>#menu .tape.alt{background-color:#f7f3e8;color:#15120e;text-shadow:none}#menu a.tape.alt:hover{color:#fff}</style>

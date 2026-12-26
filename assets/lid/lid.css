@@ -32,7 +32,7 @@ a{color:inherit}
 a.tape:hover,.tape[aria-current]{background-color:var(--hot)}
 #top{position:fixed;z-index:4;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:14px clamp(14px,4vw,40px);pointer-events:none}
 #top a,#top button{pointer-events:auto}
-#top .me{transform:rotate(-1.5deg)}
+#top .me{transform:rotate(-1.5deg);white-space:nowrap;flex:none}
 #top nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 #top nav a:nth-child(odd){transform:rotate(1.2deg)}#top nav a:nth-child(even){transform:rotate(-1deg)}
 
@@ -61,6 +61,10 @@ p{margin:0 0 .7em;max-width:34em}
 #cue{position:fixed;z-index:4;left:50%;bottom:28px;margin-left:-76px;width:152px;text-align:center;background-color:var(--hot);font-size:15px;padding:15px 0 14px;transition:opacity .35s,visibility .35s}
 #cue.gone{opacity:0;visibility:hidden}
 @media(max-width:899px){#cue{display:none}}
+.classic{font:500 12px/1.5 var(--mono);letter-spacing:.03em;margin:12px 0 0;padding-top:10px;border-top:1.5px dashed rgba(21,18,14,.3)}
+.classic a{font-weight:500;text-decoration-color:var(--hot);text-decoration-thickness:2px;text-underline-offset:.22em;white-space:nowrap}
+.tape.alt{background-color:var(--paper);color:var(--ink);text-shadow:none}
+a.tape.alt:hover{background-color:#fff}
 .acts{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:.9em}
 .btn{display:inline-block;font:700 16px/1 var(--body);text-decoration:none;color:#fff;background:var(--hot);border:0;border-radius:99px;padding:14px 20px;min-height:44px;cursor:pointer}
 .btn:hover{background:var(--ink)}

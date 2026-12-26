@@ -17,6 +17,7 @@
       {% comment %} The same list as the inner pages' menu: _data/inner_pages.yml {% endcomment %}
       {% for item in site.data.inner_pages %}<a class="tape" href="{{ item.url | relative_url }}"{% if item.slug == 'home' %} aria-current="page"{% endif %}>{{ item.title }}</a>
       {% endfor %}
+      {% if lid.classic %}<a class="tape alt" href="{{ lid.classic.url | relative_url }}">{{ lid.classic.label }}</a>{% endif %}
     </nav>
   </div>
 </header>
@@ -27,6 +28,7 @@
     <h1>{{ site.owner.name }}</h1>
     <p>{{ lid.hello.text }}</p>
     <p class="hint"><b class="go">{{ lid.hello.scroll_cue }} <i aria-hidden="true">↓</i></b><span class="t">{{ lid.hello.hint_touch }}</span><span class="m">{{ lid.hello.hint_mouse }}</span></p>
+    {% if lid.classic %}<p class="classic">{{ lid.classic.question }} <a href="{{ lid.classic.url | relative_url }}">{{ lid.classic.label }} <span aria-hidden="true">→</span></a></p>{% endif %}
   </div></div></div></section>
   {% for c in lid.chapters %}
   <section><div class="pin"><div class="label" data-r="{% cycle '1.2', '-1.4', '1', '-1.2', '1.3', '-1', '1.1' %}"><div class="paper">
@@ -46,6 +48,7 @@
       {% if site.owner.github %}<a href="https://github.com/{{ site.owner.github }}" rel="me noopener">GitHub</a>{% endif %}
       {% if site.owner.linkedin %}<a href="https://linkedin.com/in/{{ site.owner.linkedin }}" rel="me noopener">LinkedIn</a>{% endif %}
       {% if site.owner.twitter %}<a href="https://x.com/{{ site.owner.twitter }}" rel="me noopener">X</a>{% endif %}
+      {% if lid.classic %}<a href="{{ lid.classic.url | relative_url }}">{{ lid.classic.label }}</a>{% endif %}
       {% if site.owner.google_scholar %}<a href="https://scholar.google.com/citations?user={{ site.owner.google_scholar }}" rel="me noopener">Scholar</a>{% endif %}
     </p>
   </div></div></div></section>

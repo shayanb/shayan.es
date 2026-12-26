@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+{% capture doc %}<!DOCTYPE html>
 <html lang="en">
 
 {% include head.html %}
@@ -33,11 +33,12 @@
         </div>
 
         <!-- Hamburger Menu -->
+        {% assign here = page.url | remove_first: '/classic' %}
         <ul class="nav-menu-hamburger">
           {% for item in site.data.navigation %}
             {% if item.hamburger %}
             <li class="nav-item{% if item.submenu %} has-submenu{% endif %}">
-              <a href="{{ item.url }}" class="nav-link {% if page.url == item.url %}active{% endif %}">
+              <a href="{{ item.url }}" class="nav-link {% if here == item.url %}active{% endif %}">
                 {{ item.title }}
               </a>
               {% if item.submenu %}
@@ -52,6 +53,11 @@
             </li>
             {% endif %}
           {% endfor %}
+          {% if page.classic %}
+            <li class="nav-item nav-item-newsite">
+              <a href="NEWSITE:{{ page.new_url | default: '/' }}" class="nav-link">{{ site.data.classic.back_label }} &rarr;</a>
+            </li>
+          {% endif %}
         </ul>
       </div>
     </nav>
@@ -107,4 +113,4 @@
   <!-- Scripts -->
   {% include js.html %}
 </body>
-</html>
+</html>{% endcapture %}{% if page.classic %}{% include classic/relink.html html=doc %}{% else %}{{ doc }}{% endif %}

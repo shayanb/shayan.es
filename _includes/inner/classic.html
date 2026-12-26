@@ -1,0 +1,13 @@
+{% comment %}
+  The quiet line at the very end of every inner page that leads to the classic (text-based) version of
+  the same page. Words come from _data/classic.yml; remove the include from _layouts/inner.html to hide it.
+{% endcomment %}
+{% include classic/url.html %}
+{% comment %} These pages keep a control fixed at the bottom of the screen, so their line sits higher to stay clear of it. {% endcomment %}
+{% assign lifted = 'about,audits,publications,talks' | split: ',' %}
+<p class="classic-switch{% if lifted contains page.page_slug %} lifted{% endif %}">{{ site.data.classic.question }} <a href="{{ classic_url | relative_url }}">{{ site.data.classic.label }} <span aria-hidden="true">&rarr;</span></a></p>
+<style>
+.classic-switch{position:relative;z-index:2;margin:0;padding:13px 16px calc(13px + env(safe-area-inset-bottom,0px));text-align:center;font:500 12px/1.5 TapeMono,ui-monospace,Menlo,monospace;letter-spacing:.03em;background:#f7f3e8;color:#15120e;border-top:1.5px dashed rgba(21,18,14,.3)}
+.classic-switch a{color:inherit;text-decoration:underline;text-decoration-color:#f0392b;text-decoration-thickness:2px;text-underline-offset:.22em;white-space:nowrap}
+.classic-switch.lifted{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+</style>

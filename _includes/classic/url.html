@@ -1,0 +1,5 @@
+{%- comment -%}
+  Sets classic_url: the classic version of the page being built (see _data/classic.yml).
+{%- endcomment -%}
+{%- assign classic_url = '/classic' | append: page.url -%}
+{%- for e in site.data.classic.exceptions -%}{%- if e.page == page.url -%}{%- assign classic_url = e.classic -%}{%- endif -%}{%- endfor -%}

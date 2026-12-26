@@ -9,6 +9,7 @@
 {% include inner/head.html %}
 <body{% if page.body_class %} class="{{ page.body_class }}"{% endif %}>
 {{ content }}
+{% include inner/classic.html %}
 {% include inner/analytics.html %}
 </body>
 </html>

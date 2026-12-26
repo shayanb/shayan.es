@@ -11,6 +11,12 @@ hello:
   hint_touch: "to stick them on. Tap one to peel it."
   hint_mouse: "to stick them on. Click one to peel it, drag to move it."
 
+# The way out for anyone who would rather read plain text. Remove this block to hide the link everywhere on the homepage.
+classic:
+  question: "Prefer plain text?"
+  label: "Classic site"
+  url: "/classic/"
+
 # One entry per stop of the camera, in scroll order. Each owns one cluster of stickers (the group names below).
 chapters:
   - kicker: "Breaking"

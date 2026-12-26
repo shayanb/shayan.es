@@ -10,7 +10,7 @@
       </button>
     </div>
     <div class="footer-text">
-      &copy; {{ site.time | date: '%Y' }} <i class="fa fa-github-alt"> </i> <a href="https://github.com/shayanb/shayan.es" target="_blank"> {{ site.owner.name }} </a> made with <a href="/404"><i class="fa fa-heart heart-icon"></i></a>
+      &copy; {{ site.time | date: '%Y' }} <i class="fa fa-github-alt"> </i> <a href="https://github.com/shayanb/shayan.es" target="_blank"> {{ site.owner.name }} </a> made with <a href="/404"><i class="fa fa-heart heart-icon"></i></a>{% if page.classic %}<br><a href="NEWSITE:{{ page.new_url | default: '/' }}">{{ site.data.classic.back_label }} &rarr;</a>{% endif %}
     </div>
   </div>
 </footer>
