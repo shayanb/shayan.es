@@ -8,8 +8,8 @@ css: [paper.css]
 {% comment %}
   Publications ("Marginalia"): a paper on a desk that a reader's pencil and highlighter mark up as you scroll.
   Content is the YAML in _data/index/ (publications, education, awards, reviews, and the first entry of
-  careers); add an item there and it shows here. The citation count and who counted it are in
-  _data/scholar.yml (refreshed by .github/workflows/citations.yml). Code, styles and fonts: assets/pages/publications/.
+  careers); add an item there and it shows here. The Google Scholar citation count is `citations:` in
+  _data/scholar.yml, typed in by hand. Code, styles and fonts: assets/pages/publications/.
 {% endcomment %}
 
 {% assign sorted_pubs = site.data.index.publications | sort: 'year' | reverse %}

@@ -2,7 +2,7 @@
 // The page file (publications.html) hands the raw YAML over as window.SITE_DATA:
 //   publications, education, awards, reviews, careers  (the files in _data/index/)
 //   owner      { orcid, google_scholar } from _config.yml
-//   scholar    _data/scholar.yml: the citation count, who counted it, and where it links
+//   scholar    _data/scholar.yml: the citation count, typed in by hand
 // Add an item to the YAML and the page shows it; nothing here needs to change.
 // Defines window.PAPER = { pubs, edu, awards, reviews, post, scholar, me, orcid }.
 'use strict';
@@ -72,8 +72,9 @@ const reviews = list(RAW.reviews).filter(r => isMap(r) && has(r.name)).map(r => 
 const careers = list(RAW.careers).filter(c => isMap(c) && has(c.name));
 const c0 = careers.length ? careers[0] : null;   // the first entry of careers.yml is the current post
 
-// The citation figure, who counted it and where it links are in _data/scholar.yml (an empty link there means
-// the Google Scholar profile); the ORCID and Google Scholar ids are under `owner:` in _config.yml.
+// The citation figure is `citations:` in _data/scholar.yml. It reads as Google Scholar's count and links to the
+// Google Scholar profile unless that file also gives a `source` and a `source_url`.
+// The ORCID and Google Scholar ids are under `owner:` in _config.yml.
 const owner = isMap(RAW.owner) ? RAW.owner : {};
 const sch = isMap(RAW.scholar) ? RAW.scholar : {};
 const cites = parseInt(s(sch.citations).replace(/,/g, ''), 10) || 0;
