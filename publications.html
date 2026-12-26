@@ -4,13 +4,12 @@ title: Scholar
 permalink: /scholar/
 page_slug: publications
 css: [paper.css]
-citations: 1424
 ---
 {% comment %}
   Publications ("Marginalia"): a paper on a desk that a reader's pencil and highlighter mark up as you scroll.
   Content is the YAML in _data/index/ (publications, education, awards, reviews, and the first entry of
-  careers); add an item there and it shows here. The Google Scholar citation count is `citations:` in the
-  front matter above. Code, styles and fonts: assets/pages/publications/.
+  careers); add an item there and it shows here. The citation count and who counted it are in
+  _data/scholar.yml (refreshed by .github/workflows/citations.yml). Code, styles and fonts: assets/pages/publications/.
 {% endcomment %}
 
 {% assign sorted_pubs = site.data.index.publications | sort: 'year' | reverse %}
@@ -22,11 +21,15 @@ citations: 1424
   "@context": "https://schema.org",
   "@type": "ScholarlyArticle",
   "headline": "{{ pub.name | strip_html | escape }}",
+  {% if pub.authors %}
+  "author": [{% for a in pub.authors %}{ "@type": "Person", "name": {{ a | jsonify }}{% if a == "Shayan Eskandari" %}, "@id": "https://shayan.es/#person"{% endif %} }{% unless forloop.last %}, {% endunless %}{% endfor %}],
+  {% else %}
   "author": {
     "@type": "Person",
     "name": "Shayan Eskandari",
     "@id": "https://shayan.es/#person"
   },
+  {% endif %}
   "datePublished": "{{ pub.year }}-01-01",
   {% if pub.published %}
   "publisher": {
@@ -116,7 +119,7 @@ c.addEventListener('click',()=>{scrollTo({top:Math.round(vh*.92),behavior:calm?'
   reviews: {{ site.data.index.reviews | jsonify | replace: '</', '<\/' }},
   careers: {{ site.data.index.careers | jsonify | replace: '</', '<\/' }},
   owner: { orcid: {{ site.owner.orcid | jsonify }}, google_scholar: {{ site.owner.google_scholar | jsonify }} },
-  citations: {{ page.citations | jsonify }}
+  scholar: {{ site.data.scholar | jsonify | replace: '</', '<\/' }}
 };</script>
 <script src="{{ '/assets/pages/publications/build-data.js' | relative_url }}"></script>
 <script src="{{ '/assets/pages/publications/paper.js' | relative_url }}"></script>

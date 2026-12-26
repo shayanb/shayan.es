@@ -1,4 +1,8 @@
+# Publications, newest first. Fields: name, authors (in the order printed on the paper), descr, year,
+# published, keywords, and optional paper, local_pdf, youtube, github, slides, media.
+
 - name: "Auditing Blockchain Innovations: Technical Challenges Beyond Traditional Finance"
+  authors: [Shayan Eskandari, Leid Zejnilovic, Jeremy Clark]
   descr: Blockchain technology introduces asset types and custody mechanisms that fundamentally break traditional financial auditing paradigms. This paper presents an autoethnographic analysis of cryptoasset auditing challenges, build on top of prior research on a comprehensive framework addressing existence, ownership, valuation, and internal control verification. Drawing from lived experience implementing blockchain systems as an engineer, smart contract auditor, and CTO of a publicly traded cryptoasset firm, we demonstrate how autoethnographic methodology becomes necessary for understanding technical complexities that external analysis cannot capture. Through detailed examination of token airdrops, multi-signature smart contracts, and real-time on-chain reporting, we provide experimental approaches and common scenarios that auditing firms can analyze to address blockchain innovations currently considered technically insurmountable.
   # paper: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3359985
   local_pdf: /assets/papers/2025-auditing-blockchain-innovations-technical-challenges-beyond-traditional-finance.pdf
@@ -8,6 +12,7 @@
 
 
 - name: "Uncovering Blockchain Challenges: Technical Nuances and their Unforeseen Consequences"
+  authors: [Shayan Eskandari]
   descr: In this dissertation, we explore the technical nuances of blockchain technology, its diverse applications, and the unforeseen consequences that have emerged. Cryptojacking, initially seen as a potential disruptor to the convoluted online advertising industry, ultimately succumbed to its own success due to regulatory gaps and technical intricacies. The inherent transparency and permissionless nature of blockchain allow every participant to potentially exploit privileged information --adversarial environment--, leading to front-running attacks and extracting value from users. Additionally, oracles, vital for providing real-world data to decentralized applications, might change the trust assumptions based on their implementations, which necessitate a deeper understanding of their operational mechanisms. With the rise of cryptoassets as a significant financial sector, auditors face challenges in accurately evaluating and reporting these assets due to their novelty. This dissertation aims to bridge the gap between the ambitious promises of blockchain technology and its real-world implications, highlighting the technical nuances that often lead to misunderstandings. We argue that by narrowing the divide between traditional regulatory view and blockchain's technological advancements, both auditors and companies working with cryptoassets stand to gain from the enhanced transparency and the potential for real-time information reporting (e.g. financial statements) offered by this technology.
   year: 2024
   published: "PhD Dissertation, Concordia University"
@@ -16,6 +21,7 @@
   keywords: blockchain, cryptoassets, front-running, blockchain oracles, cryptojacking, blockchain auditing, transparency, smart contracts, decentralized applications, regulatory compliance, financial reporting, trust assumptions, MEV, cryptocurrency security
 
 - name: "SoK: Oracles from the Ground Truth to Market Manipulation"
+  authors: [Shayan Eskandari, Mehdi Salehi, Wanyun Catherine Gu, Jeremy Clark]
   descr: One fundamental limitation of blockchain-based smart contracts is that they execute in a closed environment and only have access to the data and functionality that is either already on the blockchain or fed into the blockchain. Thus any interactions with the real world need to be mediated by a bridge service, which is called an oracle. As decentralized applications mature, oracles are playing an increasingly prominent role. With their evolution comes more attacks, necessitating a greater attention to the trust model of using oracles. In this SoK, we systemize the design alternatives for oracles, showcase attacks, and discuss attack mitigation strategies.
   year: 2021
   published: "<a href='https://aft.acm.org/' target='_blank'>ACM Advances in Financial Technologies</a>"
@@ -25,6 +31,7 @@
   keywords: blockchain oracles, smart contracts, decentralized applications, trust models, data bridges, oracle attacks, oracle security, design patterns, market manipulation, DeFi, price feeds, oracle design, systematization of knowledge
 
 - name: "Systemizing the Challenges of Auditing Blockchain-Based Assets"
+  authors: [Erica Pimentel, Emilio Boulianne, Shayan Eskandari, Jeremy Clark]
   descr: Firms transacting using blockchain-based assets and liabilities have begun to enter capital markets in search for funding. Historically, firms have been able to raise substantial funding without an audited financial statement, however we project that in the future, audits will become a common requirement given increased competition among firms, increased scrutiny from regulators, past instances of fraud, and firms seeking an IPO. At the time of writing, accounting firms are hesitant to accept mandates from companies that hold a significant amount of cryptoassets primarily because the blockchain market introduces novel, technically sophisticated, and risky propositions that auditors are unequipped to handle. Through interviews with senior accounting professionals and structured brainstorming meetings with a multidisciplinary team of accountants and blockchain experts, we critically analyze the purported roadblocks to auditing blockchain firms and map them to traditional auditing practices, demonstrating that providing an audit opinion is challenging but not insurmountable.
   paper: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3359985
   local_pdf: /assets/papers/2020-systemizing-auditing-blockchain.pdf
@@ -33,6 +40,7 @@
   keywords: blockchain auditing, cryptoassets, accounting, financial statements, audit compliance, audit opinion, risk assessment, IPO, regulatory scrutiny, capital markets, blockchain accounting, digital assets, audit practices
 
 - name: 'The Middleman is Dead, Long Live the Middleman: The "trust factor" and the psycho-social implications of blockchain'
+  authors: [Andrea Gaggioli, Shayan Eskandari, Pietro Cipresso, Edoardo Lozza]
   descr: "Blockchain is widely regarded as a breakthrough innovation that may have a profound impact on the economy and society, of a magnitude comparable to the effects of the introduction of the Internet itself. In essence, a blockchain is a decentralized peer-to-peer network with no central authority figure, which adds information to the distributed database by collectively validating the accuracy of data. Since each node of the network participates in the review and confirmation of the new information before being accepted, the need for a trustworthy intermediary is eliminated. However, as trust plays an essential role in affecting decisions when transacting with one another, it is important to understand which implications the decentralized nature of blockchain may have on individuals' sense of trust. In this contribution, we argue that the adoption of blockchain is not only a technological, but foremostly a psychological challenge, which crucially depends on the possibility of creating a trust management approach that matches the underlying distributed communication system. We first describe the decentralization technologies and possibilities they hold for the near future. Next, we discuss the psycho-social implications of the introduction of decentralized processes of trust, examining some potential scenarios, and outline a research agenda."
   year: 2019
   published: "<a href='https://www.frontiersin.org/journals/blockchain' target='_blank'>Frontiers in Blockchain Journal</a> - Human-Centric Constituents in Times of Decentralization"
@@ -41,6 +49,7 @@
   keywords: blockchain adoption, trust management, decentralization, peer-to-peer networks, psychological factors, social implications, distributed systems, intermediaries, human-centric technology, trust models, blockchain psychology, behavioral economics
 
 - name: "Resolving the Multiple Withdrawal Attack on ERC20 Tokens"
+  authors: [Reza Rahimian, Shayan Eskandari, Jeremy Clark]
   descr: Custom tokens are an integral component of decentralized applications (dapps) deployed on Ethereum and other blockchain platforms. For Ethereum, the ERC20 standard is a widely used token interface and is interoperable with many existing dapps, user interface platforms, and popular web applications (e.g., exchange services). An ERC20 security issue, known as the "multiple withdrawal attack", was raised on GitHub and has been open since November 2016. The issue concerns ERC20's defined method approve() which was envisioned as a way for token holders to give permission for other users and dapps to withdraw a capped number of tokens. The security issue arises when a token holder wants to adjust the amount of approved tokens from N to M (this could be an increase or decrease). If malicious, a user or dapp who is approved for N tokens can front-run the adjustment transaction to first withdraw N tokens, then allow the approval to be confirmed, and withdraw an additional M tokens. In this paper, we evaluate 10 proposed mitigations for this issues and find that no solution is fully satisfactory. We then propose 2 new solutions that mitigate the attack, one of which fully fulfills constraints of the standard, and the second one shows a general limitation in addressing this issue from ERC20's approve method.
   paper: https://arxiv.org/abs/1907.00903
   local_pdf: /assets/papers/2019-erc20-multiple-withdrawal.pdf
@@ -49,6 +58,7 @@
   keywords: ERC20, Ethereum tokens, multiple withdrawal attack, approve function, front-running, smart contract security, token standards, vulnerability mitigation, Ethereum security, token approvals, race conditions
 
 - name: "SoK: Transparent Dishonesty: front-running attacks on Blockchain."
+  authors: [Shayan Eskandari, Seyedehmahsa Moosavi, Jeremy Clark]
   descr: We consider front-running to be a course of action where an entity benefits from prior access to privileged market information about upcoming transactions and trades. Front-running has been an issue in financial instrument markets since the 1970s. With the advent of the blockchain technology, front-running has resurfaced in new forms we explore here, instigated by blockchains decentralized and transparent nature. In this paper, we draw from a scattered body of knowledge and instances of front-running across the top 25 most active decentral applications (DApps) deployed on Ethereum blockchain. Additionally, we carry out a detailed analysis of Status.im initial coin offering (ICO) and show evidence of abnormal miners behavior indicative of front-running token purchases. Finally, we map the proposed solutions to front-running into useful categories.  #image: pong.png
   github: https://github.com/MadibaGroup/2018-Dolunay/tree/master/frontrunning/Data
   paper: https://arxiv.org/abs/1902.05164
@@ -64,6 +74,7 @@
 
 
 - name: A first look at browser-based Cryptojacking
+  authors: [Shayan Eskandari, Andreas Leoutsarakos, Troy Mursch, Jeremy Clark]
   descr: In this paper, we examine the recent trend towards in-browser mining of cryptocurrencies; in particular, the mining of Monero through Coinhive and similar code- bases. In this model, a user visiting a website will download a JavaScript code that executes client-side in her browser, mines a cryptocurrency, typically without her consent or knowledge, and pays out the seigniorage to the website. Websites may consciously employ this as an alternative or to supplement advertisement revenue, may offer premium content in exchange for mining, or may be unwittingly serving the code as a result of a breach (in which case the seigniorage is collected by the attacker). The cryptocurrency Monero is preferred seemingly for its unfriendliness to large-scale ASIC mining that would drive browser-based efforts out of the market, as well as for its purported privacy features. In this paper, we survey this landscape, conduct some measurements to establish its prevalence and profitability, outline an ethical framework for considering whether it should be classified as an attack or business opportunity, and make suggestions for the detection, mitigation and/or prevention of browser-based mining for non- consenting users.
   #image: pong.png
   github: https://github.com/shayanb/cryptojacking-first-paper
@@ -91,6 +102,7 @@
 
 
 - name: On the feasibility of decentralized derivatives markets
+  authors: [Shayan Eskandari, Jeremy Clark, Vignesh Sundaresan, Moe Adham]
   descr: In this paper, we present Velocity, a decentralized market deployed on Ethereum for trading a custom type of derivative option. To enable the smart contract to work, we also implement a price fetching tool called PriceGeth. We present this as a case study, noting challenges in development of the system that might be of independent interest to whose working on smart contract implementations. We also apply recent academic results on the security of the Solidity smart contract language in validating our code's security. Finally, we discuss more generally the use of smart contracts in modelling financial derivatives.
   #image: pong.png
   github: https://github.com/VelocityMarket/Options-Contract
@@ -109,6 +121,7 @@
 
 
 - name: "Buy your coffee with bitcoin: Real-world deployment of a bitcoin point of sale terminal"
+  authors: [Shayan Eskandari, Jeremy Clark, Abdelwahab Hamou-Lhadj]
   descr: In this paper we discuss existing approaches for Bitcoin payments, as suitable for a small business for small-value transactions. We develop an evaluation framework utilizing security, usability, deployability criteria,, examine several existing systems, tools. Following a requirements engineering approach, we designed, implemented a new Point of Sale (PoS) system that satisfies an optimal set of criteria within our evaluation framework. Our open source system, Aunja PoS, has been deployed in a real world cafe since October 2014.
   github: https://github.com/shayanb/Bitcoin-PoS-PHP
   paper: https://ieeexplore.ieee.org/abstract/document/7816869/
@@ -123,6 +136,7 @@
       link: https://cointelegraph.com/news/new-bitcoin-merchants-and-businesses-the-grid-privatefly-flanders-university-ronald-mcdonald-house-and-more
 
 - name: Real-world Deployability and Usability of Bitcoin
+  authors: [Shayan Eskandari]
   descr: We live in an era where Internet is one of the daily needs of human life. People use Internet banking instead of going to banks, they use email rather than postal mail.This leads to a robust digital way of living, but this also means people are trusting middle companies and third parties for their online services. The need of having a digital form of money that is not being controlled by one entity is plain to see. Bitcoin is the first and the most popular decentralized virtual currency. It is based on cryptographic functions to remove the need of a central bank and regulates the generation of new units. In this thesis, we would like to look at available tools to facilitate users in holding and using Bitcoin by a perspective on usability and security, and then evaluate the possibilities for a small business to accept Bitcoin payments. Our focus is on the usability of these tools and developing a useful framework for comparing and evaluating future tools. While many security tools have been studied from a usability perspective, our work is the first to look at Bitcoin.
   paper: https://spectrum.library.concordia.ca/980859/
   local_pdf: /assets/papers/Eskandari_MASc_S2016.pdf
@@ -131,6 +145,7 @@
   keywords: Bitcoin usability, cryptocurrency wallets, user experience, security evaluation, merchant services, payment tools, Bitcoin tools, key management, small business adoption, decentralized currency, usability framework, cryptocurrency adoption
 
 - name: A first look at the usability of bitcoin key management
+  authors: [Shayan Eskandari, David Barrera, Elizabeth Stobert, Jeremy Clark]
   descr: Bitcoin users are directly or indirectly forced to deal with public key cryptography, which has a number of security and usability challenges that differ from the password-based authentication underlying most online banking services. Users must ensure that keys are simultaneously accessible, resistant to digital theft and resilient to loss. In this paper, we contribute an evaluation framework for comparing Bitcoin key management approaches, and conduct a broad usability evaluation of six representative Bitcoin clients. We find that Bitcoin shares many of the fundamental challenges of key management known from other domains, but that Bitcoin may present a unique opportunity to rethink key management for end users.
   paper: https://arxiv.org/abs/1802.04351
   local_pdf: /assets/papers/2015-bitcoin-key-management.pdf
@@ -156,6 +171,7 @@
 
 
 - name: Monitoring system calls for anomaly detection in modern operating systems
+  authors: [Shayan Eskandari, Wael Khreich, Syed Shariyar Murtaza, Abdelwahab Hamou-Lhadj, Mario Couture]
   descr: Host-based intrusion detection systems monitor systems in operation for significant deviations from normal (and healthy) behaviour. Many approaches have been proposed in the literature. Most of them, however, do not consider even the basic attack prevention mechanisms that are activated by default on today's many operating systems. Examples of such mechanisms include Address Space Layout Randomization and Data Execution Prevention. With such security methods in place, attackers are forced to perform additional actions to circumvent them. In this research, we conjecture that some of these actions may require the use of additional system calls. If so, one can trace such attacks to discover attack patterns that can later be used to enhance the detection power of anomaly detection systems. The purpose of this short paper is to motivate the need to investigate the impact of attack on system calls while trying to overcome these prevention mechanisms.
   paper: https://ieeexplore.ieee.org/abstract/document/6688856/
   local_pdf: /assets/papers/2013-anomaly-detection-ModernOS.pdf

@@ -129,6 +129,8 @@ h2 .n{font-variant-numeric:lining-nums}
 .pub h3 button{all:unset;cursor:pointer;display:inline}
 .pub h3 button:focus-visible{outline:2.5px solid var(--tape-hot);outline-offset:3px}
 .pub .tt{position:relative}
+.by{margin:0 0 .16em;line-height:1.36;color:#2c2924}
+.by b{font-weight:600}
 .venue{margin:0 0 .4em;font-style:italic;line-height:1.36;color:#2c2924}
 .venue .tail{font-style:normal;color:var(--soft)}
 .venue .kind{font-style:normal;font-variant-caps:all-small-caps;letter-spacing:.07em;margin-right:.5em}

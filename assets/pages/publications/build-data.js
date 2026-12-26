@@ -2,9 +2,9 @@
 // The page file (publications.html) hands the raw YAML over as window.SITE_DATA:
 //   publications, education, awards, reviews, careers  (the files in _data/index/)
 //   owner      { orcid, google_scholar } from _config.yml
-//   citations  the page's own front matter (`citations:` in publications.html)
+//   scholar    _data/scholar.yml: the citation count, who counted it, and where it links
 // Add an item to the YAML and the page shows it; nothing here needs to change.
-// Defines window.PAPER = { pubs, edu, awards, reviews, post, scholar, orcid }.
+// Defines window.PAPER = { pubs, edu, awards, reviews, post, scholar, me, orcid }.
 'use strict';
 (() => {
 const RAW = window.SITE_DATA || {};
@@ -34,6 +34,9 @@ const year = v => { const m = /\d{4}/.exec(s(v)); return m ? parseInt(m[0], 10) 
 // otherwise one of these known places has to appear in the venue string itself.
 const PLACES = ['St. Kitts', 'Malta', 'London, UK', 'San Diego, USA', 'Toulouse, France'];
 
+// `authors:` is a list in the order printed on the paper; one comma-separated line works too
+const names = v => (Array.isArray(v) ? v : s(v).split(',')).map(strip).filter(Boolean);
+
 const pubs = [];
 for (const p of list(RAW.publications)) {
   if (!isMap(p) || !has(p.name)) continue;
@@ -48,7 +51,7 @@ for (const p of list(RAW.publications)) {
   if (has(p.youtube)) links.push(['Video', s(p.youtube)]);
   if (has(p.github)) links.push(['Code', s(p.github)]);
   pubs.push({
-    title: strip(p.name).replace(/\.+$/, ''), year: year(p.year), venue: v, place, kind,
+    title: strip(p.name).replace(/\.+$/, ''), year: year(p.year), venue: v, place, kind, authors: names(p.authors),
     abstract: strip(p.descr), keywords: s(p.keywords).split(',').map(k => k.trim()).filter(Boolean),
     links, media: list(p.media).filter(m => isMap(m) && has(m.name) && has(m.link)).map(m => [s(m.name), s(m.link)]),
   });
@@ -69,15 +72,18 @@ const reviews = list(RAW.reviews).filter(r => isMap(r) && has(r.name)).map(r => 
 const careers = list(RAW.careers).filter(c => isMap(c) && has(c.name));
 const c0 = careers.length ? careers[0] : null;   // the first entry of careers.yml is the current post
 
-// The citation figure is `citations:` in the front matter of publications.html;
-// the ORCID and Google Scholar ids are under `owner:` in _config.yml.
+// The citation figure, who counted it and where it links are in _data/scholar.yml (an empty link there means
+// the Google Scholar profile); the ORCID and Google Scholar ids are under `owner:` in _config.yml.
 const owner = isMap(RAW.owner) ? RAW.owner : {};
-const cites = parseInt(s(RAW.citations).replace(/,/g, ''), 10) || 0;
+const sch = isMap(RAW.scholar) ? RAW.scholar : {};
+const cites = parseInt(s(sch.citations).replace(/,/g, ''), 10) || 0;
+const citeUrl = /^https?:\/\//.test(s(sch.source_url).trim()) ? s(sch.source_url).trim() : 'https://scholar.google.com/citations?user=' + s(owner.google_scholar);
 
 window.PAPER = {
   pubs, edu, awards, reviews,
   post: c0 ? { job: s(c0.job), org: s(c0.name), link: s(c0.link), date: s(c0.date) } : null,
-  scholar: { citations: cites, url: 'https://scholar.google.com/citations?user=' + s(owner.google_scholar) },
+  scholar: { citations: cites, url: citeUrl, source: strip(sch.source) || 'Google Scholar' },
+  me: 'Shayan Eskandari',
   orcid: s(owner.orcid),
 };
 })();

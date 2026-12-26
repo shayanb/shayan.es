@@ -1,0 +1,9 @@
+# The citation count shown on the Publications pages (new and classic).
+# .github/workflows/citations.yml looks the number up on OpenAlex once a week and proposes a change to this
+# file when it has moved. Editing it by hand works too.
+#   citations   the number shown
+#   source      who counted it; the page says "as counted by <source>"
+#   source_url  where the number links to; leave empty for the Google Scholar profile in _config.yml
+citations: 1424
+source: Google Scholar
+source_url: ""

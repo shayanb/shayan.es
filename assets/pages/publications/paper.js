@@ -73,7 +73,7 @@ $('#tab').append(h('table', null,
   h('thead', null, h('tr', null, h('th', { text: 'Publications' }), h('th', { text: 'Citations' }), h('th', { text: 'Peer reviews' }))),
   h('tbody', null, h('tr', null,
     h('td', null, String(N), h('small', { text: `${minY} to ${maxY}` })),
-    h('td', null, h('span', { class: 'mk', id: 'citemk' }, D.scholar.citations.toLocaleString('en-US')), h('small', null, 'as counted by ', ext(D.scholar.url, 'Google Scholar'))),
+    h('td', null, h('span', { class: 'mk', id: 'citemk' }, D.scholar.citations.toLocaleString('en-US')), h('small', null, 'as counted by ', ext(D.scholar.url, D.scholar.source))),
     h('td', null, String(D.reviews.length), h('small', { text: revYears.length ? `since ${Math.min(...revYears)}` : '' }))))));
 
 // 1 Academic journey
@@ -110,7 +110,9 @@ function pubRow(p, firstOfYear) {
   const absbtn = h('button', { type: 'button', class: 'absbtn', 'aria-expanded': 'false', 'aria-controls': id + '-abs' }, 'Abstract', h('span', { class: 'c', 'aria-hidden': 'true' }));
   const links = h('p', { class: 'links' }, p.links.map(([l, u]) => ext(u, l)), absbtn);
   const abs = h('div', { class: 'abs', id: id + '-abs' }, h('div', null, h('div', { class: 'fold' }, h('p', null, h('b', { text: 'Abstract. ' }), p.abstract))));
-  const body = h('div', { class: 'body' }, h('h3', { id: p.kind === 'PhD dissertation' ? 'dissertation' : null }, tbtn), h('p', { class: 'venue' }, venueNodes(p)), kws, links, abs);
+  // authors as printed on the paper, the site's owner set a little heavier
+  const by = p.authors.length ? h('p', { class: 'by' }, p.authors.flatMap((a, j) => [a === D.me ? h('b', { text: a }) : a, j < p.authors.length - 1 ? ', ' : ''])) : null;
+  const body = h('div', { class: 'body' }, h('h3', { id: p.kind === 'PhD dissertation' ? 'dissertation' : null }, tbtn), by, h('p', { class: 'venue' }, venueNodes(p)), kws, links, abs);
   if (p.media.length) {
     const m = h('p', { class: 'media' }, h('span', { class: 'lab', text: 'In the media' }));
     p.media.forEach(([n, u], j) => m.append(ext(u, n), j < p.media.length - 1 ? ', ' : ''));
