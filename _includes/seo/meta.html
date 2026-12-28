@@ -1,0 +1,60 @@
+{%- comment -%}
+  Search, link-preview and structured-data tags, shared by every layout (head.html and inner/head.html).
+  Words come from _data/seo.yml (keyed by the page's address; a classic page uses its new page's entry),
+  then from the page's own front matter, then from _config.yml. Nothing here needs editing to add a page.
+{%- endcomment -%}
+{%- assign seo_key = page.new_url | default: page.url -%}
+{%- assign seo = site.data.seo.pages[seo_key] -%}
+{%- assign page_url = page.url | replace: 'index.html', '' | prepend: site.url -%}
+{%- if seo.full_title -%}{%- assign seo_title = seo.full_title -%}
+{%- elsif seo.title -%}{%- capture seo_title -%}{{ seo.title }} | {{ site.title }}{%- endcapture -%}
+{%- elsif page.title -%}{%- capture seo_title -%}{{ page.title }} | {{ site.title }}{%- endcapture -%}
+{%- else -%}{%- assign seo_title = site.title -%}{%- endif -%}
+{%- if seo.description -%}{%- assign seo_description = seo.description -%}
+{%- elsif page.description -%}{%- assign seo_description = page.description | strip_html | strip_newlines | truncate: 160 -%}
+{%- elsif page.excerpt -%}{%- assign seo_description = page.excerpt | strip_html | strip_newlines | truncate: 160 -%}
+{%- else -%}{%- assign seo_description = site.description -%}{%- endif -%}
+{%- assign seo_image_path = seo.image | default: page.image | default: site.data.seo.default_image -%}
+{%- assign seo_image = seo_image_path | prepend: site.url -%}
+{%- capture seo_image_alt -%}{% if seo.card %}{{ seo.card.title }}. {{ seo.card.line }}{% else %}{{ site.title }}: {{ site.tagline }}{% endif %}{%- endcapture -%}
+{%- assign seo_noindex = false -%}{%- if page.classic or page.noindex -%}{%- assign seo_noindex = true -%}{%- endif %}
+  <title>{{ seo_title | escape }}</title>
+  <meta name="description" content="{{ seo_description | escape }}">
+  <meta name="author" content="{{ site.owner.name }}">
+  {% if page.noindex %}<meta name="robots" content="noindex">{% elsif page.classic %}<meta name="robots" content="noindex, follow">{% else %}<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">{% endif %}
+  {% if page.keywords %}<meta name="keywords" content="{{ page.keywords | join: ', ' | escape }}">{% endif %}
+  {% unless page.url == '/404.html' %}<link rel="canonical" href="{{ page_url }}">{% endunless %}
+
+  <!-- Link previews (Open Graph, X/Twitter) -->
+  <meta property="og:type" content="{% if page.layout == 'post' %}article{% elsif seo.schema == 'ProfilePage' %}profile{% else %}website{% endif %}">
+  {% unless page.url == '/404.html' %}<meta property="og:url" content="{{ page_url }}">{% endunless %}
+  <meta property="og:title" content="{{ seo_title | escape }}">
+  <meta property="og:description" content="{{ seo_description | escape }}">
+  <meta property="og:image" content="{{ seo_image }}">
+  <meta property="og:image:type" content="{% if seo_image_path contains '.png' %}image/png{% else %}image/jpeg{% endif %}">
+  <meta property="og:image:width" content="{{ site.data.seo.image_width }}">
+  <meta property="og:image:height" content="{{ site.data.seo.image_height }}">
+  <meta property="og:image:alt" content="{{ seo_image_alt | escape }}">
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:locale" content="{{ site.locale | replace: '-', '_' }}">
+  {% if seo.schema == 'ProfilePage' %}{% assign name_parts = site.owner.name | split: ' ' %}<meta property="profile:first_name" content="{{ name_parts.first }}">
+  <meta property="profile:last_name" content="{{ name_parts.last }}">{% endif %}
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@{{ site.owner.twitter }}">
+  <meta name="twitter:creator" content="@{{ site.owner.twitter }}">
+  <meta name="twitter:title" content="{{ seo_title | escape }}">
+  <meta name="twitter:description" content="{{ seo_description | escape }}">
+  <meta name="twitter:image" content="{{ seo_image }}">
+  <meta name="twitter:image:alt" content="{{ seo_image_alt | escape }}">
+
+  <!-- Feeds, plain-text versions for AI assistants (llms.txt), and profiles -->
+  <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ '/feed.xml' | prepend: site.url }}">
+  {% if seo.text and seo_noindex == false %}<link rel="alternate" type="text/markdown" title="{{ seo.title | default: page.title | escape }} (plain text)" href="{{ site.url }}/{{ seo.text }}.md">{% endif %}
+  <link rel="describedby" type="text/markdown" href="{{ site.url }}/llms.txt">
+  <link href="https://github.com/{{ site.owner.github }}" rel="me">
+  <link href="https://linkedin.com/in/{{ site.owner.linkedin }}" rel="me">
+  <link href="https://x.com/{{ site.owner.twitter }}" rel="me">
+  {% if site.owner.orcid %}<link href="https://orcid.org/{{ site.owner.orcid }}" rel="me">{% endif %}
+  {% if site.owner.google_scholar %}<link href="https://scholar.google.com/citations?user={{ site.owner.google_scholar }}" rel="me">{% endif %}
+
+  {% include seo/jsonld.html %}

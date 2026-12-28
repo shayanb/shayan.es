@@ -1,0 +1,7 @@
+---
+layout: text
+permalink: /scholar.md
+text: scholar
+source_url: /scholar/
+sitemap: false
+---

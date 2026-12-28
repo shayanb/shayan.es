@@ -1,0 +1,7 @@
+---
+layout: text
+permalink: /connect.md
+text: connect
+source_url: /connect/
+sitemap: false
+---

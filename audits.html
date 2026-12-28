@@ -31,12 +31,6 @@ c.addEventListener('click',()=>{scrollTo({top:Math.round(vh*.92),behavior:calm?'
 })();
 </script>
 
-{% comment %} Without scripts: the same entries as a plain list, straight from the YAML (newest first, as the file is kept oldest first). {% endcomment %}
-<noscript><div class="nojs"><p>This page draws its booklet with JavaScript. The same list, plain:</p>
-<ul>{% assign plain = site.data.index.audits | reverse %}{% for a in plain %}
-  <li>{{ a.year }}: {% if a.project-url and a.project-url != "" %}<a href="{{ a.project-url }}">{{ a.project }}</a>{% else %}{{ a.project }}{% endif %}{% if a.title %}, {{ a.title }}{% endif %}{% if a.url and a.url != "" %} (<a href="{{ a.url }}">report</a>){% endif %}</li>{% endfor %}
-</ul></div></noscript>
-
 <main id="book">
   <!-- The cover. It stays pinned for a moment and swings open on its top hinge as you scroll. -->
   <div id="open">

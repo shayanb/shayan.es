@@ -1,0 +1,7 @@
+---
+layout: text
+permalink: /art.md
+text: art
+source_url: /art/
+sitemap: false
+---

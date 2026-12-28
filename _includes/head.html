@@ -1,72 +1,9 @@
-{% if page.title %}
-  {% capture title %}{{ page.title }} | {{ site.title }}{% endcapture %}
-{% else %}
-  {% capture title %}{{ site.title }}{% endcapture %}
-{% endif %}
-
-{% if page.description %}
-  {% capture description %}{{ page.description | strip_html | strip_newlines | truncate: 160 }}{% endcapture %}
-{% elsif page.excerpt %}
-  {% capture description %}{{ page.excerpt | strip_html | strip_newlines | truncate: 160 }}{% endcapture %}
-{% else %}
-  {% capture description %}{{ site.description }}{% endcapture %}
-{% endif %}
-
-{% if page.image %}
-  {% capture featured_image %}{{ site.url }}{{ page.image }}{% endcapture %}
-{% else %}
-  {% capture featured_image %}{{ site.url }}/img/shayan.jpeg{% endcapture %}
-{% endif %}
-
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
-  <!-- Primary Meta Tags -->
-  <title>{{ title }}</title>
-  <meta name="description" content="{{ description }}">
-  {% if site.keywords %}<meta name="keywords" content="{{ site.keywords | array_to_sentence_string }}">{% endif %}
-  {% if page.keywords %}<meta name="keywords" content="{{ page.keywords | array_to_sentence_string }}">{% endif %}
-  <meta name="author" content="{{ site.owner.name }}">
-  {% if page.classic %}<meta name="robots" content="noindex, follow">{% else %}<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">{% endif %}
-  
-  <!-- Enhanced for LLM Crawlers -->
-  <meta name="expertise" content="blockchain security, smart contract auditing, cybersecurity research, anti censorship, privacy tools, AI-driven development, human-centered technology, blockchain education, zero-knowledge proofs, digital identity">
-  <meta name="content-type" content="professional portfolio">
-  <meta name="subject" content="{{ site.owner.job }}">
-  
-  <!-- Open Graph -->
-  <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
-  <meta property="og:url" content="{{ page.url | replace:'index.html','' | prepend: site.url }}">
-  <meta property="og:title" content="{{ title }}">
-  <meta property="og:description" content="{{ description }}">
-  <meta property="og:image" content="{{ featured_image }}">
-  <meta property="og:site_name" content="{{ site.title }}">
-  <meta property="og:locale" content="en_US">
-
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:site" content="@{{ site.owner.twitter }}">
-  <meta name="twitter:title" content="{{ title }}">
-  <meta name="twitter:description" content="{{ description }}">
-  <meta name="twitter:image" content="{{ featured_image }}">
-
-  <!-- Academic Meta Tags -->
-  <meta name="citation_author" content="{{ site.owner.name }}">
-  <meta name="citation_author_institution" content="NOVA School of Business and Economics">
-  <meta name="citation_author_institution" content="Concordia University">
-
-  <!-- Links -->
-  <link rel="canonical" href="{{ page.url | replace:'index.html','' | prepend: site.url }}">
-  <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ "/feed.xml" | prepend: site.url }}">
-  
-  <!-- Social Profile Links -->
-  <link href="https://github.com/{{ site.owner.github }}" rel="me">
-  <link href="https://linkedin.com/in/{{ site.owner.linkedin }}" rel="me">
-  <link href="https://x.com/{{ site.owner.twitter }}" rel="me">
-  {% if site.owner.orcid %}<link href="https://orcid.org/{{ site.owner.orcid }}" rel="me">{% endif %}
-  <link href="https://scholar.google.com/citations?user=K9xYnSQAAAAJ" rel="me">
+  {% comment %} Title, description, canonical, link previews and structured data: _includes/seo/meta.html, words in _data/seo.yml {% endcomment %}
+  {% include seo/meta.html %}
 
   <!-- Icons -->
   <link rel="shortcut icon" href="{{ '/favicon.ico' | relative_url }}">
@@ -80,66 +17,6 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" integrity="sha512-SfTiTlX6kk+qitfevl/7LibUOeJWlt9rbyDn92a1DqWOw9vWG2MFoays0sgObmWazO5BQPiFucnnEAjpAB+/Sw==" crossorigin="anonymous" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="{{ '/css/main.css' | relative_url }}">
   {% endif %}
-
-  <!-- Structured Data -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "{{ site.owner.name }}",
-    "url": "{{ site.url }}",
-    "image": "{{ site.url }}/img/shayan.jpeg",
-    "jobTitle": "{{ site.owner.job }}",
-    "description": "Security researcher, human-centered technologist, and educator. Building a safer digital world at the intersection of technology and humanity.",
-    "worksFor": [
-      {
-        "@type": "Organization",
-        "name": "NOVA School of Business and Economics",
-        "url": "https://www.novasbe.unl.pt",
-        "department": "Data, Operations & Technology Knowledge Center"
-      }
-    ],
-    "alumniOf": [
-      {
-        "@type": "CollegeOrUniversity",
-        "name": "Concordia University",
-        "url": "https://www.concordia.ca"
-      }
-    ],
-    "hasCredential": {
-      "@type": "EducationalOccupationalCredential",
-      "credentialCategory": "PhD",
-      "name": "PhD in Information Systems Engineering",
-      "recognizedBy": {
-        "@type": "CollegeOrUniversity",
-        "name": "Concordia University"
-      }
-    },
-    "sameAs": [
-      "https://github.com/{{ site.owner.github }}",
-      "https://linkedin.com/in/{{ site.owner.linkedin }}",
-      "https://x.com/{{ site.owner.twitter }}"{% if site.owner.orcid %},
-      "https://orcid.org/{{ site.owner.orcid }}"{% endif %},
-      "https://scholar.google.com/citations?user=K9xYnSQAAAAJ"
-    ],
-    "knowsAbout": [
-      "Blockchain Security",
-      "Smart Contract Auditing",
-      "Cybersecurity",
-      "Human-Centered Technology",
-      "Web3",
-      "Ethereum Staking",
-      "Anti Censorship",
-      "Privacy Tools",
-      "AI-Driven Development",
-      "DeFi Security",
-      "Responsible Technology",
-      "Blockchain Education",
-      "Zero-Knowledge Proofs",
-      "Digital Identity"
-    ]
-  }
-  </script>
 
   {% unless page.layout == 'lid' %}
   <!-- Dark mode initialization -->
@@ -155,5 +32,6 @@
     body { visibility: hidden; }
     html.theme-loaded body { visibility: visible; }
   </style>
+  <noscript><style>body { visibility: visible; }</style></noscript>
   {% endunless %}
 </head>

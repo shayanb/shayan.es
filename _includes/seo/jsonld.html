@@ -1,0 +1,89 @@
+{%- comment -%}
+  Structured data (schema.org JSON-LD) for every page: the site, Shayan, this page and its breadcrumb,
+  then the page's own list (audits, courses, talks...) when _data/seo.yml names one under "data".
+  Everything is read from _config.yml and the YAML in _data, so it follows the data files.
+  Needs seo, seo_key, seo_title, seo_description, seo_image and page_url from seo/meta.html.
+{%- endcomment -%}
+{%- assign o = site.owner -%}
+{%- assign person_id = site.url | append: '/#person' -%}
+{%- assign same = '' | split: '' -%}
+{%- if o.github -%}{%- assign u = 'https://github.com/' | append: o.github -%}{%- assign same = same | push: u -%}{%- endif -%}
+{%- if o.linkedin -%}{%- assign u = 'https://linkedin.com/in/' | append: o.linkedin -%}{%- assign same = same | push: u -%}{%- endif -%}
+{%- if o.twitter -%}{%- assign u = 'https://x.com/' | append: o.twitter -%}{%- assign same = same | push: u -%}{%- endif -%}
+{%- if o.orcid -%}{%- assign u = 'https://orcid.org/' | append: o.orcid -%}{%- assign same = same | push: u -%}{%- endif -%}
+{%- if o.google_scholar -%}{%- assign u = 'https://scholar.google.com/citations?user=' | append: o.google_scholar -%}{%- assign same = same | push: u -%}{%- endif -%}
+{%- if o.instagram -%}{%- assign u = 'https://www.instagram.com/' | append: o.instagram -%}{%- assign same = same | push: u -%}{%- endif -%}
+{%- if o.youtube -%}{%- assign u = 'https://www.youtube.com/@' | append: o.youtube -%}{%- assign same = same | push: u -%}{%- endif -%}
+{%- if o.medium -%}{%- assign u = 'https://medium.com/@' | append: o.medium -%}{%- assign same = same | push: u -%}{%- endif -%}
+{%- if o.keybase -%}{%- assign u = 'https://keybase.io/' | append: o.keybase -%}{%- assign same = same | push: u -%}{%- endif -%}
+{%- assign works = '' | split: '' -%}
+{%- for c in site.data.index.careers -%}{%- if c.date contains 'Present' -%}{%- assign works = works | push: c -%}{%- endif -%}{%- endfor -%}
+{%- assign schools = '' | split: '' -%}{%- assign degrees = '' | split: '' -%}{%- assign fellow = '' | split: '' -%}
+{%- for e in site.data.index.education -%}
+  {%- assign uni = e.University | default: e.university -%}
+  {%- if e.date contains 'Present' -%}{%- assign fellow = fellow | push: e -%}
+  {%- else -%}{%- assign degrees = degrees | push: e -%}{%- unless schools contains uni -%}{%- assign schools = schools | push: uni -%}{%- endunless -%}{%- endif -%}
+{%- endfor -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "{{ site.url }}/#website",
+      "url": "{{ site.url }}/",
+      "name": {{ site.title | jsonify }},
+      "description": {{ site.description | jsonify }},
+      "inLanguage": "en",
+      "publisher": { "@id": "{{ person_id }}" }
+    },
+    {
+      "@type": "Person",
+      "@id": "{{ person_id }}",
+      "name": {{ o.name | jsonify }},
+      "url": "{{ site.url }}/",
+      "image": { "@type": "ImageObject", "url": "{{ site.url }}/img/{{ o.avatar }}" },
+      "jobTitle": {{ o.job | jsonify }},
+      "description": {{ site.data.seo.person.description | jsonify }},
+      {% if o.email %}"email": "mailto:{{ o.email }}",{% endif %}
+      {% if o.orcid %}"identifier": { "@type": "PropertyValue", "propertyID": "ORCID", "value": "{{ o.orcid }}" },{% endif %}
+      {% if works.size > 0 or fellow.size > 0 %}"worksFor": [{% for c in works %}
+        { "@type": "Organization", "name": {{ c.name | jsonify }}, "url": {{ c.link | jsonify }} }{% unless forloop.last and fellow.size == 0 %},{% endunless %}{% endfor %}{% for e in fellow %}
+        { "@type": "Organization", "name": {{ e.University | default: e.university | jsonify }}, "department": { "@type": "Organization", "name": {{ e.department | jsonify }}, "url": {{ e.link | jsonify }} } }{% unless forloop.last %},{% endunless %}{% endfor %}
+      ],{% endif %}
+      {% if schools.size > 0 %}"alumniOf": [{% for s in schools %}
+        { "@type": "CollegeOrUniversity", "name": {{ s | jsonify }} }{% unless forloop.last %},{% endunless %}{% endfor %}
+      ],
+      "hasCredential": [{% for e in degrees %}
+        { "@type": "EducationalOccupationalCredential", "credentialCategory": "degree", "name": {{ e.name | append: ', ' | append: e.department | jsonify }}, "recognizedBy": { "@type": "CollegeOrUniversity", "name": {{ e.University | default: e.university | jsonify }} }{% if e.descr %}, "description": {{ e.descr | strip_html | jsonify }}{% endif %} }{% unless forloop.last %},{% endunless %}{% endfor %}
+      ],{% endif %}
+      {% if site.data.index.awards.size > 0 %}"award": {{ site.data.index.awards | map: 'name' | jsonify }},{% endif %}
+      "knowsAbout": {{ site.data.seo.person.knows_about | jsonify }},
+      "sameAs": {{ same | jsonify }}
+    },
+    {
+      "@type": "{{ seo.schema | default: 'WebPage' }}",
+      "@id": "{{ page_url }}#webpage",
+      "url": "{{ page_url }}",
+      "name": {{ seo_title | jsonify }},
+      "description": {{ seo_description | jsonify }},
+      "inLanguage": "en",
+      "isPartOf": { "@id": "{{ site.url }}/#website" },
+      {% if seo.schema == 'ProfilePage' %}"mainEntity"{% else %}"about"{% endif %}: { "@id": "{{ person_id }}" },
+      "primaryImageOfPage": { "@type": "ImageObject", "url": "{{ seo_image }}", "width": {{ site.data.seo.image_width }}, "height": {{ site.data.seo.image_height }} }{% unless seo_key == '/' or page.url == '/404.html' %},
+      "breadcrumb": { "@id": "{{ page_url }}#breadcrumb" }{% endunless %}
+    }{% unless seo_key == '/' or page.url == '/404.html' %},
+    {
+      "@type": "BreadcrumbList",
+      "@id": "{{ page_url }}#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ site.url }}/" }{% if page.classic and page.url != '/classic/' %},
+        { "@type": "ListItem", "position": 2, "name": {{ site.data.classic.label | jsonify }}, "item": "{{ site.url }}/classic/" },
+        { "@type": "ListItem", "position": 3, "name": {{ seo.title | default: page.title | jsonify }}, "item": "{{ page_url }}" }{% else %},
+        { "@type": "ListItem", "position": 2, "name": {{ seo.title | default: page.title | jsonify }}, "item": "{{ page_url }}" }{% endif %}
+      ]
+    }{% endunless %}{% if seo.data and seo_noindex == false %},
+    {% include seo/ld/list.html kind=seo.data %}{% endif %}
+  ]
+}
+</script>

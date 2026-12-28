@@ -1,0 +1,7 @@
+---
+layout: text
+permalink: /teaching.md
+text: teaching
+source_url: /teaching/
+sitemap: false
+---

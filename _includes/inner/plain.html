@@ -1,0 +1,21 @@
+{%- comment -%}
+  The page's content as plain HTML for visitors (and crawlers) without JavaScript: the same YAML the
+  scripted page draws, through the page's text template in _includes/text/ (named in _data/seo.yml, "text").
+  Shown only when scripts are off. Nothing to edit here when the data changes.
+{%- endcomment -%}
+{%- assign plain_seo = site.data.seo.pages[page.url] -%}
+{%- if plain_seo.text -%}
+{%- capture plain_file -%}text/{{ plain_seo.text }}.md{%- endcapture -%}
+{%- capture plain_md -%}{% include {{ plain_file }} %}{%- endcapture -%}
+{% include classic/url.html %}
+<noscript>
+<style>.plain-text a{color:#15120e;text-decoration:underline}.plain-text ul{margin:0 0 1em;padding-left:1.25em;list-style:disc}.plain-text li{margin:.45em 0}.plain-text p{margin:0 0 1em}.plain-text h3{font:700 19px/1.3 Georgia,serif;margin:1.5em 0 .5em}</style>
+<section class="plain-text" style="position:relative;z-index:3;margin:0;padding:28px 20px 36px;background:#f7f3e8;color:#15120e;font:17px/1.55 Georgia,'Times New Roman',serif">
+<div style="max-width:46em;margin:0 auto">
+<h2 style="font:700 22px/1.3 Georgia,serif;margin:0 0 6px">{{ plain_seo.title | default: page.title }}, in plain text</h2>
+<p style="margin:0 0 18px">This page is drawn with JavaScript. Here is everything on it as text. There is also a <a style="color:inherit" href="{{ classic_url | relative_url }}">classic version of this page</a>.</p>
+{{ plain_md | markdownify }}
+</div>
+</section>
+</noscript>
+{%- endif -%}

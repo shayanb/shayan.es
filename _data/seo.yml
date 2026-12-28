@@ -1,0 +1,134 @@
+# Search and link-preview words for every page, in one place.
+# _includes/seo/meta.html reads this for the <title>, the description, the preview picture and the
+# structured data of a page. Classic pages (/classic/...) use the entry of their new page.
+#
+# For each page (the key is the page's address):
+#   title        the page's part of the browser title ("<title> | Shayan Eskandari")
+#   full_title   use instead of title when the whole browser title should be exactly this
+#   description  one or two sentences, at most about 155 characters (search results and link previews)
+#   image        the 1200 x 630 preview picture. Made by assets/og/_tools/make_og.py from "card" below.
+#   card         the words drawn on the preview picture: kicker (small label), title, line (one sentence),
+#                and stickers (up to four file names from assets/lid/img, without .webp)
+#   schema       the schema.org type of the page (WebPage, ProfilePage, CollectionPage, ContactPage)
+#   data         which list the page shows, for its structured data (see _includes/seo/ld/)
+#   text         the page's plain-text version (/<text>.md), made from the YAML by _includes/text/
+#
+# A page that is not listed here still works: it falls back to its own front matter and to the site's
+# description and default picture.
+
+default_image: /assets/og/home.jpg
+image_width: 1200
+image_height: 630
+
+# Used in the structured data about Shayan on every page (schema.org Person).
+person:
+  description: "Security researcher, human-centered technologist, and educator. Building a safer digital world at the intersection of technology and humanity."
+  knows_about:
+    - Blockchain Security
+    - Smart Contract Auditing
+    - Cybersecurity
+    - Human-Centered Technology
+    - Web3
+    - Ethereum Staking
+    - Anti Censorship
+    - Privacy Tools
+    - AI-Driven Development
+    - DeFi Security
+    - Responsible Technology
+    - Blockchain Education
+    - Zero-Knowledge Proofs
+    - Digital Identity
+
+pages:
+  "/":
+    full_title: "Shayan Eskandari | Security Researcher, Educator & Human-Centered Technologist"
+    description: "Security researcher, educator and human-centered technologist: 50+ smart contract audits, blockchain research and teaching at Nova SBE, and tools like MoaV."
+    image: /assets/og/home.jpg
+    card: { kicker: "Hello", title: "Shayan Eskandari", line: "Security researcher, educator and human-centered technologist.", stickers: [me, phd, kind, breaking] }
+    schema: WebPage
+  "/about/":
+    title: "About"
+    description: "Security researcher (“hacker”), technologist and educator. PhD from Concordia University, post-doctoral fellow and adjunct assistant professor at Nova SBE."
+    image: /assets/og/about.jpg
+    card: { kicker: "About", title: "A talent for breaking things", line: "Security researcher (“hacker”), educator, human-centered technologist.", stickers: [me, kind, truth] }
+    schema: ProfilePage
+    text: about
+  "/career/":
+    title: "Experience"
+    description: "Career of Shayan Eskandari: Bitaccess, ConsenSys Diligence, CTO of Ether Capital, Head of Security at Puffer Finance, co-founder of Creed and Rebellion, Nova SBE."
+    image: /assets/og/career.jpg
+    card: { kicker: "Experience", title: "My working life, drawn as a transit map", line: "Bitaccess, ConsenSys Diligence, Ether Capital, Puffer Finance, Nova SBE.", stickers: [alien, puffer, breaking] }
+    schema: ProfilePage
+    text: career
+  "/audits/":
+    title: "Security Reviews & Audits"
+    description: "A selected list of security reviews and public audits Shayan Eskandari worked on: smart contract and DeFi reviews, most with links to the public reports."
+    image: /assets/og/audits.jpg
+    card: { kicker: "Audits", title: "Security Reviews", line: "A selected list of security reviews and public audits.", stickers: [breaking, winner, legions] }
+    schema: CollectionPage
+    data: audits
+    text: audits
+  "/scholar/":
+    title: "Publications & Research"
+    description: "Research publications, theses and peer review by Shayan Eskandari: blockchain security, front-running, oracles, cryptojacking and Bitcoin usability."
+    image: /assets/og/scholar.jpg
+    card: { kicker: "Publications", title: "Collected Papers", line: "Research publications, theses and peer review.", stickers: [phd] }
+    schema: CollectionPage
+    text: scholar
+  "/teaching/":
+    title: "Teaching"
+    description: "University courses and academies taught by Shayan Eskandari: Blockchain Fundamentals at Nova SBE, the Blockchain Academy, and CoinIran Academy courses in Farsi."
+    image: /assets/og/teaching.jpg
+    card: { kicker: "Teaching", title: "Teaching", line: "Blockchain Fundamentals at Nova SBE and the Blockchain Academy.", stickers: [coiniran, phd] }
+    schema: CollectionPage
+    data: teaching
+    text: teaching
+  "/projects/":
+    title: "Projects"
+    description: "Tools, protocols and experiments Shayan Eskandari built or helped build, including MoaV, a multi-protocol internet censorship circumvention stack."
+    image: /assets/og/projects.jpg
+    card: { kicker: "Projects", title: "A drawer of blueprints", line: "Tools, protocols and experiments I built or helped build.", stickers: [moav, legions, unchained] }
+    schema: CollectionPage
+    data: projects
+    text: projects
+  "/apps/":
+    title: "Apps"
+    description: "Apps built by Shayan Eskandari, including Nedagram (transfer text over sound), MoaV Deploy, PadSnap and ethduties."
+    image: /assets/og/apps.jpg
+    card: { kicker: "Apps", title: "The apps I built live in this laptop", line: "Nedagram, MoaV Deploy, PadSnap, ethduties and more.", stickers: [nedagram, moav, padsnap, ethduties] }
+    schema: CollectionPage
+    data: apps
+    text: apps
+  "/talks/":
+    title: "Talks & Lectures"
+    description: "Conference talks, academic lectures, workshops and panels by Shayan Eskandari, with videos and slides, plus hackathons and conferences."
+    image: /assets/og/talks.jpg
+    card: { kicker: "Talks", title: "On tour", line: "Conference talks, lectures, workshops and panels.", stickers: [merge, breaking, unchained] }
+    schema: CollectionPage
+    data: talks
+    text: talks
+  "/podcasts/":
+    title: "Podcasts"
+    description: "Shir Ya Khat, the Persian-language blockchain and cryptocurrency podcast I started and host, C4 LIVE, and a handful of guest spots on other people's shows."
+    image: /assets/og/podcasts.jpg
+    card: { kicker: "Podcasts", title: "Podcasts on one dial", line: "Shir Ya Khat, C4 LIVE and guest spots on other people's shows.", stickers: [shiryakhat] }
+    schema: CollectionPage
+    data: podcasts
+    text: podcasts
+  "/art/":
+    title: "Art"
+    description: "Video art, mixed media, swag and sticker designs by Shayan Eskandari, exploring the intersection of technology and human creativity."
+    image: /assets/og/art.jpg
+    card: { kicker: "Art", title: "Artistic works", line: "Video art, mixed media, swag and sticker designs.", stickers: [skull, truth, cute, kind] }
+    schema: CollectionPage
+    text: art
+  "/connect/":
+    title: "Connect"
+    description: "Get in touch with Shayan Eskandari about security research, collaboration, speaking or consulting, by email or across the web."
+    image: /assets/og/connect.jpg
+    card: { kicker: "Connect", title: "Let's Connect", line: "Find me across the web and get in touch.", stickers: [me, kind] }
+    schema: ContactPage
+    text: connect
+  "/404.html":
+    title: "Page not found"
+    description: "Page not found. There is a game of Crypto Space Invaders here instead."

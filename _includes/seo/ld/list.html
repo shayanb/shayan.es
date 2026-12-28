@@ -1,0 +1,76 @@
+{%- comment -%}
+  The page's own list as schema.org data, built from the YAML in _data/index/.
+  include.kind: audits | teaching | projects | apps | talks | podcasts  (set per page in _data/seo.yml, "data").
+  Types are chosen so that nothing claims more than the data says: a review lists Shayan as contributor
+  (the report's publisher is the audit firm), a course names him instructor only where his role says so.
+{%- endcomment -%}
+{%- assign pid = site.url | append: '/#person' -%}
+{
+  "@type": "ItemList",
+  "@id": "{{ page_url }}#list",
+  "itemListElement": [
+{%- if include.kind == 'audits' -%}
+  {%- assign rows = site.data.index.audits | reverse -%}
+  {%- for a in rows %}
+    { "@type": "ListItem", "position": {{ forloop.index }}, "item": {
+      "@type": "CreativeWork", "genre": "Security review", "name": {{ a.title | strip | jsonify }},
+      "about": { "@type": "Organization", "name": {{ a.project | strip | jsonify }}{% if a.project-url and a.project-url != '' %}, "url": {{ a.project-url | jsonify }}{% endif %} },
+      "datePublished": "{{ a.year | replace: '/', '-' }}"{% if a.url and a.url != '' %},
+      "url": {{ a.url | jsonify }}{% endif %},
+      "contributor": { "@id": "{{ pid }}" } } }{% unless forloop.last %},{% endunless %}
+  {%- endfor -%}
+{%- elsif include.kind == 'teaching' -%}
+  {%- for t in site.data.index.teaching %}
+    { "@type": "ListItem", "position": {{ forloop.index }}, "item": {
+      "@type": "Course", "name": {{ t.name | jsonify }},
+      "description": {{ t.descr | strip_html | normalize_whitespace | truncate: 400 | jsonify }},
+      "provider": { "@type": "Organization", "name": {{ t.institution | jsonify }}{% if t.institution_website %}, "url": {{ t.institution_website | jsonify }}{% endif %} }{% if t.level %},
+      "educationalLevel": {{ t.level | jsonify }}{% endif %}{% if t.website %},
+      "url": {{ t.website | jsonify }}{% endif %},
+      "hasCourseInstance": { "@type": "CourseInstance", "name": {{ t.term | default: t.year | jsonify }}, "courseMode": "{% if t.online %}online{% else %}onsite{% endif %}"{% if t.location %}, "location": { "@type": "Place", "name": {{ t.location | jsonify }} }{% endif %}{% if t.role contains 'Instructor' or t.role contains 'Lecturer' %}, "instructor": { "@id": "{{ pid }}" }{% else %}, "contributor": { "@id": "{{ pid }}" }{% endif %} } } }{% unless forloop.last %},{% endunless %}
+  {%- endfor -%}
+{%- elsif include.kind == 'projects' -%}
+  {%- assign rows = site.data.index.projects | sort: 'priority' -%}
+  {%- for p in rows %}
+    { "@type": "ListItem", "position": {{ forloop.index }}, "item": {
+      "@type": "SoftwareSourceCode", "name": {{ p.name | jsonify }},
+      "description": {{ p.descr | strip_html | normalize_whitespace | truncate: 400 | jsonify }}{% if p.github and p.github != '' %},
+      "codeRepository": {{ p.github | jsonify }}{% endif %}{% if p.website and p.website != '' %},
+      "url": {{ p.website | jsonify }}{% endif %}{% if p.year %},
+      "dateCreated": "{{ p.start_year | default: p.year }}"{% endif %},
+      "contributor": { "@id": "{{ pid }}" } } }{% unless forloop.last %},{% endunless %}
+  {%- endfor -%}
+{%- elsif include.kind == 'apps' -%}
+  {%- for p in site.data.index.apps %}
+    { "@type": "ListItem", "position": {{ forloop.index }}, "item": {
+      "@type": "{% if p.github and p.github != '' %}SoftwareSourceCode{% else %}CreativeWork{% endif %}", "name": {{ p.name | jsonify }},
+      "description": {{ p.description | default: p.short_description | strip_html | normalize_whitespace | truncate: 400 | jsonify }}{% if p.github and p.github != '' %},
+      "codeRepository": {{ p.github | jsonify }}{% endif %}{% if p.website and p.website != '' %},
+      "url": {{ p.website | jsonify }}{% endif %}{% if p.year %},
+      "dateCreated": "{{ p.year }}"{% endif %},
+      "contributor": { "@id": "{{ pid }}" } } }{% unless forloop.last %},{% endunless %}
+  {%- endfor -%}
+{%- elsif include.kind == 'talks' -%}
+  {%- for t in site.data.index.lectures %}
+    {%- assign link = t.youtube | default: t.website | default: t.slides -%}
+    { "@type": "ListItem", "position": {{ forloop.index }}, "item": {
+      "@type": "CreativeWork", "genre": {{ t.type | default: 'talk' | capitalize | jsonify }}, "name": {{ t.name | jsonify }}{% if t.descr %},
+      "description": {{ t.descr | strip_html | normalize_whitespace | truncate: 400 | jsonify }}{% endif %},
+      "dateCreated": "{{ t.year }}"{% if t.location %},
+      "locationCreated": { "@type": "Place", "name": {{ t.location | jsonify }} }{% endif %}{% if link and link != '' %},
+      "url": {{ link | jsonify }}{% endif %},
+      "{% if t.type == 'panel' %}contributor{% else %}author{% endif %}": { "@id": "{{ pid }}" } } }{% unless forloop.last %},{% endunless %}
+  {%- endfor -%}
+{%- elsif include.kind == 'podcasts' -%}
+  {%- for e in site.data.index.podcasts %}
+    {%- assign link = e.youtube_link | default: e.spotify_link | default: e.apple_podcast | default: e.soundcloud -%}
+    { "@type": "ListItem", "position": {{ forloop.index }}, "item": {
+      "@type": "PodcastEpisode", "name": {{ e.title | jsonify }},
+      "description": {{ e.description | strip_html | normalize_whitespace | truncate: 240 | jsonify }},
+      "datePublished": {{ e.date | jsonify }}{% if link and link != '' %},
+      "url": {{ link | jsonify }}{% endif %},
+      "partOfSeries": { "@type": "PodcastSeries", "name": {{ e.channel | jsonify }}{% if e.channel_url %}, "url": {{ e.channel_url | jsonify }}{% endif %} } } }{% unless forloop.last %},{% endunless %}
+  {%- endfor -%}
+{%- endif %}
+  ]
+}
