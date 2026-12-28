@@ -109,7 +109,7 @@ pages:
     text: talks
   "/podcasts/":
     title: "Podcasts"
-    description: "Shir Ya Khat, the Persian-language blockchain and cryptocurrency podcast I started and host, C4 LIVE, and a handful of guest spots on other people's shows."
+    description: "Shir Ya Khat, the Persian-language blockchain and cryptocurrency podcast Shayan Eskandari started and hosts, C4 LIVE, and guest spots on other people's shows."
     image: /assets/og/podcasts.jpg
     card: { kicker: "Podcasts", title: "Podcasts on one dial", line: "Shir Ya Khat, C4 LIVE and guest spots on other people's shows.", stickers: [shiryakhat] }
     schema: CollectionPage
