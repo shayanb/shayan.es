@@ -11,6 +11,11 @@ sitemap: false
 > {{ site.data.seo.person.description }}
 
 This file is generated from the same data as <{{ site.url }}/>. The short guide is <{{ site.url }}/llms.txt>.
+{% if site.data.services.services.size > 0 %}
+## What Shayan can be hired for
+
+{% include text/services.md voice='third' %}
+{% endif %}
 {% assign order = '/about/,/career/,/audits/,/scholar/,/teaching/,/projects/,/apps/,/talks/,/podcasts/,/art/,/connect/' | split: ',' %}
 {% for url in order %}{% assign s = site.data.seo.pages[url] %}{% if s.text %}
 ## {{ s.title }}

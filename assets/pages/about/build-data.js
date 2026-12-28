@@ -1,7 +1,7 @@
 // Teardown: turns the site's YAML into window.ABOUT, the one object teardown.js reads.
 //
 // about.html hands over the raw data through Jekyll:
-//   window.SITE_DATA = { about: _data/index/about.yml, skills: _data/index/skills.yml, owner: { name, job } from _config.yml }
+//   window.SITE_DATA = { about: _data/index/about.yml, skills: _data/index/skills.yml, services: _data/services.yml, owner: { name, job } from _config.yml }
 //   window.PAGE      = { assets: this folder's address, site: the site's base address ("" at the root) }
 //   window.ABOUT_IMG = img-manifest.js: portrait path in the YAML -> its optimised copy and printed plates in img/
 //
@@ -154,6 +154,20 @@
     });
     if (items.length) { var e = { items: items }; put(e, 'title', html(g.title)); groups.push(e); }
   });
+  // one more group: what Shayan can be hired for, from _data/services.yml (name -> title, summary -> text),
+  // closed by the line that says how to get in touch
+  var sv = RAW.services;
+  if (isMap(sv)) {
+    var sitems = [];
+    asList(sv.services).forEach(function (it) {
+      if (!isMap(it) || !(it.name || it.summary)) return;
+      var e = {}; put(e, 'title', html(it.name)); put(e, 'text', html(it.summary)); sitems.push(e);
+    });
+    if (sitems.length) {
+      if (sv.contact_text) { var c2 = {}; put(c2, 'title', html('Get in touch')); put(c2, 'text', html(sv.contact_url ? '<a href="' + sv.contact_url + '">' + sv.contact_text + '</a>' : sv.contact_text)); sitems.push(c2); }
+      var ge = { items: sitems }; put(ge, 'title', html(sv.title || 'Work with me')); groups.push(ge);
+    }
+  }
   put(out, 'groups', groups);
 
   var c = ab.contact;

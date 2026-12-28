@@ -18,3 +18,8 @@
 - **{{ i.title }}:** {{ i.text }}
 {% endfor %}
 {% endfor %}
+{% if site.data.services.services.size > 0 %}
+### {{ site.data.services.title }}
+
+{% include text/services.md %}
+{% endif %}

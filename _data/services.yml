@@ -1,0 +1,99 @@
+# What Shayan can be hired for. One list, shown in four places:
+#   the About page (a group of its own, new and classic), /llms.txt and /llms-full.txt (for AI assistants),
+#   /about.md, and the structured data of every page (schema.org "makesOffer").
+# Add, change or remove a service here and all of them follow.
+#
+# Rules for this file: every line must be true and already shown somewhere on the site (the "source" comment
+# says where). No rates, availability or company names until they are decided.
+#
+# name      the service, a few words
+# summary   one sentence, no "I" and no "he", so it reads right on the About page and in llms.txt
+# evidence  short facts that back it (shown in llms.txt, llms-full.txt and /about.md); link is optional
+
+title: "Work with me"
+intro: "Alongside research and teaching, I take on consulting work in these areas."
+contact_text: "Write to me@shayan.es, or pick “Consulting Inquiry” on the Connect page."
+contact_url: /connect/
+
+services:
+  - id: security-reviews
+    name: "Security reviews and smart contract audits"
+    summary: "Security code review and audits of smart contracts, DeFi protocols and Web3 systems."
+    evidence:
+      # source: careers.yml (ConsenSys Diligence)
+      - text: "Audited 50+ smart contract protocols as security engineer and lead auditor at ConsenSys Diligence (2018 to 2021)"
+        link: /career/
+      # source: careers.yml (Creed)
+      - text: "Security reviews for 20+ DeFi projects as co-founder and security auditor at Creed (2024 to 2025)"
+      # source: audits.yml
+      - text: "A selected list of reviews, most with a link to the public report"
+        link: /audits/
+      # source: careers.yml (Puffer Finance), lid.yml
+      - text: "Head of Security at Puffer Finance through its mainnet launch (2023 to 2024)"
+      # source: publications.yml
+      - text: "Peer-reviewed research on front-running, oracle manipulation and the ERC20 multiple withdrawal attack"
+        link: /scholar/
+      # source: projects.yml (security_tool), cve.yml
+      - text: "Security tooling: Legions (EVM node security toolkit), Smart Contract VulnDB, contributor to the Ethereum Smart Contract Security Best Practices; CVE-2018-1000023"
+
+  - id: architecture
+    name: "Software and security architecture design"
+    summary: "Architecture design and review for blockchain and security-critical systems: decentralized system design, staking infrastructure, wallets and authentication."
+    evidence:
+      # source: careers.yml (Ether Capital)
+      - text: "Chief Technology Officer of Ether Capital, a publicly traded Ethereum company (2021 to 2023): built the technical team and institutional-grade Ethereum staking infrastructure, scaled to $100M+ TVL"
+        link: /career/
+      # source: careers.yml (Puffer Finance)
+      - text: "At Puffer Finance: designed and implemented the security frameworks for a liquid staking protocol, its validator infrastructure and smart contract deployments"
+      # source: careers.yml (Rebellion)
+      - text: "Co-founder of Rebellion (2025 to 2026): built AuthenSee, a zero-knowledge-proof-based authentication system"
+      # source: careers.yml (Bitaccess)
+      - text: "At Bitaccess (2015 to 2018): enterprise cloud wallet platform that processed more than $1B of Bitcoin transactions by 2022, and firmware deployed on 1000+ Bitcoin ATMs"
+
+  - id: anti-censorship
+    name: "Human-centric anti-censorship and circumvention tools"
+    summary: "Design and build of censorship circumvention and resilient communication tools that people can deploy and use without being experts."
+    evidence:
+      # source: projects.yml (MoaV)
+      - text: "MoaV (Mother of All VPNs): a multi-protocol internet censorship circumvention stack. One command turns a cheap VPS or a Raspberry Pi into a node running 16+ circumvention protocols"
+        link: https://moav.sh/
+      # source: apps.yml (MoaV Deploy)
+      - text: "MoaV Deploy: an iOS and Android app to install and manage your own MoaV server from your phone"
+      # source: apps.yml (Nedagram), lid.yml
+      - text: "Nedagram: sends text as sound over a phone call when the internet is gone"
+      # source: lectures.yml
+      - text: "Talks on MoaV and Iran's internet shutdowns at Devcon 8 (Mumbai), DappCon (Berlin) and the Ethereum Cypherpunk Congress, 2026"
+        link: /talks/
+      # source: education.yml, publications.yml
+      - text: "Usability research since the master's thesis, “Real-world Deployability and Usability of Bitcoin” (2015)"
+
+  - id: risk
+    name: "Web3 risk assessment and security programs"
+    summary: "Risk assessments and security programs for Web3 teams: frameworks, operational security and incident response."
+    evidence:
+      # source: projects.yml (Creed Web3 Risk Assessment Framework)
+      - text: "Creed Web3 Risk Assessment Framework: built on NIST CSF v2.0, with 106 security controls and a 6-tier maturity model"
+        link: https://web3risk.thecreed.xyz/
+      # source: careers.yml (Puffer Finance)
+      - text: "At Puffer Finance: incident response and recovery, security and development best practices"
+      # source: careers.yml (Ether Capital)
+      - text: "At Ether Capital: operational security (OpSec) for Ethereum staking"
+
+  - id: teaching
+    name: "Teaching, workshops and training"
+    summary: "Courses and workshops on blockchain and smart contract security, for universities and open academies, in English and Farsi."
+    evidence:
+      # source: teaching.yml
+      - text: "Blockchain Fundamentals in the Nova SBE Master's in Management program; instructor in both editions of the Blockchain Academy (Nova SBE and Universidade da Beira Interior, 2026)"
+        link: /teaching/
+      - text: "Two smart contract courses for CoinIran Academy, in Farsi (2021 to 2023)"
+
+  - id: speaking
+    name: "Talks, panels and podcasts"
+    summary: "Conference talks, workshops, panels and podcast conversations on smart contract security, front-running, staking and censorship resistance."
+    evidence:
+      # source: lectures.yml, podcasts.yml, nonprofit.yml
+      - text: "Talks, panels and workshops since 2015, including Devcon, the Blockchain Village at DEF CON 27, Financial Cryptography and the Stanford Blockchain Conference"
+        link: /talks/
+      - text: "Founder and host of Shir Ya Khat, a Persian-language blockchain podcast"
+        link: /podcasts/

@@ -95,6 +95,22 @@ keywords: ["Shayan Eskandari", "blockchain security", "smart contract auditing",
       </div>
     </section>
 
+    {% if site.data.services.services.size > 0 %}
+    <section class="values-section">
+      <h2>{{ site.data.services.title }}</h2>
+      <p>{{ site.data.services.intro }}</p>
+      <div class="values-grid">
+        {% for s in site.data.services.services %}
+        <div class="value-item">
+          <h3>{{ s.name }}</h3>
+          <p>{{ s.summary }}</p>
+        </div>
+        {% endfor %}
+      </div>
+      <p><a href="{{ site.data.services.contact_url }}">{{ site.data.services.contact_text }}</a></p>
+    </section>
+    {% endif %}
+
     <section class="values-section">
       <h2>What Drives Me</h2>
       <div class="values-grid">

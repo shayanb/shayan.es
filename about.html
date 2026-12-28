@@ -122,6 +122,7 @@ window.PAGE = { assets: "{{ '/assets/pages/about/' | relative_url }}", site: "{{
 window.SITE_DATA = {
   about: {{ site.data.index.about | jsonify }},
   skills: {{ site.data.index.skills | jsonify }},
+  services: {{ site.data.services | jsonify }},
   owner: { name: {{ site.owner.name | jsonify }}, job: {{ site.owner.job | jsonify }} }
 };
 </script>

@@ -58,6 +58,9 @@
         { "@type": "EducationalOccupationalCredential", "credentialCategory": "degree", "name": {{ e.name | append: ', ' | append: e.department | jsonify }}, "recognizedBy": { "@type": "CollegeOrUniversity", "name": {{ e.University | default: e.university | jsonify }} }{% if e.descr %}, "description": {{ e.descr | strip_html | jsonify }}{% endif %} }{% unless forloop.last %},{% endunless %}{% endfor %}
       ],{% endif %}
       {% if site.data.index.awards.size > 0 %}"award": {{ site.data.index.awards | map: 'name' | jsonify }},{% endif %}
+      {% if site.data.services.services.size > 0 %}"makesOffer": [{% for s in site.data.services.services %}
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": {{ s.name | jsonify }}, "description": {{ s.summary | jsonify }}, "serviceType": {{ s.name | jsonify }}, "provider": { "@id": "{{ person_id }}" }, "url": "{{ site.url }}{{ site.data.services.contact_url }}" } }{% unless forloop.last %},{% endunless %}{% endfor %}
+      ],{% endif %}
       "knowsAbout": {{ site.data.seo.person.knows_about | jsonify }},
       "sameAs": {{ same | jsonify }}
     },
