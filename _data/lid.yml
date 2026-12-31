@@ -42,7 +42,7 @@ chapters:
       - { label: "Full career", url: "/career/" }
   - kicker: "Scholar"
     title: "My friend has a PhD"
-    text: "On blockchain’s technical nuances and their unforeseen consequences: front-running, oracles, cryptojacking. Now a post-doctoral fellow and adjunct professor at Nova SBE."
+    text: "On blockchain’s technical nuances and their unforeseen consequences: front-running, oracles, cryptojacking. Now an adjunct professor and post-doctoral fellow at Nova SBE."
     links:
       - { label: "Publications", url: "/scholar/" }
       - { label: "Teaching", url: "/teaching/" }
@@ -89,10 +89,10 @@ stickers:
     link_url: "/about/"
   logo:
     title: "shayan.es"
-    note: "The site’s mark. This page is a sketch for its next homepage."
+    note: "The site’s mark. It is also the small square in your browser tab."
   me:
     title: "That’s me"
-    note: "Post-doctoral fellow and adjunct professor at Nova SBE. PhD from Concordia University."
+    note: "Adjunct professor and post-doctoral fellow at Nova SBE. PhD from Concordia University."
     link_label: "About me"
     link_url: "/about/"
   # break
@@ -271,7 +271,7 @@ stickers:
     link_url: "https://padsnap.app"
   kind:
     title: "Be kind cause we all die"
-    note: "One of my own sticker designs."
+    note: "One of my own sticker designs. My take on life, with some dark humour."
     link_label: "Art and stickers"
     link_url: "/art/"
   film:
@@ -287,12 +287,12 @@ stickers:
   # loose
   truth:
     title: "Truth"
-    note: "One of my own sticker designs."
+    note: "Another of my own designs, from the introspective end of the collection."
     link_label: "Art and stickers"
     link_url: "/art/"
   cute:
     title: "Temporary tattoo"
-    note: "Also one of mine."
+    note: "One of my temporary tattoo designs. This is the cute one; the satirical one is on the Art page."
     link_label: "Art and stickers"
     link_url: "/art/"
   fragile:
@@ -300,10 +300,10 @@ stickers:
     note: "Every lid has one."
   star:
     title: "A star"
-    note: "Every lid has a few of these."
+    note: "A gold star, for scrolling this far."
   bolt:
     title: "A bolt"
-    note: "Every lid has a few of these."
+    note: "Filler. Every lid has some."
   smile:
     title: "A smile"
     note: "Be kind."

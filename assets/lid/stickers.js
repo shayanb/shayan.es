@@ -151,8 +151,8 @@ function buildStickers(I, pubCount = 13) {
   }), 'Hello', 'Shayan Eskandari: security researcher, educator and human-centered technologist.', L('About me', '/about/'), { T: 640, rot: 5, fin: [0, 0, 0, 1.4] });
   add('hct', 0, 330, T => tape(chars('HUMAN-CENTERED TECH'), T, BLU), 'Human-centered technologist', 'As we build the future, it has to serve human flourishing rather than diminish it.', L('About me', '/about/'), { rot: 8, fin: [0, 0, 0, .8] });
   add('hacker', 0, 250, T => word(['“hacker”'], T, { fill: YEL }), '“Hacker”', 'Security researcher is the job title. This is the short form.', L('About me', '/about/'));
-  add('logo', 0, 120, T => plate(200, 200, T, { r: .16, fill: '#fff', border: .06 }, (c, w, h) => contain(c, I.logo, 10, 10, w - 20, h - 20)), 'shayan.es', 'The site’s mark. This page is a sketch for its next homepage.', null, { T: 256 });
-  add('me', 0, 180, T => plate(300, 300, T, { shape: 'circle', border: .05 }, (c, w, h) => cover(c, I.me, w, h)), 'That’s me', 'Post-doctoral fellow and adjunct professor at Nova SBE. PhD from Concordia University.', L('About me', '/about/'));
+  add('logo', 0, 120, T => plate(200, 200, T, { r: .16, fill: '#fff', border: .06 }, (c, w, h) => contain(c, I.logo, 10, 10, w - 20, h - 20)), 'shayan.es', 'The site’s mark. It is also the small square in your browser tab.', null, { T: 256 });
+  add('me', 0, 180, T => plate(300, 300, T, { shape: 'circle', border: .05 }, (c, w, h) => cover(c, I.me, w, h)), 'That’s me', 'Adjunct professor and post-doctoral fellow at Nova SBE. PhD from Concordia University.', L('About me', '/about/'));
 
   // ---------- break
   add('radio', 1, 290, T => plate(420, 300, T, { r: .13, fill: ORG, border: .04 }, (c, w, h) => {
@@ -234,7 +234,7 @@ function buildStickers(I, pubCount = 13) {
     ring(c, 'PEER-REVIEWED • PUBLICATIONS • ', w / 2, h / 2, w / 2 - 28, F.mono(22), '#fff');
     text(c, String(pubCount), w / 2, h / 2 + 8, F.cond(150), '#fff', 'center', 'middle');
   }), pubCount + ' publications', 'On front-running, oracles, cryptojacking, key management and auditing cryptoassets.', L('Google Scholar and papers', '/scholar/'));
-  add('verify', 5, 290, T => word(['don’t trust.', 'verify.'], T, { fill: ['#fff', '#8fb0ff'], stroke: NAVY }), 'Don’t trust, verify', 'A 2023 talk on staking. The rest of my talks, workshops and podcasts are on one page.', L('Talks and media', '/talks/'));
+  add('verify', 5, 290, T => word(['don’t trust.', 'verify.'], T, { fill: ['#fff', '#8fb0ff'], stroke: NAVY }), 'Don’t trust, verify', 'A 2023 talk on staking. The rest of my talks and workshops are on one page.', L('Talks and media', '/talks/'));
   add('academy', 5, 300, T => plate(460, 180, T, { r: .12, fill: GRN, border: .05 }, (c, w, h) => {
     text(c, 'BLOCKCHAIN', 24, 74, F.cond(76), INK, 'left'); text(c, 'ACADEMY', 24, 136, F.cond(76), '#fff', 'left');
     text(c, 'Nova SBE', w - 22, 62, F.mono(21, 500), INK, 'right'); text(c, 'BLOCKCHAIN.PT', w - 22, 132, F.mono(17, 400), INK, 'right');
@@ -259,7 +259,7 @@ function buildStickers(I, pubCount = 13) {
   }), 'EtherTrip', 'A psychedelic trip through the Ethereum blockchain, with live 3D and synthesized sound.', L('ethertrip.me', 'https://ethertrip.me'), { fin: [0, .3, .3, 1] });
   add('duties', 7, 170, T => cutout(I.ethduties, T, .03), 'ethduties', 'Shows an Ethereum validator its upcoming duties, so maintenance can wait for a quiet slot.', L('ethduti.es', 'https://ethduti.es/'));
   add('pad', 7, 150, T => cutout(I.padsnap, T, .035), 'PadSnap', 'Pads photos to fit Instagram without cropping them.', L('padsnap.app', 'https://padsnap.app'));
-  add('kind', 7, 270, T => cutout(I.kind, T), 'Be kind cause we all die', 'One of my own sticker designs.', L('Art and stickers', '/art/'), { T: 512 });
+  add('kind', 7, 270, T => cutout(I.kind, T), 'Be kind cause we all die', 'One of my own sticker designs. My take on life, with some dark humour.', L('Art and stickers', '/art/'), { T: 512 });
   add('film', 7, 300, T => plate(460, 220, T, { r: .08, fill: INK, border: .035 }, (c, w, h) => {
     c.fillStyle = '#f4efe2'; for (let i = 0; i < 9; i++) { c.beginPath(); c.roundRect(16 + i * 48, 12, 26, 20, 4); c.roundRect(16 + i * 48, h - 32, 26, 20, 4); c.fill(); }
     const g = c.createLinearGradient(0, 44, 0, h - 44); g.addColorStop(0, '#ff8a1f'); g.addColorStop(.6, '#ff4f6d'); g.addColorStop(1, '#4b1d6b'); c.fillStyle = g; c.beginPath(); c.roundRect(18, 44, w - 36, h - 88, 8); c.fill();
@@ -270,13 +270,13 @@ function buildStickers(I, pubCount = 13) {
 
   // ---------- loose ones, scattered over the whole lid at the end
   const loose = (id, w, art, title, note, link, o) => add(id, 'x', w, art, title, note, link, Object.assign({ rot: 22, T: 256 }, o));
-  loose('truth', 190, T => cutout(I.truth, T), 'Truth', 'One of my own sticker designs.', L('Art and stickers', '/art/'), { T: 384, fin: [.3, 0, 1, 1] });
-  loose('cute', 180, T => cutout(I.cute, T), 'Temporary tattoo', 'Also one of mine.', L('Art and stickers', '/art/'), { T: 384 });
+  loose('truth', 190, T => cutout(I.truth, T), 'Truth', 'Another of my own designs, from the introspective end of the collection.', L('Art and stickers', '/art/'), { T: 384, fin: [.3, 0, 1, 1] });
+  loose('cute', 180, T => cutout(I.cute, T), 'Temporary tattoo', 'One of my temporary tattoo designs. This is the cute one; the satirical one is on the Art page.', L('Art and stickers', '/art/'), { T: 384 });
   loose('fragile', 190, T => plate(380, 150, T, { r: .08, fill: '#fff', border: .0 }, (c, w, h) => {
     c.strokeStyle = RED; c.lineWidth = 10; c.strokeRect(9, 9, w - 18, h - 18); text(c, 'FRAGILE', w / 2, 104, F.cond(104), RED);
   }), 'Fragile', 'Every lid has one.', null);
-  loose('star', 100, T => plate(200, 200, T, { shape: 'star', fill: YEL, border: .09 }), 'A star', 'Every lid has a few of these.', null, { fin: [0, .8, .8, 1] });
-  loose('bolt', 90, T => plate(170, 240, T, { shape: 'bolt', fill: BLU, border: .08 }), 'A bolt', 'Every lid has a few of these.', null, { fin: [0, .5, .6, 1] });
+  loose('star', 100, T => plate(200, 200, T, { shape: 'star', fill: YEL, border: .09 }), 'A star', 'A gold star, for scrolling this far.', null, { fin: [0, .8, .8, 1] });
+  loose('bolt', 90, T => plate(170, 240, T, { shape: 'bolt', fill: BLU, border: .08 }), 'A bolt', 'Filler. Every lid has some.', null, { fin: [0, .5, .6, 1] });
   loose('smile', 100, T => plate(200, 200, T, { shape: 'circle', fill: PNK, border: .07 }, (c, w, h) => {
     c.fillStyle = INK; c.beginPath(); c.arc(w * .34, h * .4, 11, 0, TAU); c.arc(w * .66, h * .4, 11, 0, TAU); c.fill();
     c.strokeStyle = INK; c.lineWidth = 10; c.lineCap = 'round'; c.beginPath(); c.arc(w / 2, h * .5, w * .26, .15 * Math.PI, .85 * Math.PI); c.stroke();
