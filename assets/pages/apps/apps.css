@@ -302,7 +302,6 @@ a.tape:hover,button.tape:hover{background-color:var(--tape-hot)}
 #foot .mail{font:500 15px/1.4 var(--mono)}
 #foot .mail a{text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:.25em}
 #foot .small{font:400 12.5px/1.5 var(--mono);opacity:.6}
-noscript p{position:relative;z-index:60;margin:0;padding:14px 18px;background:#fff7c9;color:#17140f}
 
 /* ---- phone layout: the screen is the whole viewport, windows become sheets ---- */
 @media(max-width:899px){

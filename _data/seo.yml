@@ -48,7 +48,7 @@ pages:
     schema: WebPage
   "/about/":
     title: "About"
-    description: "Security researcher (“hacker”), technologist and educator. PhD from Concordia University, post-doctoral fellow and adjunct assistant professor at Nova SBE."
+    description: "Security researcher (“hacker”), technologist and educator. PhD from Concordia University, adjunct assistant professor and post-doctoral fellow at Nova SBE."
     image: /assets/og/about.jpg
     card: { kicker: "About", title: "A talent for breaking things", line: "Security researcher (“hacker”), educator, human-centered technologist.", stickers: [me, kind, truth] }
     schema: ProfilePage

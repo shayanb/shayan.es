@@ -202,7 +202,6 @@ h2 .n{font-variant-numeric:lining-nums}
 #thread[hidden]{display:none}
 #thread b{font-weight:700;font-style:italic}
 #thread button{background:none;border:0;cursor:pointer;min-height:44px;padding:0 10px;font-variant-caps:all-small-caps;letter-spacing:.07em;font-size:17px;text-decoration:underline;text-underline-offset:.18em;white-space:nowrap}
-noscript p{max-width:34em;margin:1em auto;padding:0 20px}
 
 /* ---- the shared scroll cue (kit/scrollcue.html), lifted clear of the running head on small screens ---- */
 .cue{position:fixed;z-index:48;left:50%;bottom:var(--cue-bottom,calc(18px + env(safe-area-inset-bottom,0px)));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;

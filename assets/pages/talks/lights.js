@@ -52,7 +52,8 @@ window.Lights = (function () {
       amp: 0.22 + rng() * 0.3, k: 0.7 + rng() * 0.9, ph: rng() * 6.28,
       spread: 0.07 + rng() * 0.06, gel: i % 3, c: gels[i % 3].slice(), a: 0.55 + rng() * 0.3,
     });
-    dots = []; for (let i = 0; i < 59; i++) dots.push({ x: rng(), y: rng(), f: 0.6 + rng() * 1.8, ph: rng() * 6.28, s: 0.6 + rng() * 0.9 });
+    const crowdSize = (window.TOUR && window.TOUR.crowd && window.TOUR.crowd.length) || 59;   // one light per conference in the data
+    dots = []; for (let i = 0; i < crowdSize; i++) dots.push({ x: rng(), y: rng(), f: 0.6 + rng() * 1.8, ph: rng() * 6.28, s: 0.6 + rng() * 0.9 });
     follow.ox = rng() < 0.5 ? 0.14 : 0.86;
   }
 

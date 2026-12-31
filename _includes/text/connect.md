@@ -9,4 +9,5 @@
 {% endif %}{% if o.youtube %}- YouTube: <https://youtube.com/@{{ o.youtube }}>
 {% endif %}{% if o.medium %}- Medium: <https://medium.com/@{{ o.medium }}>
 {% endif %}{% if o.instagram %}- Instagram: <https://instagram.com/{{ o.instagram }}>
+{% endif %}{% if o.stackoverflow %}- Stack Overflow: <https://stackoverflow.com/users/{{ o.stackoverflow }}>
 {% endif %}

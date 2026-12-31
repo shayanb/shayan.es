@@ -262,7 +262,6 @@ footer .mail a{color:var(--paper)}
   .date::before{display:none}
   .yr h3 b{font-size:64px}
 }
-.noscript{padding:120px 20px;font-size:18px}
 
 /* ---------- the shared scroll cue (kit/scrollcue.html) ---------- */
 .cue{position:fixed;z-index:48;left:50%;bottom:var(--cue-bottom,calc(18px + env(safe-area-inset-bottom,0px)));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;

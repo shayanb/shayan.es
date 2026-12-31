@@ -207,7 +207,6 @@ footer li a span{font:700 .85em/1 var(--sign);transition:transform .2s}
 footer li a:hover span{transform:translateX(6px)}
 .mail{margin:22px 0 0;font-size:17px}
 .mail a{font-weight:700;text-decoration-thickness:2.5px;text-underline-offset:.2em}
-noscript p{padding:120px 20px;font-size:18px}
 
 /* ---- the shared scroll cue (kit/scrollcue.html) ---- */
 .cue{position:fixed;z-index:48;left:50%;bottom:var(--cue-bottom,calc(18px + env(safe-area-inset-bottom,0px)));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;

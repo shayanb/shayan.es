@@ -169,6 +169,7 @@ document.addEventListener('DOMContentLoaded', function() {
       play_store_link: "{{ app.play_store_link }}",
       chrome_store_link: "{{ app.chrome_store_link }}",
       github: "{{ app.github }}",
+      links: {% if app.links %}{{ app.links | jsonify | replace: "</", "<\/" }}{% else %}[]{% endif %},
       logo: "{{ app.logo }}",
       screenshots: [{% if app.screenshots %}{% for screenshot in app.screenshots %}"{{ screenshot }}"{% unless forloop.last %},{% endunless %}{% endfor %}{% endif %}]
     }{% unless forloop.last %},{% endunless %}
@@ -185,6 +186,8 @@ document.addEventListener('DOMContentLoaded', function() {
     if (app.app_store_link) links.push(`<a href="${app.app_store_link}" target="_blank" class="btn btn-primary"><i class="fa fa-apple"></i> App Store</a>`);
     if (app.play_store_link) links.push(`<a href="${app.play_store_link}" target="_blank" class="btn btn-primary"><i class="fa fa-android"></i> Play Store</a>`);
     if (app.chrome_store_link) links.push(`<a href="${app.chrome_store_link}" target="_blank" class="btn btn-primary"><i class="fa fa-chrome"></i> Chrome Store</a>`);
+    // other places to get the app, from the optional `links` list in apps.yml (name, link)
+    (app.links || []).forEach(l => { if (l && l.link) links.push(`<a href="${l.link}" target="_blank" rel="noopener" class="btn btn-primary">${l.name || 'Open'}</a>`); });
     if (app.website) links.push(`<a href="${app.website}" target="_blank" class="btn btn-outline"><i class="fa fa-globe"></i> Website</a>`);
     if (app.github) links.push(`<a href="${app.github}" target="_blank" class="btn btn-outline"><i class="fa fa-github"></i> GitHub</a>`);
     

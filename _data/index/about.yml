@@ -45,7 +45,7 @@ story:
     text:
       - >-
         From an early age, I had a talent for breaking things, whether it was my grandma’s radio or school’s computer.
-        My first company started from jailbreaking my friends iPhones (and iPod touches-RIP), and I was drawn to the
+        My first company started from jailbreaking my friends’ iPhones (and iPod touches-RIP), and I was drawn to the
         thrill of finding exploits and learning the inside out of every system I encountered. This passion for
         understanding how things work, and where they can fail, has been a constant throughout my career.
 
@@ -63,7 +63,7 @@ story:
       - >-
         These days I split my time between research and teaching as a post-doctoral fellow and adjunct professor at
         Nova SBE. Along the way, I’ve contributed to the community through
-        <a href="/talks/#academic-lectures">talks</a>, <a href="/podcasts/">podcasts</a>, and
+        <a href="/talks/#dates">talks</a>, <a href="/podcasts/">podcasts</a>, and
         <a href="/scholar/#publications">research publications</a> that explore the intersection of technology,
         applied philosophy, and governance.
 
@@ -72,7 +72,7 @@ story:
     text:
       - >-
         I’m passionate about education and human connection, especially through
-        <a href="/talks/#workshops-panels">workshops, panels</a>, <a href="/podcasts/">podcasts</a>, and
+        <a href="/talks/#dates">workshops, panels</a>, <a href="/podcasts/">podcasts</a>, and
         collaborate on interdisciplinary research around decentralized systems.
 
   - figure: camera
@@ -127,7 +127,7 @@ highlights:
 
   - years: "2013-2015"
     title: "wth is Bit coin"
-    text: "While researching “Anomoly detection in Linux Kernel” I came across Bitcoin, and it seemed too good to be true. I spent six months trying to break it, but, as I often joke, it broke me. Later that year, I switched my master’s program to focus on the Bitcoin usability"
+    text: "While researching “Anomaly detection in Linux Kernel” I came across Bitcoin, and it seemed too good to be true. I spent six months trying to break it, but, as I often joke, it broke me. Later that year, I switched my master’s program to focus on the Bitcoin usability"
 
 # Component groups: any number of groups, any number of items in each.
 groups:

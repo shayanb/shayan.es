@@ -292,7 +292,7 @@ h1 em{font-style:normal;color:var(--accent)}
 /* phone: floating coin and its toast */
 .fab{position:fixed;z-index:38;right:calc(var(--cheek-w) + 10px);bottom:14px;width:70px;height:70px;padding:6px;border:0;border-radius:50%;cursor:pointer;transition:opacity .3s,transform .3s;
   background:radial-gradient(circle at 50% 35%,#3a3a3a,#0d0d0d 75%);box-shadow:0 6px 14px -4px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.3),inset 0 0 0 1px rgba(0,0,0,.6)}
-.fab[hidden]{display:block;opacity:0;transform:scale(.4);pointer-events:none}
+.fab[hidden]{display:block;opacity:0;transform:scale(.4);pointer-events:none;visibility:hidden;transition:opacity .3s,transform .3s,visibility 0s .3s}
 .fab .coin{--s:58px;display:block}
 .fab .coin-sh{display:none}
 .toast{position:fixed;z-index:39;left:50%;bottom:22px;transform:translateX(-50%);max-width:calc(100vw - 110px);padding:10px 14px 9px;border-radius:3px;background:var(--key);color:var(--key-ink);font:500 12px/1.35 var(--f-mono);letter-spacing:.06em;box-shadow:0 6px 16px -4px rgba(0,0,0,.6);transition:opacity .3s}

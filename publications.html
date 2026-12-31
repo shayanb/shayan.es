@@ -20,7 +20,7 @@ css: [paper.css]
 {
   "@context": "https://schema.org",
   "@type": "ScholarlyArticle",
-  "headline": "{{ pub.name | strip_html | escape }}",
+  "headline": {{ pub.name | strip_html | jsonify }},
   {% if pub.authors %}
   "author": [{% for a in pub.authors %}{ "@type": "Person", "name": {{ a | jsonify }}{% if a == "Shayan Eskandari" %}, "@id": "https://shayan.es/#person"{% endif %} }{% unless forloop.last %}, {% endunless %}{% endfor %}],
   {% else %}
@@ -34,11 +34,11 @@ css: [paper.css]
   {% if pub.published %}
   "publisher": {
     "@type": "Organization",
-    "name": "{{ pub.published | strip_html | escape }}"
+    "name": {{ pub.published | strip_html | jsonify }}
   },
   {% endif %}
   {% if pub.descr %}
-  "abstract": "{{ pub.descr | strip_html | escape | truncate: 500 }}",
+  "abstract": {{ pub.descr | strip_html | truncate: 500 | jsonify }},
   {% endif %}
   "url": "{{ site.url }}{{ pub.local_pdf }}",
   "encoding": {
@@ -81,7 +81,7 @@ css: [paper.css]
         <a id="orcid" href="https://orcid.org/{{ site.owner.orcid }}" target="_blank" rel="noopener"><span><span class="sc">orcid</span> <span id="orcidno">{{ site.owner.orcid }}</span></span></a>
         <a id="gscholar" href="https://scholar.google.com/citations?user={{ site.owner.google_scholar }}" target="_blank" rel="noopener">Google Scholar</a>
       </p>
-      <p class="abstract"><b>Abstract.</b> I’m a security researcher (“hacker”), technologist, and educator, who bridges the gap between cutting-edge blockchain technology and real-world security challenges. With a PhD on the topic of “<a href="#dissertation"><i>Uncovering Blockchain Challenges: Technical Nuances and Their Unforeseen Consequences</i></a>”, I combine <span class="mk" id="absmk"><span class="hl"></span>rigorous research with hands-on industry experience</span> to advance the security of decentralized systems. Currently, I’m a post-doctoral fellow at <a href="https://www.novasbe.unl.pt/en/research/research-knowledge-centers/data-operations-technology" target="_blank" rel="noopener">NOVA SBE Data, Operations &amp; Technology Knowledge Center</a>, contributing to the <a href="https://blockchain.pt" target="_blank" rel="noopener">BLOCKCHAIN.PT</a> Agenda, a Portuguese initiative co-funded by the PRR and NextGenerationEU to advance blockchain research and adoption.</p>
+      <p class="abstract"><b>Abstract.</b> I’m a security researcher (“hacker”), technologist, and educator, who bridges the gap between cutting-edge blockchain technology and real-world security challenges. With a PhD on the topic of “<a href="#dissertation"><i>Uncovering Blockchain Challenges: Technical Nuances and Their Unforeseen Consequences</i></a>”, I combine <span class="mk" id="absmk"><span class="hl"></span>rigorous research with hands-on industry experience</span> to advance the security of decentralized systems. Currently, I’m an adjunct assistant professor at <a href="https://www.novasbe.unl.pt/" target="_blank" rel="noopener">Nova School of Business &amp; Economics (Nova SBE)</a>, teaching Blockchain Fundamentals within the Master’s in Management program, and a post-doctoral fellow at <a href="https://www.novasbe.unl.pt/en/research/research-knowledge-centers/data-operations-technology" target="_blank" rel="noopener">NOVA SBE Data, Operations &amp; Technology Knowledge Center</a>, contributing to the <a href="https://blockchain.pt" target="_blank" rel="noopener">BLOCKCHAIN.PT</a> Agenda, a Portuguese initiative co-funded by the PRR and NextGenerationEU to advance blockchain research and adoption.</p>
       <div class="threads" id="threads"></div>
       <div class="row" id="tabrow"><div class="gut"></div><div class="body tab" id="tab"></div><div class="mar" id="tabmar"></div></div>
       <div id="journey"></div>

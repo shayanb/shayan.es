@@ -91,6 +91,7 @@ h1{font:600 clamp(56px,16.5vw,132px)/.9 var(--text);letter-spacing:-.028em;margi
 .shift{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 10px;font:inherit;letter-spacing:inherit;cursor:pointer;color:var(--panel-ink);border-radius:4px}
 .shift svg{width:15px;height:15px}
 .shift:hover{color:var(--brass1)}
+.shift:focus-visible{outline:3px solid var(--brass1);outline-offset:2px;border-radius:6px}
 .jacks{list-style:none;margin:0;padding:10px 8px 18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 4px}
 .jack{position:relative}
 .jack button{all:unset;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;width:100%;padding:12px 6px 12px;cursor:pointer;border-radius:8px}

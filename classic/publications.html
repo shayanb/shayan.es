@@ -15,7 +15,7 @@ new_url: /scholar/
 {
   "@context": "https://schema.org",
   "@type": "ScholarlyArticle",
-  "headline": "{{ pub.name | strip_html | escape }}",
+  "headline": {{ pub.name | strip_html | jsonify }},
   {% if pub.authors %}
   "author": [{% for a in pub.authors %}{ "@type": "Person", "name": {{ a | jsonify }}{% if a == "Shayan Eskandari" %}, "@id": "https://shayan.es/#person"{% endif %} }{% unless forloop.last %}, {% endunless %}{% endfor %}],
   {% else %}
@@ -29,11 +29,11 @@ new_url: /scholar/
   {% if pub.published %}
   "publisher": {
     "@type": "Organization",
-    "name": "{{ pub.published | strip_html | escape }}"
+    "name": {{ pub.published | strip_html | jsonify }}
   },
   {% endif %}
   {% if pub.descr %}
-  "abstract": "{{ pub.descr | strip_html | escape | truncate: 500 }}",
+  "abstract": {{ pub.descr | strip_html | truncate: 500 | jsonify }},
   {% endif %}
   "url": "{{ site.url }}{{ pub.local_pdf }}",
   "encoding": {

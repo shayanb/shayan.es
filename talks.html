@@ -18,6 +18,8 @@ css: [tour.css]
 <script>
 /* Old links pointed at /talks/#podcasts; podcasts have their own page now. */
 if (location.hash === '#podcasts') location.replace("{{ '/podcasts/' | relative_url }}");
+/* The earlier Talks page had other section names; links to them land on the matching section here. */
+(function () { var old = { '#academic-lectures': '#dates', '#workshops-panels': '#dates', '#hackathons': '#jams', '#conferences': '#crowd' }[location.hash]; if (old && history.replaceState) history.replaceState(null, '', old); })();
 </script>
 <header id="top">
   <div class="left"><a class="tape me" href="{{ '/' | relative_url }}">Shayan Eskandari</a><span class="tape here">Talks</span></div>
@@ -32,10 +34,10 @@ if (location.hash === '#podcasts') location.replace("{{ '/podcasts/' | relative_
 
 <main>
   <section id="hero" class="wrap" aria-labelledby="h-hero">
-    <p class="kick mono"><span>Talks, workshops and panels</span><span id="since"></span></p>
+    {% assign talk_years = site.data.index.lectures | map: "year" | compact | sort %}<p class="kick mono"><span>Talks, workshops and panels</span><span id="since">Since {{ talk_years | first }}</span></p>
     <h1 id="h-hero" class="riso"><span>On </span><span>tour</span></h1>
     <div class="herogrid">
-      <p class="lede">Since <span id="since2"></span> I have been getting on stages to talk about how things break: Bitcoin wallets, smart contracts, markets, and lately the internet itself. Every date is here, newest first. Scroll, and the lights follow you.</p>
+      <p class="lede">Since <span id="since2">{{ talk_years | first }}</span> I have been getting on stages to talk about how things break: Bitcoin wallets, smart contracts, markets, and lately the internet itself. Every date is here, newest first. Scroll, and the lights follow you.</p>
       <ul class="stats" id="stats"></ul>
       <div class="tonight" id="tonight"></div>
     </div>

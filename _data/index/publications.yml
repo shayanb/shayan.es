@@ -122,7 +122,7 @@
 
 - name: "Buy your coffee with bitcoin: Real-world deployment of a bitcoin point of sale terminal"
   authors: [Shayan Eskandari, Jeremy Clark, Abdelwahab Hamou-Lhadj]
-  descr: In this paper we discuss existing approaches for Bitcoin payments, as suitable for a small business for small-value transactions. We develop an evaluation framework utilizing security, usability, deployability criteria,, examine several existing systems, tools. Following a requirements engineering approach, we designed, implemented a new Point of Sale (PoS) system that satisfies an optimal set of criteria within our evaluation framework. Our open source system, Aunja PoS, has been deployed in a real world cafe since October 2014.
+  descr: In this paper we discuss existing approaches for Bitcoin payments, as suitable for a small business for small-value transactions. We develop an evaluation framework utilizing security, usability, deployability criteria, examine several existing systems, tools. Following a requirements engineering approach, we designed, implemented a new Point of Sale (PoS) system that satisfies an optimal set of criteria within our evaluation framework. Our open source system, Aunja PoS, has been deployed in a real world cafe since October 2014.
   github: https://github.com/shayanb/Bitcoin-PoS-PHP
   paper: https://ieeexplore.ieee.org/abstract/document/7816869/
   local_pdf: /assets/papers/2016-buy-coffee-bitcoin.pdf
@@ -157,7 +157,7 @@
       link: https://blog.acolyer.org/2017/02/22/a-first-look-at-the-usabilty-of-bitcoin-key-management/
     - name: VentureSkies
       link: http://www.ventureskies.com/blog/key-management-options-for-the-protection-of-bitcoins
-    - name: Standford, Bitcoin and Cryptocurrency Technologies Syllabus
+    - name: Stanford, Bitcoin and Cryptocurrency Technologies Syllabus
       link: https://crypto.stanford.edu/cs251_fall15/syllabus.html
     - name: Hackernoon
       link: https://hackernoon.com/killing-the-dragon-named-bitcoin-is-money-b6dce5b86535

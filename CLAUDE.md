@@ -82,7 +82,7 @@ The homepage is a scroll-driven WebGL page: a dark grey laptop lid that scrollin
 
 ### URL Structure
 
-- Homepage: `/` (uses resume layout)
+- Homepage: `/` (uses the `lid` layout; the earlier text homepage is at `/classic/`)
 - Blog posts: `/articles/YEAR-MONTH/TITLE`
 - Static pages use their filename as URL
 ### Inner pages (scroll-driven)

@@ -266,4 +266,3 @@ body.drawing{user-select:none;-webkit-user-select:none}
 .calm .smear{display:none}
 @media(min-width:900px){.calm .flow{padding:34px 44px 50px}}
 @media(prefers-reduced-motion:reduce){.stick i,svg.ul path,.next a b{transition:none}}
-noscript p{position:relative;z-index:60;margin:90px 20px;color:#15120e;font-size:18px}
