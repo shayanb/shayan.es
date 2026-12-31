@@ -1,7 +1,10 @@
 ---
 layout: page
 title: About
-permalink: /about/
+permalink: /classic/about/
+# Classic (text-based) version of this page. Same YAML in _data as the new page at new_url.
+classic: true
+new_url: /about/
 description: "Learn about Shayan Eskandari's professional journey as a Security Researcher, Blockchain Researcher, and Human-Centered Technologist. PhD in Information Systems Engineering from Concordia University, post-doctoral fellow and adjunct professor at Nova SBE."
 keywords: ["Shayan Eskandari", "blockchain security", "smart contract auditing", "cybersecurity research", "PhD", "Concordia University", "Nova SBE", "post-doctoral fellow", "security engineer"]
 ---
@@ -22,7 +25,7 @@ keywords: ["Shayan Eskandari", "blockchain security", "smart contract auditing",
       <h2>Who I Am</h2>
       <p>I'm a security researcher ("hacker"), technologist, and educator, who bridges the gap between cutting-edge blockchain technology and real-world security challenges. With a PhD on the topic of "<a href="/scholar/#publications"><i>Uncovering Blockchain Challenges: Technical Nuances and Their Unforeseen Consequences</i></a>", I combine rigorous research with hands-on industry experience to advance the security of decentralized systems. Currently, I'm a post-doctoral fellow at <a href="https://www.novasbe.unl.pt/en/research/research-knowledge-centers/data-operations-technology" target="_blank">NOVA SBE Data, Operations & Technology Knowledge Center</a>, contributing to the <a href="https://blockchain.pt" target="_blank">BLOCKCHAIN.PT</a> Agenda—a Portuguese initiative co-funded by the PRR and NextGenerationEU to advance blockchain research and adoption.</p>
       
-      <p>From an early age, I had a talent for breaking things, whether it was my grandma's radio or school's computer. My first company started from jailbreaking my friends iPhones (and iPod touches-RIP), and I was drawn to the thrill of finding exploits and learning the inside out of every system I encountered. This passion for understanding how things work, and where they can fail, has been a constant throughout my career.</p>
+      <p>From an early age, I had a talent for breaking things, whether it was my grandma's radio or school's computer. My first company started from jailbreaking my friends' iPhones (and iPod touches-RIP), and I was drawn to the thrill of finding exploits and learning the inside out of every system I encountered. This passion for understanding how things work, and where they can fail, has been a constant throughout my career.</p>
 
       <p>My <a href="/career/">professional evolution</a> began as a "Blockchain Engineer" at Bitaccess, when we were still figuring out what Bitcoin could become while learning about the challenges of ATM mass production. I then transitioned to a Security Engineer role at ConsenSys Diligence, where I found my true calling in Web3 code auditing and security reviews. Ether Capital was my next stop, where I served as Chief Technology Officer, diving deep into the publicly traded markets (TradFi) with a focus on Ethereum technology and staking. At Creed, we tried out a new approach to security work in Web3, and I later co-founded Rebellion to build authentication infrastructure for the AI age. These days I split my time between research and teaching as a post-doctoral fellow and adjunct professor at Nova SBE. Along the way, I've contributed to the community through <a href="/talks/#academic-lectures">talks</a>, <a href="/talks/#podcasts">podcasts</a>, and <a href="/scholar/#publications">research publications</a> that explore the intersection of technology, applied philosophy, and governance.</p>
       
@@ -58,7 +61,7 @@ keywords: ["Shayan Eskandari", "blockchain security", "smart contract auditing",
             <div class="timeline-item">
               <span class="year">2013-2015</span>
               <h4>wth is Bit coin</h4>
-              <p>While researching "Anomoly detection in Linux Kernel" I came across Bitcoin, and it seemed too good to be true. I spent six months trying to break it, but, as I often joke, it broke me. Later that year, I switched my master’s program to focus on the Bitcoin usability</p>
+              <p>While researching "Anomaly detection in Linux Kernel" I came across Bitcoin, and it seemed too good to be true. I spent six months trying to break it, but, as I often joke, it broke me. Later that year, I switched my master’s program to focus on the Bitcoin usability</p>
             </div>
           </div>
         </div>
@@ -91,6 +94,22 @@ keywords: ["Shayan Eskandari", "blockchain security", "smart contract auditing",
         </div>
       </div>
     </section>
+
+    {% if site.data.services.services.size > 0 %}
+    <section class="values-section">
+      <h2>{{ site.data.services.title }}</h2>
+      <p>{{ site.data.services.intro }}</p>
+      <div class="values-grid">
+        {% for s in site.data.services.services %}
+        <div class="value-item">
+          <h3>{{ s.name }}</h3>
+          <p>{{ s.summary }}</p>
+        </div>
+        {% endfor %}
+      </div>
+      <p><a href="{{ site.data.services.contact_url }}">{{ site.data.services.contact_text }}</a></p>
+    </section>
+    {% endif %}
 
     <section class="values-section">
       <h2>What Drives Me</h2>

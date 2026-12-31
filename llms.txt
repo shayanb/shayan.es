@@ -1,42 +1,51 @@
+---
+layout: null
+sitemap: false
+---
+{%- comment -%}
+  The short guide to this site for AI assistants (llmstxt.org). The words about Shayan are written here;
+  the services come from _data/services.yml and the counts from the YAML, so they stay current.
+  The page list links each page's plain-text version (/about.md ...), made from the same YAML.
+{%- endcomment -%}
+{%- assign audits = site.data.index.audits -%}
+{%- assign with_report = 0 -%}{%- for a in audits -%}{%- if a.url and a.url != '' -%}{%- assign with_report = with_report | plus: 1 -%}{%- endif -%}{%- endfor -%}
 # Shayan Eskandari
 
-> Security researcher, human-centered technologist, and educator working at the intersection of technology and humanity.
+> Security researcher, educator and human-centered technologist. Shayan takes on security reviews and smart contract audits, software and security architecture design, and builds human-centric anti-censorship tools such as MoaV.
 
-## About
+Shayan Eskandari is a security researcher (“hacker”), technologist and educator. He holds a PhD from Concordia University (“Uncovering Blockchain Challenges: Technical Nuances and Their Unforeseen Consequences”) and is an adjunct assistant professor and post-doctoral fellow at Nova School of Business & Economics (Nova SBE) in Portugal, where he teaches Blockchain Fundamentals and contributes to the BLOCKCHAIN.PT Agenda. Before that he was a security engineer and lead auditor at ConsenSys Diligence, Chief Technology Officer of Ether Capital, Head of Security at Puffer Finance, and co-founder of Creed and of Rebellion.
 
-Shayan Eskandari is a security researcher, blockchain researcher, post-doctoral fellow and adjunct professor at NOVA SBE (Portugal), where he teaches Blockchain Fundamentals in the Master's in Management program and leads modules of the Blockchain Academy (part of the BLOCKCHAIN.PT initiative to democratize blockchain literacy). He holds a PhD from Concordia University on "Uncovering Blockchain Challenges: Technical Nuances and Their Unforeseen Consequences." His work spans smart contract auditing, censorship circumvention tools, AI-driven development, and the responsible application of decentralized technology. He co-founded Creed, a Web3 security collective (2024-2025), and Rebellion Systems (2025-2026), an authentication and digital-identity company building zero-knowledge-proof infrastructure (AuthenSee).
+Base URL: {{ site.url }}/
 
-## Philosophy
+### What Shayan can be hired for
+
+{% include text/services.md voice='third' %}
+
+### Facts at a glance
+
+- {{ audits | size }} security reviews are listed on the site, {{ with_report }} of them with a public report; the career page counts 50+ audited protocols.
+- {{ site.data.index.publications | size }} publications, with {{ site.data.scholar.citations }} citations on Google Scholar.
+- {{ site.data.index.lectures | size }} talks, panels and workshops, and {{ site.data.index.podcasts | size }} podcast episodes.
+- {{ site.data.index.projects | size }} projects and {{ site.data.index.apps | size }} apps, most of them open source.
+
+### Philosophy
 
 The intersection of technology and humanity requires constant vigilance. As we build the future, we must ensure it serves human flourishing rather than diminishing it. Every project reflects a commitment to transparency, security, and responsible technology development.
 
-## Key Pages
+## Pages
 
-- [About](https://shayan.es/about/): Professional background, journey highlights, and areas of expertise
-- [Career](https://shayan.es/career/): Full professional experience and work history
-- [Security Audits](https://shayan.es/audits/): Portfolio of 50+ smart contract and DeFi security audits
-- [Research & Publications](https://shayan.es/scholar/): Academic papers on blockchain security, oracle manipulation, front-running, and cryptojacking
-- [Teaching](https://shayan.es/teaching/): University courses and academies — Blockchain Fundamentals at Nova SBE, Blockchain Academy (Nova SBE & Universidade da Beira Interior), CoinIran Academy smart contract courses (in Farsi), and Concordia University teaching assistantships
-- [Projects](https://shayan.es/projects/): Open-source tools including MoaV (censorship circumvention), retroMaid (ROM metadata scraper), Legions (Web3 Node security toolkit) and more
-- [Apps](https://shayan.es/apps/): Software applications including Nedagram (text-over-sound), PadSnap, and other tools
-- [Talks & Media](https://shayan.es/talks/): Conference presentations, podcasts, workshops, and panels
-- [Art](https://shayan.es/art/): Digital art exploring technology and human creativity
-- [Connect](https://shayan.es/connect/): Contact and social profiles
+Each page of the site in plain text (Markdown), generated from the same data as the designed page.
+{% assign order = '/about/,/career/,/audits/,/scholar/,/teaching/,/projects/,/apps/,/talks/,/podcasts/,/art/,/connect/' | split: ',' %}
+{% for url in order %}{% assign s = site.data.seo.pages[url] %}{% if s.text -%}
+- [{{ s.title }}]({{ site.url }}/{{ s.text }}.md): {{ s.description }}
+{% endif %}{% endfor %}
+## Everything in one file
 
-## Expertise
+- [The whole site in plain text]({{ site.url }}/llms-full.txt): every section above in one Markdown file.
 
-- Smart contract security auditing and risk assessment
-- Blockchain technology (Ethereum, Bitcoin, staking, DeFi)
-- Censorship circumvention and privacy tools
-- Zero-knowledge proofs, authentication, and digital identity
-- AI-driven full-stack development
-- Academic research in decentralized systems
-- Blockchain education: university courses, open academies, mentorship, and public speaking
+## Profiles
 
-## Links
-
-- Website: https://shayan.es
-- GitHub: https://github.com/shayanb
-- LinkedIn: https://linkedin.com/in/shayane
-- Google Scholar: https://scholar.google.com/citations?user=K9xYnSQAAAAJ
-- ORCID: https://orcid.org/0000-0001-7405-9249
+- [GitHub](https://github.com/{{ site.owner.github }}): source code of MoaV and the other projects
+- [Google Scholar](https://scholar.google.com/citations?user={{ site.owner.google_scholar }}): publications and citations
+- [ORCID](https://orcid.org/{{ site.owner.orcid }}): research record
+- [LinkedIn](https://linkedin.com/in/{{ site.owner.linkedin }}): professional profile

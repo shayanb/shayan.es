@@ -1,0 +1,7 @@
+---
+layout: text
+permalink: /about.md
+text: about
+source_url: /about/
+sitemap: false
+---

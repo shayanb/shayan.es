@@ -1,0 +1,32 @@
+# The classic (text-based) site, kept under /classic/ beside the new one.
+# Its pages are the files in classic/. They read the same YAML in _data/index/ as the new pages,
+# so adding an item there shows in both versions. (Classic About and Connect keep their text in the page file.)
+#
+# label: the words of the link on the new pages (homepage menu and last label, inner page menus and page ends).
+# The homepage's own wording sits in _data/lid.yml under "classic".
+label: "Classic site"
+question: "Prefer plain text?"
+# back_label: the link on classic pages that returns to the new version of the same page.
+back_label: "New site"
+
+# Inside classic pages, links to the pages below are sent to their classic versions at build time,
+# so a visitor who chose classic stays in classic. "from" is the start of a link as written in the templates.
+links:
+  - { from: '/"',         to: '/classic/"' }
+  - { from: '/about/',    to: '/classic/about/' }
+  - { from: '/career/',   to: '/classic/career/' }
+  - { from: '/audits/',   to: '/classic/audits/' }
+  - { from: '/scholar/',  to: '/classic/scholar/' }
+  - { from: '/teaching/', to: '/classic/teaching/' }
+  - { from: '/projects/', to: '/classic/projects/' }
+  - { from: '/apps/',     to: '/classic/apps/' }
+  - { from: '/talks/',    to: '/classic/talks/' }
+  - { from: '/podcasts/"', to: '/classic/talks/#podcasts"' }
+  - { from: '/art/',      to: '/classic/art/' }
+  - { from: '/connect/',  to: '/classic/connect/' }
+
+# A new page's classic version is /classic + its own address. These new pages have no classic page of
+# their own, so their link goes here instead.
+exceptions:
+  - { page: "/podcasts/", classic: "/classic/talks/#podcasts" }
+  - { page: "/404.html",  classic: "/classic/" }

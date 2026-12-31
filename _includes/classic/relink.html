@@ -1,0 +1,12 @@
+{%- comment -%}
+  Used by _layouts/default.html for classic pages (front matter "classic: true").
+  Sends internal links to their /classic/ versions, using the list in _data/classic.yml.
+  A link written as href="NEWSITE:/path/" is left pointing at the new site.
+{%- endcomment -%}
+{%- assign doc = include.html -%}
+{%- for l in site.data.classic.links -%}
+  {%- assign a = 'href="' | append: l.from -%}
+  {%- assign b = 'href="' | append: l.to -%}
+  {%- assign doc = doc | replace: a, b -%}
+{%- endfor -%}
+{{ doc | replace: 'href="NEWSITE:', 'href="' }}

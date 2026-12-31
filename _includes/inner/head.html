@@ -1,0 +1,15 @@
+{% capture page_assets %}{{ '/assets/pages/' | append: page.page_slug | append: '/' | relative_url }}{% endcapture %}
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% comment %} Title, description, canonical, link previews and structured data: _includes/seo/meta.html, words in _data/seo.yml {% endcomment %}
+  {% include seo/meta.html %}
+  {% if page.theme_color %}<meta name="theme-color" content="{{ page.theme_color }}">{% endif %}
+  <link rel="shortcut icon" href="{{ '/favicon.ico' | relative_url }}">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ '/favicon.png' | relative_url }}">
+
+  {% comment %} The label-tape font every inner page shares, then the page's own stylesheets. {% endcomment %}
+  <link rel="preload" href="{{ '/assets/pages/shared/dm-mono-latin-500-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  {% for sheet in page.css %}<link rel="stylesheet" href="{{ page_assets }}{{ sheet }}">
+  {% endfor %}
+</head>

@@ -61,8 +61,8 @@ layout: null
     <item>
       <title>Research Publications</title>
       <description>Academic publications in blockchain security, including papers on smart contract auditing, oracle manipulation, front-running attacks, and cryptojacking analysis published in top-tier venues.</description>
-      <link>{{ site.url }}/#publications</link>
-      <guid isPermaLink="true">{{ site.url }}/research/</guid>
+      <link>{{ site.url }}/scholar/</link>
+      <guid isPermaLink="true">{{ site.url }}/scholar/</guid>
       <pubDate>{{ site.time | date_to_rfc822 }}</pubDate>
       <dc:creator>{{ site.owner.name | xml_escape }}</dc:creator>
       <category>research</category>

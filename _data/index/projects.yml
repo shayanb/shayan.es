@@ -1,4 +1,6 @@
+# priority: order of the sheets on the Projects page, lowest first; projects without one come last, in file order
 - name: MoaV (Mother of All VPNs)
+  priority: 1
   descr: Multi-protocol internet censorship circumvention stack, built on the conviction that internet freedom cannot depend on any single tool, protocol, or organization. One command turns a cheap VPS (or a Raspberry Pi) into a node running 16+ simultaneous circumvention protocols with CDN fallback and a decoy website, plus per-user credential management, Grafana/Prometheus analytics, and optional bandwidth donation to Psiphon Conduit, Tor Snowflake, and MahsaNet.
   website: https://moav.sh/
   github: https://github.com/shayanb/MoaV
@@ -22,6 +24,7 @@
 
 
 - name: logosup
+  priority: 9
   descr: Automated CLI tool for installing, running, and managing Logos Blockchain nodes -- from zero to a running node in minutes. Handles Docker configuration, node setup, and key generation, and provides wallet management, consensus state and peer visibility, built-in Grafana/Prometheus monitoring, server security hardening (firewall, SSH, fail2ban), and testnet faucet integration. Runs on Linux, macOS, and WSL2.
   github: https://github.com/logosnode/logosup
   logo: "/img/projects/logosup-logo.png"
@@ -34,6 +37,7 @@
   - "/img/projects/logosup-grafana-deepdive.jpeg"
 
 - name: pgdocker
+  priority: 16
   descr: Dockerized Polkadot playground-cli. Deploy apps to the Polkadot Playground and Bulletin chain without installing any dependencies on the host machine -- a pre-baked container toolchain (Node, IPFS Kubo, playground-cli) with persistent QR-code authentication across runs and a simple wrapper script that proxies into the container. Built at Web3 Summit 2026, Berlin.
   github: https://github.com/shayanb/pgdocker
   logo: "/img/projects/pgdocker-logo.png"
@@ -41,6 +45,7 @@
   status: completed
 
 - name: retroMaid
+  priority: 15
   descr: A powerful metadata scraper for Batocera OS ROM collections. Automatically fetches and organizes game metadata, cover art, screenshots, and videos from online databases. Supports duplicate detection, DOS game conversion, and integration with ScreenScraper.fr.
   github: https://github.com/shayanb/retroMaid
   year: 2026
@@ -52,6 +57,8 @@
   - "/img/projects/retromaid-screenshot-1.png"
 
 - name: Creed Web3 Risk Assessment Framework
+  priority: 2
+  security_tool: true
   descr: Interactive cybersecurity risk assessment framework designed for Web3 projects, built on NIST CSF v2.0 with 106 security controls across six functions (Govern, Identify, Protect, Detect, Respond, Recover) and a 6-tier maturity model. Adapts traditional frameworks to Web3-specific risks such as smart contract upgradeability, DAO governance, bridge security, and oracle dependencies, with real-time scoring, JSON import/export, and PDF report generation. Built with the Creed, a grassroots collective of security professionals democratizing Web3 security.
   website: https://web3risk.thecreed.xyz/
   github: https://github.com/creedxyz/web3-risk-assessment
@@ -60,6 +67,7 @@
   status: completed
 
 - name: AiVS (AI Agents + EigenLayer AVS)
+  priority: 8
   descr: AiVS (short for AI Agents + AVS) is a framework that leverages the power of AI-driven decision-making in conjunction with decentralized Autonomous/Actively Validation Services (such as EigenLayer) to securely distribute tasks and verify outcomes on-chain. <br><br> ETHGlobal Agentic Ethereum Hackathon 2025 Participant and Winner of multiple awards including Coinbase Developer Platform, Gaia and Collab.Land, and EigenLayer - Eigen Agents.
   website: https://ethglobal.com/showcase/aivs-o2t7f
   github: https://github.com/Agentopians/AiVS
@@ -72,6 +80,8 @@
 
 
 - name: Legions - Ethereum/EVM Node Security Toolkit
+  priority: 3
+  security_tool: true
   descr: Legions is a handy toolkit for (security) researchers poking around EVM (Ethereum Virtual Machine) nodes and smart contracts, now with a slick command-line interface, with auto complete commands and history.
   website: https://consensys.net/diligence/blog/2020/06/legions-a-tool-for-seekers/
   logo:  "/img/projects/legions-logo.png"
@@ -84,6 +94,8 @@
   - "/img/projects/legions-screenshot.gif"
 
 - name: Ethereum Smart Contract Security Best Practices
+  priority: 4
+  security_tool: true
   descr: "Contributor to the industry-standard guide for secure smart contract development, maintained by ConsenSys Diligence. The guide covers secure development recommendations, known attacks, security tooling, and general security philosophy for Ethereum and Solidity, and has become one of the most widely referenced security resources in the ecosystem."
   website: https://consensysdiligence.github.io/smart-contract-best-practices/
   github: https://github.com/ConsenSysDiligence/smart-contract-best-practices
@@ -94,6 +106,7 @@
   status: completed
 
 - name: Catena Blockchain Suite
+  priority: 7
   descr: The Catena Blockchain Suite is an industry first product to quickly enable publishing of complex datasets onto public or private blockchains. Utilizing smart contracts and hardware security modules (HSM), Catena enables a new level of data consistency and integrity. Government of Canada, piloted by National Research Council (NRC) is using the Catena Blockchain Suite on the Ethereum blockchain, to publish funding and grant information in real time.
   website: https://explorecatena.com/
   github: https://github.com/explorecatena
@@ -119,6 +132,7 @@
       link: https://www.trustnodes.com/2018/01/21/canadian-government-launches-live-ethereum-public-blockchain-trial-government-contracts
 
 - name: LibSubmarine - Defeat Front-Running on Ethereum
+  priority: 5
   descr: LibSubmarine is an open-source smart contract library that makes it easy to protect your contract against front-runners by temporarily hiding transactions on-chain.
   website: https://libsubmarine.org/
   github: https://github.com/lorenzb/libsubmarine
@@ -140,6 +154,8 @@
 
 
 - name: Smart Contract VulnDB
+  priority: 6
+  security_tool: true
   descr: An open dataset of publicly available smart contract issues aggregated from various audit reports. This comprehensive vulnerability database provides daily updates and multiple data access methods (Shell, JavaScript, Python) with a searchable web interface. Designed for security researchers, auditors, and developers to learn from past vulnerabilities.
   website: https://tintinweb.github.io/smart-contract-vulndb/
   github: https://github.com/tintinweb/smart-contract-vulndb
@@ -148,6 +164,7 @@
   status: completed
 
 - name: DlAGRAMS
+  priority: 14
   descr: Draw.io Library for Blockchain, Cryptocurrency, and DeFi. A specialized icon library providing comprehensive blockchain diagramming tools including cryptocurrency icons, wallet symbols, and DeFi application assets. Compatible with Draw.io web and desktop versions, enabling easy URL-based or local file import for creating professional blockchain architecture diagrams.
   website: https://shayanb.github.io/dlagrams/
   github: https://github.com/shayanb/dlagrams/
@@ -159,6 +176,7 @@
 
 
 - name: Velocity Technology
+  priority: 10
   descr: Velocity is a decentralized options platform that allows users to enter into a collar option using a smart contract on the ethereum blockchain. Velocity platform includes smart contracts responsible for the trades and PriceGeth, an oracle to publish price pairs on Ethereum blockchain at every blocktime.
   github: https://github.com/VelocityMarket
   year: 2016
@@ -182,6 +200,7 @@
 
 
 - name: Keystamp - Proof-of-Compliance Standard
+  priority: 11
   descr: "Ontario Securities Commission Hackathon 1st Prize Winner. Integrating applied cryptography and blockchain technologies in existing corporate processes and commercial relationships, such as compliance policy implementation and audit."
   github: https://github.com/shayanb/keystamp-crypto
   website: https://github.com/existencelabs/keystamp-whitepaper
@@ -203,6 +222,7 @@
 
 
 - name: Bitaccess Enterprise Wallet
+  priority: 12
   descr: Bitaccess offers Bitcoin ATM and online software solutions to purchase and sell Bitcoin and Ethereum. I joined Bitaccess in 2015 to redesign and develop a new enterprise cloud wallet for better scalability of the BTM network and easier integration of the wallets in the software solutions.
   website: https://bitaccess.ca/products/
   github: https://github.com/bitaccess
@@ -226,6 +246,7 @@
 
 
 - name: Bitcoin Point of Sale (Cafe Aunja)
+  priority: 13
   descr: Bitcoin Point of Sale - Customized for Cafe Aunja, Montreal. This was the first cafe in east Canada to accept Bitcoin for coffee. 
   website: https://arxiv.org/abs/1802.04236
   github: https://github.com/shayanb/Bitcoin-PoS-PHP

@@ -1,56 +1,25 @@
+# shayan.es: everything public here may be crawled and indexed.
 User-agent: *
 Allow: /
 
-# Prioritize key content
-Allow: /about/
-Allow: /career/
-Allow: /scholar/
-Allow: /teaching/
-Allow: /audits/
-Allow: /apps/
-Allow: /projects/
-Allow: /talks/
-Allow: /art/
-Allow: /connect/
-Allow: /articles/
-Allow: /assets/papers/
-
-# Important files
-Allow: /feed.xml
-Allow: /sitemap.xml
-Allow: /llms.txt
-
-# Block development files
-Disallow: /_site/
-Disallow: /_sass/
-Disallow: /_layouts/
-Disallow: /_includes/
-Disallow: /_data/
-
-# Crawl delay
-Crawl-delay: 1
-
-# Sitemap
-Sitemap: https://shayan.es/sitemap.xml
-
-# LLM-specific crawlers
+# AI assistants and their crawlers are welcome too, for search, for answering a person's question,
+# and for training. They are named so that the choice is explicit. A plain-text guide to the site is at
+# https://shayan.es/llms.txt and the whole site as text at https://shayan.es/llms-full.txt
 User-agent: GPTBot
-Allow: /
-
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
 User-agent: Google-Extended
-Allow: /
-
+User-agent: Applebot-Extended
+User-agent: meta-externalagent
+User-agent: Amazonbot
+User-agent: MistralAI-User
+User-agent: DuckAssistBot
 User-agent: CCBot
 Allow: /
 
-User-agent: anthropic-ai
-Allow: /
-
-User-agent: Claude-Web
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: cohere-ai
-Allow: /
+Sitemap: https://shayan.es/sitemap.xml

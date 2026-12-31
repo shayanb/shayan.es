@@ -1,0 +1,7 @@
+---
+layout: text
+permalink: /projects.md
+text: projects
+source_url: /projects/
+sitemap: false
+---

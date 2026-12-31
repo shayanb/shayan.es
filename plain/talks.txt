@@ -1,0 +1,7 @@
+---
+layout: text
+permalink: /talks.md
+text: talks
+source_url: /talks/
+sitemap: false
+---

@@ -1,0 +1,13 @@
+{%- comment -%}
+  Plain-text (Markdown) version of a page, for AI assistants and anyone who wants text: /about.md and so on.
+  The body comes from the same YAML as the designed page, through _includes/text/<name>.md.
+{%- endcomment -%}
+{%- assign seo = site.data.seo.pages[page.source_url] -%}
+{%- capture text_file -%}text/{{ page.text }}.md{%- endcapture -%}
+# {{ seo.title | default: page.title }} | {{ site.title }}
+
+> {{ seo.description }}
+
+This is the plain-text version of <{{ site.url }}{{ page.source_url }}>. More about Shayan Eskandari: <{{ site.url }}/llms.txt>.
+
+{% include {{ text_file }} %}

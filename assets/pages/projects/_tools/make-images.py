@@ -1,0 +1,119 @@
+# Makes the small WebP copies of the project logos and screenshots in ../img/ and writes ../img-manifest.js,
+# the list the Projects page uses to find them (YAML image path -> optimised file).
+#
+#   python3 -I assets/pages/projects/_tools/make-images.py          (run from anywhere; needs PyYAML and Pillow)
+#
+# This step is optional. A project whose pictures are not in the manifest still shows them: the page then loads
+# the files at the paths written in _data/index/projects.yml. Run this after adding pictures to make the page lighter.
+# Copies that are already newer than their source are kept as they are. Jekyll does not publish this folder
+# (its name starts with an underscore).
+import json, os, re, shutil, sys
+import yaml
+from PIL import Image
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+PAGE = os.path.dirname(HERE)                                        # assets/pages/projects
+REPO = os.path.abspath(os.path.join(PAGE, '..', '..', '..'))        # the site
+IMG = os.path.join(PAGE, 'img')
+os.makedirs(IMG, exist_ok=True)
+
+with open(os.path.join(REPO, '_data', 'index', 'projects.yml'), encoding='utf-8') as f:
+    projects = yaml.safe_load(f) or []
+
+
+def slug(name):
+    # the same rule as build-data.js: "MoaV (Mother of All VPNs)" -> moav
+    head = re.split(r'\s+-\s+|\s*\(', name)[0]
+    s = re.sub(r'[^a-z0-9]+', '-', head.lower()).strip('-')
+    return '-'.join(s.split('-')[:4]) or 'project'
+
+
+def webp(src, dst, maxw, q, maxh=100000):
+    """Scaled WebP copy. Skipped when the copy is already newer than the source. Returns the copy's size."""
+    if os.path.exists(dst) and os.path.getmtime(dst) >= os.path.getmtime(src):
+        with Image.open(dst) as im:
+            return im.size
+    im = Image.open(src)
+    try:
+        im.seek(0)          # first frame of a GIF
+    except Exception:
+        pass
+    im = im.convert('RGBA' if im.mode in ('RGBA', 'LA', 'P') else 'RGB')
+    s = min(1, maxw / im.width, maxh / im.height)
+    if s < 1:
+        im = im.resize((max(1, round(im.width * s)), max(1, round(im.height * s))), Image.LANCZOS)
+    im.save(dst, 'WEBP', quality=q, method=6)
+    return im.size
+
+
+def light_on_clear(path):
+    """True for a logo that is mostly light marks on a transparent ground: on a white card it would not show."""
+    try:
+        with Image.open(path) as im:
+            im = im.convert('RGBA').resize((40, 40))
+            raw = im.tobytes()
+        px = [raw[i:i + 4] for i in range(0, len(raw), 4)]
+        solid = [q for q in px if q[3] > 128]
+        if not solid or len(solid) > 0.8 * len(px):
+            return False
+        return sum(1 for q in solid if (q[0] * 3 + q[1] * 6 + q[2]) / 10 > 225) > 0.5 * len(solid)
+    except Exception:
+        return False
+
+
+def repo_file(path):
+    p = os.path.join(REPO, str(path).lstrip('/'))
+    return p if os.path.isfile(p) else None
+
+
+logos, shots, seen = {}, {}, set()
+for i, p in enumerate(projects):
+    if not isinstance(p, dict) or not str(p.get('name') or '').strip():
+        continue
+    sid = slug(str(p['name']).strip())
+    while sid in seen:
+        sid += '-2'
+    seen.add(sid)
+    logo = p.get('logo')
+    if logo:
+        src = repo_file(logo)
+        try:
+            if src and str(logo).lower().endswith('.svg'):
+                dst = os.path.join(IMG, f'logo-{sid}.svg')
+                if not (os.path.exists(dst) and os.path.getmtime(dst) >= os.path.getmtime(src)):
+                    shutil.copyfile(src, dst)
+                logos[str(logo)] = {'img': f'logo-{sid}.svg'}
+            elif src:
+                webp(src, os.path.join(IMG, f'logo-{sid}.webp'), 200, 88, 200)
+                logos[str(logo)] = {'img': f'logo-{sid}.webp'}
+                if light_on_clear(os.path.join(IMG, f'logo-{sid}.webp')):
+                    logos[str(logo)]['dark'] = True      # shown on a dark card instead of the white one
+            else:
+                print('  logo not in the repo:', logo, file=sys.stderr)
+        except Exception as e:
+            print('  logo not converted:', logo, e, file=sys.stderr)
+    k = 0
+    for s in (p.get('screenshots') or []):
+        s = str(s)
+        if s.lower().endswith(('.webm', '.mp4', '.mov')):
+            continue                                 # the sheet shows stills only
+        src = repo_file(s)
+        if not src:
+            print('  screenshot not in the repo:', s, file=sys.stderr)
+            continue
+        k += 1
+        try:
+            full, thumb = f'{sid}-{k}.webp', f'{sid}-{k}-s.webp'
+            w, h = webp(src, os.path.join(IMG, full), 1200, 78, 1400)
+            webp(src, os.path.join(IMG, thumb), 560, 72, 440)
+            shots[s] = {'full': full, 'thumb': thumb, 'w': w, 'h': h}
+        except Exception as e:
+            print('  screenshot not converted:', s, e, file=sys.stderr)
+
+out = os.path.join(PAGE, 'img-manifest.js')
+with open(out, 'w', encoding='utf-8') as f:
+    f.write('// Generated by _tools/make-images.py. Do not edit by hand.\n')
+    f.write('// Image path as written in _data/index/projects.yml -> its optimised copy in img/ (next to this file).\n')
+    f.write('// A picture that is not listed here is loaded from its YAML path instead.\n')
+    f.write('window.PROJECTS_IMG = ' + json.dumps({'logos': logos, 'shots': shots}, ensure_ascii=False, indent=1) + ';\n')
+print(len(logos), 'logos,', len(shots), 'screenshots ->', out)
